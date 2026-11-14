@@ -1,20 +1,20 @@
 import os
 import time
 import json
-import requests
 from flask import Flask
 import google.generativeai as genai
 
 app = Flask(__name__)
 
-# استدعاء المفاتيح من متغيرات السحابة (Environment Variables)
+# استدعاء المفاتيح من متغيرات السحابة
 GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY")
 PIXABAY_API_KEY = os.environ.get("PIXABAY_API_KEY")
 
-# إعداد جيمني
+# إعداد جيمني باستخدام أحدث الطرق المستقرة
 if GEMINI_API_KEY:
     genai.configure(api_key=GEMINI_API_KEY)
-    model = genai.GenerativeModel('models/gemini-1.5-flash')
+    # استخدام النموذج المعتمد بدون زوائد لتوافق تام مع الإصدارات السحابية
+    model = genai.GenerativeModel('gemini-1.5-flash')
 
 ARCHIVE_FILE = "archive.json"
 
@@ -43,7 +43,6 @@ def run_political_bot():
 
     archive = load_archive()
     
-    # طلب توليد محتوى إخباري سياسي بمدة مرنة (بين 1 إلى 5 دقائق قراءة)
     prompt = (
         "Write a concise breaking political news script in English and Arabic. "
         "The script duration should be structured to take between 1 to 5 minutes when spoken. "
@@ -56,7 +55,6 @@ def run_political_bot():
     except Exception as e:
         return f"Error generating content with Gemini: {str(e)}", 500
 
-    # تسجيل الخبر في الأرشيف السحابي لتجنب التكرار
     news_item = {
         "timestamp": time.time(),
         "type": "Political",
