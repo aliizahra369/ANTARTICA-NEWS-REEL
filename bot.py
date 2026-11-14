@@ -10,11 +10,9 @@ app = Flask(__name__)
 GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY")
 PIXABAY_API_KEY = os.environ.get("PIXABAY_API_KEY")
 
-# إعداد جيمني باستخدام أحدث الطرق المستقرة
+# إعداد جيمني بالطريقة الحديثة المتوافقة تماماً
 if GEMINI_API_KEY:
     genai.configure(api_key=GEMINI_API_KEY)
-    # استخدام النموذج المعتمد بدون زوائد لتوافق تام مع الإصدارات السحابية
-    model = genai.GenerativeModel('gemini-1.5-flash')
 
 ARCHIVE_FILE = "archive.json"
 
@@ -37,7 +35,6 @@ def home():
 
 @app.route("/run-political-bot")
 def run_political_bot():
-    """البوت السياسي: يعمل كل ساعتين وينتج فيديو بمدة 1 إلى 5 دقائق"""
     if not GEMINI_API_KEY:
         return "Error: GEMINI_API_KEY is missing!", 500
 
@@ -50,6 +47,8 @@ def run_political_bot():
     )
     
     try:
+        # استخدام الطريقة المباشرة والأكثر استقراراً لاستدعاء النموذج
+        model = genai.GenerativeModel('gemini-1.5-flash')
         response = model.generate_content(prompt)
         news_script = response.text
     except Exception as e:
