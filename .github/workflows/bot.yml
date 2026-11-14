@@ -1,14 +1,69 @@
-name: Run Antartica Political Bot Every 2 Hours
+name: News Bot
 
 on:
   schedule:
-    - cron: "0 */2 * * *"
+    - cron: "0 */4 * * *"   # every 4 hours (YouTube default quota allows ~6 uploads/day)
   workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Test only: build the video but do NOT upload to YouTube"
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: news-bot
+  cancel-in-progress: false
 
 jobs:
   run:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
-      - name: Trigger Bot Endpoint
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install ffmpeg
         run: |
-          curl -m 180 https://YOUR-APP.onrender.com/run-political-bot
+          sudo apt-get update -y
+          sudo apt-get install -y ffmpeg
+
+      - name: Install Python packages
+        run: pip install -r requirements.txt
+
+      - name: Run bot
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+          VIDEO_LANGUAGE: "ar"          # ar or en
+          YOUTUBE_PRIVACY: "private"    # change to public after you check the first videos
+          DRY_RUN: ${{ (github.event_name == 'workflow_dispatch' && inputs.dry_run) && '1' || '0' }}
+        run: python bot.py
+
+      - name: Save test video (dry run only)
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-video
+          path: output/latest.mp4
+
+      - name: Save archive
+        if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.dry_run) }}
+        run: |
+          git config user.name "news-bot"
+          git config user.email "news-bot@users.noreply.github.com"
+          git add archive.json || true
+          if ! git diff --cached --quiet; then
+            git commit -m "Update archive"
+            git pull --rebase
+            git push
+          fi
