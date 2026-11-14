@@ -47,7 +47,7 @@ def run_political_bot():
         # استخدام العميل بالطريقة الصحيحة تماماً وتجنب أي خطأ في استدعاء الدوال
         client = genai.Client(api_key=GEMINI_API_KEY)
         response = client.models.generate_content(
-            model='gemini-3-flash',
+            model='gemini-3-flash-preview',
             contents=prompt,
             config=types.GenerateContentConfig(
                 tools=[types.Tool(google_search=types.GoogleSearch())]
