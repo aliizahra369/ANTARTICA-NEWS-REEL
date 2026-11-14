@@ -46,7 +46,7 @@ def run_political_bot():
     try:
         client = genai.Client(api_key=GEMINI_API_KEY)
         # تفعيل البحث الحقيقي عبر Google Search Grounding لجلب أخبار حقيقية وليست مختلقة
-        response = client.models.generate_content(
+        response = client.model='gemini-3-flash'(
             model='gemini-2.5-flash',
             contents=prompt,
             config=types.GenerateContentConfig(
