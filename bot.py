@@ -48,7 +48,7 @@ def run_political_bot():
     
     try:
         # استخدام الطريقة المباشرة والأكثر استقراراً لاستدعاء النموذج
-        model = genai.GenerativeModel('gemini-1.5-flash')
+        model = genai.GenerativeModel('gemini-pro')
         response = model.generate_content(prompt)
         news_script = response.text
     except Exception as e:
