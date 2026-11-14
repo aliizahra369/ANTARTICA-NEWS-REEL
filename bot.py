@@ -34,6 +34,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 import requests
+import xml.etree.ElementTree as ET
+from html import unescape
 
 ROOT = Path(__file__).resolve().parent
 ARCHIVE_FILE = ROOT / "archive.json"
@@ -120,53 +122,109 @@ def candidate_models(client):
         log(f"Could not list models: {e}")
 
 
-def gemini_generate(prompt):
+def gemini_generate(prompt, use_search=False):
     from google import genai
     from google.genai import types
 
     client = genai.Client(api_key=GEMINI_API_KEY)
-    config = types.GenerateContentConfig(
-        tools=[types.Tool(google_search=types.GoogleSearch())],
-        temperature=0.5,
-    )
+    kwargs = {"temperature": 0.5}
+    if use_search:
+        kwargs["tools"] = [types.Tool(google_search=types.GoogleSearch())]
+    config = types.GenerateContentConfig(**kwargs)
     last_err = None
     for model in candidate_models(client):
-        for attempt in range(1, 3):
-            try:
-                log(f"Gemini: model={model} attempt={attempt}")
-                resp = client.models.generate_content(
-                    model=model, contents=prompt, config=config
+        try:
+            log(f"Gemini: model={model} search={use_search}")
+            resp = client.models.generate_content(model=model, contents=prompt, config=config)
+            text = (resp.text or "").strip()
+            if not text:
+                raise RuntimeError("empty response")
+            return model, text
+        except Exception as e:
+            last_err = e
+            s = str(e).lower()
+            log(f"Gemini error ({model}): {str(e)[:700]}")
+            if "api key not valid" in s or "api_key_invalid" in s:
+                raise RuntimeError(
+                    "GEMINI_API_KEY is invalid. Create a new key in Google AI Studio "
+                    "and update the GitHub secret."
                 )
-                text = (resp.text or "").strip()
-                if not text:
-                    raise RuntimeError("empty response")
-                return model, text
-            except Exception as e:
-                last_err = e
-                s = str(e).lower()
-                log(f"Gemini error ({model}): {str(e)[:300]}")
-                if "api key not valid" in s or "api_key_invalid" in s:
-                    raise RuntimeError(
-                        "GEMINI_API_KEY is invalid. Create a new key in Google AI Studio "
-                        "and update the GitHub secret."
-                    )
-                if any(k in s for k in ("404", "not found", "no longer available",
-                                        "not supported", "deprecated", "permission_denied")):
-                    break  # this model is unusable, try the next one
-                time.sleep(8 * attempt)
+            time.sleep(3)  # then simply try the next model
     raise RuntimeError(f"All Gemini models failed. Last error: {last_err}")
 
 
-def build_prompt(recent_titles):
+# --------------------------------------------------------------------------
+# News feeds (RSS) - gives Gemini real headlines without the paid search tool
+# --------------------------------------------------------------------------
+FEEDS = {
+    "BBC News": "https://feeds.bbci.co.uk/news/world/rss.xml",
+    "Al Jazeera": "https://www.aljazeera.com/xml/rss/all.xml",
+    "DW": "https://rss.dw.com/rdf/rss-en-world",
+    "The Guardian": "https://www.theguardian.com/world/rss",
+    "NPR": "https://feeds.npr.org/1004/rss.xml",
+    "France 24": "https://www.france24.com/en/rss",
+}
+
+
+def _local(tag):
+    return tag.rsplit("}", 1)[-1].lower()
+
+
+def parse_feed(xml_bytes, source, limit=8):
+    items = []
+    root = ET.fromstring(xml_bytes)
+    for el in root.iter():
+        if _local(el.tag) != "item":
+            continue
+        d = {_local(c.tag): (c.text or "") for c in el}
+        title = unescape(re.sub(r"<[^>]+>", "", d.get("title", ""))).strip()
+        desc = unescape(re.sub(r"<[^>]+>", " ", d.get("description", ""))).strip()
+        desc = re.sub(r"\s+", " ", desc)[:300]
+        if title:
+            items.append({"source": source, "title": title, "summary": desc})
+        if len(items) >= limit:
+            break
+    return items
+
+
+def fetch_headlines():
+    allitems = []
+    for name, url in FEEDS.items():
+        try:
+            r = requests.get(url, timeout=25, headers={"User-Agent": "Mozilla/5.0"})
+            if r.status_code == 200:
+                got = parse_feed(r.content, name)
+                log(f"RSS {name}: {len(got)} items")
+                allitems += got
+            else:
+                log(f"RSS {name}: HTTP {r.status_code}")
+        except Exception as e:
+            log(f"RSS {name} error: {str(e)[:120]}")
+    return allitems
+
+
+def build_prompt(recent_titles, headlines=None):
     today = datetime.now(timezone.utc).strftime("%A, %d %B %Y")
     recent = "\n".join(f"- {t}" for t in recent_titles[-15:]) or "- (none yet)"
+    if headlines:
+        lines = [f"[{h['source']}] {h['title']} :: {h['summary']}" for h in headlines]
+        source_text = (
+            "Below are today's headlines from major news outlets. Pick the most important POLITICAL "
+            "story from them and use ONLY facts contained in these items (combine items about the "
+            "same story). Do not add facts that are not in the items.\n\nHEADLINES:\n"
+            + "\n".join(lines)
+        )
+    else:
+        source_text = ("Use Google Search to find the most important political news of the last "
+                       "24 hours worldwide.")
     return f"""You are the editor of an independent political news video channel.
-Today is {today} (UTC). Use Google Search to find the most important political news of the last 24 hours worldwide.
+Today is {today} (UTC). {source_text}
+
 Choose ONE story. It must NOT be similar to these recently published stories:
 {recent}
 
 Rules:
-- Report only facts found in your search results. Attribute claims (for example "according to Reuters"). No speculation, no invented quotes, no sensational language. Neutral tone; present the main sides when relevant.
+- Report only facts found in the provided sources. Attribute claims (for example "according to Reuters"). No speculation, no invented quotes, no sensational language. Neutral tone; present the main sides when relevant.
 - The scripts are spoken narration: plain text only. No markdown, no headings, no bullet points, no stage directions, no emojis, no URLs, no citation numbers.
 - Each script must be 380 to 560 words (about 3 to 4 minutes spoken). Start with a one-sentence hook and end with a one-sentence wrap-up.
 - script_ar must be written in clear Modern Standard Arabic.
@@ -229,10 +287,14 @@ def validate_news(d):
 
 
 def get_news(recent_titles):
-    prompt = build_prompt(recent_titles)
+    headlines = fetch_headlines()
+    use_search = len(headlines) < 6
+    if use_search:
+        log("Too few RSS items - falling back to Gemini Google Search")
+    prompt = build_prompt(recent_titles, None if use_search else headlines)
     last = None
     for attempt in range(1, 4):
-        model, text = gemini_generate(prompt)
+        model, text = gemini_generate(prompt, use_search=use_search)
         try:
             data = validate_news(parse_json(text))
             data["_model"] = model
