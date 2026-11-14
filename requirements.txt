@@ -1,4 +1,10 @@
-flask
+google-genai>=1.0.0
 requests
-gunicorn
-google-genai
+edge-tts
+gTTS
+Pillow
+imageio-ffmpeg
+google-api-python-client
+google-auth
+google-auth-httplib2
+google-auth-oauthlib
