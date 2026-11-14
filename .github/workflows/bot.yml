@@ -1,0 +1,14 @@
+name: Run Antartica Political Bot Every 2 Hours
+
+on:
+  schedule:
+    - cron: "0 */2 * * *"
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger Bot Endpoint
+        run: |
+          curl -m 180 https://YOUR-APP.onrender.com/run-political-bot
