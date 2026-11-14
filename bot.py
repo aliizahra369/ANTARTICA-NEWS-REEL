@@ -44,10 +44,10 @@ def run_political_bot():
     )
     
     try:
+        # استخدام العميل بالطريقة الصحيحة تماماً وتجنب أي خطأ في استدعاء الدوال
         client = genai.Client(api_key=GEMINI_API_KEY)
-        # تفعيل البحث الحقيقي عبر Google Search Grounding لجلب أخبار حقيقية وليست مختلقة
-        response = client.model='gemini-3-flash'(
-            model='gemini-2.5-flash',
+        response = client.models.generate_content(
+            model='gemini-3-flash',
             contents=prompt,
             config=types.GenerateContentConfig(
                 tools=[types.Tool(google_search=types.GoogleSearch())]
