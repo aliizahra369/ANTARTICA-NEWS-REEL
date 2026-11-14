@@ -2,17 +2,13 @@ import os
 import time
 import json
 from flask import Flask
-import google.generativeai as genai
+from google import genai
+from google.genai import types
 
 app = Flask(__name__)
 
-# استدعاء المفاتيح من متغيرات السحابة
 GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY")
 PIXABAY_API_KEY = os.environ.get("PIXABAY_API_KEY")
-
-# إعداد جيمني بالطريقة الحديثة المتوافقة تماماً
-if GEMINI_API_KEY:
-    genai.configure(api_key=GEMINI_API_KEY)
 
 ARCHIVE_FILE = "archive.json"
 
@@ -31,7 +27,7 @@ def save_archive(archive):
 
 @app.route("/")
 def home():
-    return "Antartica News Bot is Running Successfully! 🚀"
+    return "Antartica News Bot is Running Successfully with Live Search! 🚀"
 
 @app.route("/run-political-bot")
 def run_political_bot():
@@ -41,15 +37,22 @@ def run_political_bot():
     archive = load_archive()
     
     prompt = (
-        "Write a concise breaking political news script in English and Arabic. "
+        "Search for the latest breaking political news right now. "
+        "Write a concise breaking political news script in English and Arabic based on real current events. "
         "The script duration should be structured to take between 1 to 5 minutes when spoken. "
         "Format it clearly with title and body for both languages."
     )
     
     try:
-        # استخدام الطريقة المباشرة والأكثر استقراراً لاستدعاء النموذج
-        model = genai.GenerativeModel('gemini-pro')
-        response = model.generate_content(prompt)
+        client = genai.Client(api_key=GEMINI_API_KEY)
+        # تفعيل البحث الحقيقي عبر Google Search Grounding لجلب أخبار حقيقية وليست مختلقة
+        response = client.models.generate_content(
+            model='gemini-2.5-flash',
+            contents=prompt,
+            config=types.GenerateContentConfig(
+                tools=[types.Tool(google_search=types.GoogleSearch())]
+            ),
+        )
         news_script = response.text
     except Exception as e:
         return f"Error generating content with Gemini: {str(e)}", 500
@@ -62,7 +65,7 @@ def run_political_bot():
     archive.append(news_item)
     save_archive(archive)
 
-    return f"Political Bot Executed Successfully! Script generated and archived. Content length: {len(news_script)} chars."
+    return f"Political Bot Executed Successfully with Live Search! Script generated (Length: {len(news_script)} chars)."
 
 if __name__ == "__main__":
     port = int(os.environ.get("PORT", 10000))
