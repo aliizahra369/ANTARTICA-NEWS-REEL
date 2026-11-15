@@ -259,8 +259,8 @@ Return ONLY one valid JSON object, no markdown fences, with exactly these keys:
   "youtube_title_ar": "max 90 characters",
   "sources": ["outlet names used"],
   "tags": ["8 to 12 short tags in English and Arabic"],
-  "visual_topics": ["8 to 10 exact English Wikipedia article titles for the countries, capital cities, regions, places, institutions and the named political leaders or officials that THIS story is about, in the order they appear in the narration. Examples: 'Iran', 'Tehran', 'Strait of Hormuz', 'United Nations Security Council', or the exact Wikipedia title of a named official. Only entities that appear in the provided items."],
-  "image_keywords": ["4 specific English stock photo phrases tied to the story's country or place, such as 'Tehran skyline'. Never names of real people."]
+  "visual_topics": ["10 to 12 exact English Wikipedia article titles for the countries, capital cities, regions, places, institutions and the named political leaders or officials that THIS story is about, in the order they appear in the narration. Examples: 'Iran', 'Tehran', 'Strait of Hormuz', 'United Nations Security Council', or the exact Wikipedia title of a named official. Only entities that appear in the provided items."],
+  "image_keywords": ["6 specific English stock photo phrases tied to the exact countries, cities and events of THIS story, such as 'Stockholm parliament building' or 'Kremlin Moscow'. Never generic images (no world maps, compasses, globes, handshakes, businessmen) and never names of real people."]
 }}"""
 
 
@@ -565,21 +565,55 @@ def wiki_lead_image(title):
 
 
 def commons_credit(fname):
-    """Return (license, author) or None if the license is not safe to reuse."""
+    """Return (license, author, width, height) or None if the license is not safe to reuse."""
     r = requests.get(
         "https://commons.wikimedia.org/w/api.php",
         params={"action": "query", "titles": "File:" + fname, "prop": "imageinfo",
-                "iiprop": "extmetadata", "format": "json", "formatversion": 2},
+                "iiprop": "extmetadata|size", "format": "json", "formatversion": 2},
         headers=WIKI_UA, timeout=20,
     )
-    md = r.json()["query"]["pages"][0]["imageinfo"][0]["extmetadata"]
+    info = r.json()["query"]["pages"][0]["imageinfo"][0]
+    md = info["extmetadata"]
     lic = (md.get("LicenseShortName", {}).get("value") or "").strip()
     low = lic.lower()
     if not lic or "fair" in low or "non-free" in low or "-nc" in low or "-nd" in low:
         return None
     artist = re.sub(r"<[^>]+>", "", md.get("Artist", {}).get("value") or "")
     artist = re.sub(r"\s+", " ", unescape(artist)).strip()[:60] or "unknown author"
-    return lic, artist
+    return lic, artist, int(info.get("width") or 0), int(info.get("height") or 0)
+
+
+BAD_NAME_PARTS = ("flag_of", "coat_of_arms", "locator", "location", "map", "logo", "icon", "symbol",
+                  "signature", "seal_of", "emblem", "stub", "commons", "wikimedia", "ambox",
+                  "padlock", "oojs", "portal", "diagram", "chart", "graph", "banner")
+
+
+def wiki_extra_names(title, limit=8):
+    """More photos from the same article (people, buildings, events), Commons only."""
+    from urllib.parse import quote
+
+    url = "https://en.wikipedia.org/api/rest_v1/page/media-list/" + quote(title.strip().replace(" ", "_"), safe="")
+    r = requests.get(url, headers=WIKI_UA, timeout=20)
+    if r.status_code != 200:
+        return []
+    out = []
+    for it in r.json().get("items", []):
+        if it.get("type") != "image":
+            continue
+        name = it.get("title") or ""
+        if name.lower().startswith("file:"):
+            name = name[5:]
+        low = name.lower()
+        if not low.endswith((".jpg", ".jpeg")) or any(p in low for p in BAD_NAME_PARTS):
+            continue
+        srcset = it.get("srcset") or []
+        src = (srcset[0].get("src", "") if srcset else "")
+        if "/wikipedia/commons/" not in src:
+            continue
+        out.append(name.replace("_", " "))
+        if len(out) >= limit:
+            break
+    return out
 
 
 def download_commons(fname, width, dst_raw):
@@ -594,33 +628,51 @@ def download_commons(fname, width, dst_raw):
     return True
 
 
-def wiki_images(topics, folder, want=10):
+def wiki_images(topics, folder, want=24, per_topic=3, max_seconds=170):
     paths, credits, used = [], [], set()
+    t0 = time.time()
     for topic in topics:
-        if len(paths) >= want:
+        if len(paths) >= want or time.time() - t0 > max_seconds:
             break
+        cands = []
         try:
-            found = wiki_lead_image(str(topic))
-            if not found or found[0] in used:
-                log(f"Wikipedia: no usable image for '{topic}'")
-                continue
-            fname, width = found
-            cred = commons_credit(fname)
-            if not cred:
-                log(f"Wikipedia: license not suitable for '{topic}'")
-                continue
-            raw = folder / f"wraw_{len(paths)}.img"
-            if not download_commons(fname, width, raw):
-                continue
-            dst = folder / f"img_w{len(paths):02d}.jpg"
-            prepare_image(raw, dst, mode="contain")
-            paths.append(dst)
-            used.add(fname)
-            credits.append(f"{topic}: {cred[1]} / {cred[0]} (Wikimedia Commons)")
-            log(f"Wikipedia image OK: {topic} -> {fname}")
-            time.sleep(0.4)
+            lead = wiki_lead_image(str(topic))
+            if lead:
+                cands.append((lead[0], lead[1], True))
+            for fname in wiki_extra_names(str(topic)):
+                cands.append((fname, 0, False))
         except Exception as e:
             log(f"Wikipedia error for '{topic}': {str(e)[:150]}")
+        if not cands:
+            log(f"Wikipedia: no usable image for '{topic}'")
+            continue
+        got = 0
+        for fname, width, is_lead in cands:
+            if got >= per_topic or len(paths) >= want:
+                break
+            if fname in used:
+                continue
+            try:
+                cred = commons_credit(fname)
+                if not cred:
+                    continue
+                lic, artist, w, h = cred
+                if not is_lead and w < 800:
+                    continue
+                raw = folder / f"wraw_{len(paths)}.img"
+                if not download_commons(fname, width or w, raw):
+                    continue
+                dst = folder / f"img_w{len(paths):02d}.jpg"
+                landscape = bool(w and h and w / h >= 1.4)
+                prepare_image(raw, dst, mode="fill" if (landscape and not is_lead) else "contain")
+                paths.append(dst)
+                used.add(fname)
+                got += 1
+                credits.append(f"{topic}: {artist} / {lic} (Wikimedia Commons)")
+                log(f"Wikipedia image OK: {topic} -> {fname}")
+                time.sleep(0.3)
+            except Exception as e:
+                log(f"Wikipedia error for '{topic}' / {fname}: {str(e)[:120]}")
     return paths, credits
 
 
@@ -629,17 +681,17 @@ def pixabay_images(keywords, folder, want=6):
     paths, urls = [], []
     if not PIXABAY_API_KEY:
         return paths
-    for kw in keywords[:6]:
+    for kw in keywords[:8]:
         try:
             r = requests.get(
                 "https://pixabay.com/api/",
                 params={"key": PIXABAY_API_KEY, "q": str(kw)[:90], "image_type": "photo",
-                        "orientation": "horizontal", "per_page": 5, "safesearch": "true",
+                        "orientation": "horizontal", "per_page": 6, "safesearch": "true",
                         "min_width": 1280},
                 timeout=30,
             )
             hits = r.json().get("hits", []) if r.status_code == 200 else []
-            for h in hits[:2]:
+            for h in hits[:3]:
                 u = h.get("largeImageURL") or h.get("webformatURL")
                 if u and u not in urls:
                     urls.append(u)
@@ -662,14 +714,14 @@ def pixabay_images(keywords, folder, want=6):
     return paths
 
 
-def fetch_story_images(topics, keywords, folder):
+def fetch_story_images(topics, keywords, folder, target=16):
     folder.mkdir(parents=True, exist_ok=True)
     topics = [t for t in topics if isinstance(t, str) and t.strip()]
     keywords = [k for k in keywords if isinstance(k, str) and k.strip()]
-    paths, credits = wiki_images(topics, folder)
-    if len(paths) < 4:
-        log(f"Only {len(paths)} Wikipedia images - adding Pixabay photos")
-        paths += pixabay_images(keywords, folder, want=6 - len(paths) + 2)
+    paths, credits = wiki_images(topics, folder, want=target)
+    if len(paths) < target:
+        log(f"{len(paths)} Wikipedia images (target {target}) - adding Pixabay photos")
+        paths += pixabay_images(keywords, folder, want=target - len(paths))
     while len(paths) < 3:  # guarantee a minimum number of frames
         dst = folder / f"img_g{len(paths):02d}.jpg"
         gradient_image(dst)
@@ -683,10 +735,14 @@ def fetch_story_images(topics, keywords, folder):
 # --------------------------------------------------------------------------
 def build_video(images, card, audio, intro_len, body_len, outro_len, out):
     n = len(images)
-    per = min(max(body_len / n, 5.0), 18.0)
-    count = max(1, math.ceil(body_len / per))
+    count = max(1, round(body_len / 8.0))          # one image about every 8 seconds
+    if count <= n:                                  # enough images: use each one only once
+        chosen = [images[int(i * n / count)] for i in range(count)]
+    else:                                           # not enough images: slower pace, repeat only if unavoidable
+        count = max(n, math.ceil(body_len / 16.0))
+        chosen = [images[i % n] for i in range(count)]
     per = body_len / count
-    seq = [(card, intro_len)] + [(images[i % n], per) for i in range(count)] + [(card, outro_len)]
+    seq = [(card, intro_len)] + [(p, per) for p in chosen] + [(card, outro_len)]
     total = intro_len + body_len + outro_len
 
     lines = []
@@ -852,7 +908,8 @@ def main():
     log(f"Audio: intro {intro_len:.0f}s + story {body_len:.0f}s + outro {outro_len:.0f}s")
 
     images, credits = fetch_story_images(
-        news.get("visual_topics") or [], news.get("image_keywords") or [], WORK / "images")
+        news.get("visual_topics") or [], news.get("image_keywords") or [], WORK / "images",
+        target=max(8, min(24, math.ceil(body_len / 8.0))))
     news["_credits"] = credits
 
     card = WORK / "card.jpg"
