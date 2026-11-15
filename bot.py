@@ -36,6 +36,7 @@ from pathlib import Path
 import requests
 import xml.etree.ElementTree as ET
 from html import unescape
+from urllib.parse import unquote
 
 ROOT = Path(__file__).resolve().parent
 ARCHIVE_FILE = ROOT / "archive.json"
@@ -68,6 +69,24 @@ BAD_MODEL_WORDS = (
 )
 
 VOICES = {"ar": "ar-SA-HamedNeural", "en": "en-US-GuyNeural"}
+
+CHANNEL_NAME = env("CHANNEL_NAME", "Antartica News")
+CHANNEL_NAME_AR = env("CHANNEL_NAME_AR", "أنتاركتيكا نيوز")
+WATERMARK_TEXT = env("WATERMARK_TEXT", CHANNEL_NAME.upper())
+
+
+def intro_outro(lang):
+    if lang == "ar":
+        n = CHANNEL_NAME_AR
+        return (
+            f"مرحباً بكم في {n}، نشرتكم الإخبارية السياسية. إليكم أبرز ما يجري الآن.",
+            f"كان هذا موجز {n}. شكراً لمتابعتكم. لا تنسوا الاشتراك في القناة وتفعيل جرس التنبيهات، وإلى اللقاء في النشرة القادمة.",
+        )
+    n = CHANNEL_NAME
+    return (
+        f"Welcome to {n}, your political news bulletin. Here is what is happening now.",
+        f"That was {n}. Thank you for watching. Please subscribe and turn on notifications. See you in the next bulletin.",
+    )
 
 
 def log(msg):
@@ -226,6 +245,7 @@ Choose ONE story. It must NOT be similar to these recently published stories:
 Rules:
 - Report only facts found in the provided sources. Attribute claims (for example "according to Reuters"). No speculation, no invented quotes, no sensational language. Neutral tone; present the main sides when relevant.
 - The scripts are spoken narration: plain text only. No markdown, no headings, no bullet points, no stage directions, no emojis, no URLs, no citation numbers.
+- No greeting, no channel name and no sign-off in the scripts: the channel adds its own intro and outro.
 - Each script must be 380 to 560 words (about 3 to 4 minutes spoken). Start with a one-sentence hook and end with a one-sentence wrap-up.
 - script_ar must be written in clear Modern Standard Arabic.
 
@@ -239,7 +259,8 @@ Return ONLY one valid JSON object, no markdown fences, with exactly these keys:
   "youtube_title_ar": "max 90 characters",
   "sources": ["outlet names used"],
   "tags": ["8 to 12 short tags in English and Arabic"],
-  "image_keywords": ["6 generic English stock photo search phrases such as 'parliament building', 'press conference', 'world map'. Never names of real people."]
+  "visual_topics": ["8 to 10 exact English Wikipedia article titles for the countries, capital cities, regions, places, institutions and the named political leaders or officials that THIS story is about, in the order they appear in the narration. Examples: 'Iran', 'Tehran', 'Strait of Hormuz', 'United Nations Security Council', or the exact Wikipedia title of a named official. Only entities that appear in the provided items."],
+  "image_keywords": ["4 specific English stock photo phrases tied to the story's country or place, such as 'Tehran skyline'. Never names of real people."]
 }}"""
 
 
@@ -258,7 +279,7 @@ def parse_json(text):
 
 REQUIRED_KEYS = (
     "headline_en", "headline_ar", "script_en", "script_ar",
-    "youtube_title_en", "youtube_title_ar", "image_keywords",
+    "youtube_title_en", "youtube_title_ar",
 )
 
 
@@ -281,8 +302,11 @@ def validate_news(d):
         d[k] = clean_script(str(d[k]))
     if len(d["script_" + VIDEO_LANGUAGE].split()) < 120:
         raise ValueError("script too short")
-    if not isinstance(d["image_keywords"], list):
-        d["image_keywords"] = [str(d["image_keywords"])]
+    for k in ("visual_topics", "image_keywords"):
+        v = d.get(k)
+        d[k] = v if isinstance(v, list) else ([str(v)] if v else [])
+    if not d["visual_topics"] and not d["image_keywords"]:
+        raise ValueError("no visual_topics or image_keywords")
     return d
 
 
@@ -358,22 +382,115 @@ def audio_duration(path):
     return int(h) * 3600 + int(mi) * 60 + float(s)
 
 
+def to_wav(src, dst):
+    run_cmd([ffmpeg_exe(), "-y", "-i", str(src), "-ar", "44100", "-ac", "2",
+             "-c:a", "pcm_s16le", str(dst)])
+
+
+def wav_duration(path):
+    import wave
+
+    with wave.open(str(path), "rb") as w:
+        return w.getnframes() / float(w.getframerate())
+
+
+def concat_wavs(parts, out, gap=0.4):
+    import wave
+
+    with wave.open(str(out), "wb") as o:
+        for i, p in enumerate(parts):
+            with wave.open(str(p), "rb") as w:
+                if i == 0:
+                    o.setparams(w.getparams())
+                o.writeframes(w.readframes(w.getnframes()))
+                if i < len(parts) - 1:
+                    silence = int(gap * w.getframerate()) * w.getnchannels() * w.getsampwidth()
+                    o.writeframes(b"\x00" * silence)
+
+
+def make_voice_track(script, lang, gap=0.4):
+    """Intro + story + outro. Durations are measured on decoded WAV, so they are exact."""
+    intro_txt, outro_txt = intro_outro(lang)
+    wavs, lens = [], []
+    for name, text in (("intro", intro_txt), ("body", script), ("outro", outro_txt)):
+        mp3, wav = WORK / f"{name}.mp3", WORK / f"{name}.wav"
+        make_audio(text, lang, mp3)
+        to_wav(mp3, wav)
+        wavs.append(wav)
+        lens.append(wav_duration(wav))
+    full = WORK / "voice_full.wav"
+    concat_wavs(wavs, full, gap)
+    return full, lens[0] + gap, lens[1] + gap, lens[2]
+
+
 # --------------------------------------------------------------------------
 # 3) Images
 # --------------------------------------------------------------------------
 W, H = 1280, 720
 
 
-def prepare_image(src, dst):
-    from PIL import Image, ImageOps
+def prepare_image(src, dst, mode="fill"):
+    """fill = crop to 16:9 (photos). contain = whole image on blurred background (portraits, maps, flags)."""
+    from PIL import Image, ImageEnhance, ImageFilter, ImageOps
 
     with Image.open(src) as im:
-        im = ImageOps.exif_transpose(im).convert("RGB")
-        im = ImageOps.fit(im, (W, H), method=Image.LANCZOS, centering=(0.5, 0.5))
-        im.save(dst, "JPEG", quality=88)
+        im = ImageOps.exif_transpose(im)
+        rgba = im.convert("RGBA")
+        base = Image.new("RGBA", rgba.size, (255, 255, 255, 255))
+        base.alpha_composite(rgba)  # transparent areas (flags, svg) become white
+        im = base.convert("RGB")
+        if mode == "contain":
+            bg = ImageOps.fit(im, (W, H), method=Image.LANCZOS)
+            bg = bg.filter(ImageFilter.GaussianBlur(28))
+            bg = ImageEnhance.Brightness(bg).enhance(0.45)
+            fg = ImageOps.contain(im, (W, H), method=Image.LANCZOS)
+            bg.paste(fg, ((W - fg.width) // 2, (H - fg.height) // 2))
+            out = bg
+        else:
+            out = ImageOps.fit(im, (W, H), method=Image.LANCZOS, centering=(0.5, 0.5))
+        add_watermark(out).save(dst, "JPEG", quality=88)
 
 
-def gradient_image(dst):
+FONT_CANDIDATES = [
+    "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
+    "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf",
+    "C:/Windows/Fonts/arialbd.ttf",
+]
+
+
+def get_font(size):
+    from PIL import ImageFont
+
+    for p in FONT_CANDIDATES:
+        if os.path.exists(p):
+            try:
+                return ImageFont.truetype(p, size)
+            except Exception:
+                pass
+    try:
+        return ImageFont.load_default(size=size)
+    except TypeError:
+        return ImageFont.load_default()
+
+
+def add_watermark(im):
+    from PIL import Image, ImageDraw
+
+    base = im.convert("RGBA")
+    layer = Image.new("RGBA", base.size, (0, 0, 0, 0))
+    d = ImageDraw.Draw(layer)
+    font = get_font(30)
+    box = d.textbbox((0, 0), WATERMARK_TEXT, font=font)
+    tw, th = box[2] - box[0], box[3] - box[1]
+    pad = 12
+    x1 = base.width - tw - 2 * pad - 24
+    y1 = base.height - th - 2 * pad - 20
+    d.rounded_rectangle([x1, y1, x1 + tw + 2 * pad, y1 + th + 2 * pad], radius=10, fill=(0, 0, 0, 110))
+    d.text((x1 + pad - box[0], y1 + pad - box[1]), WATERMARK_TEXT, font=font, fill=(255, 255, 255, 210))
+    return Image.alpha_composite(base, layer).convert("RGB")
+
+
+def _gradient_bg():
     from PIL import Image, ImageDraw
 
     c1 = (random.randint(10, 40), random.randint(20, 60), random.randint(60, 120))
@@ -383,76 +500,200 @@ def gradient_image(dst):
     for y in range(H):
         t = y / (H - 1)
         d.line([(0, y), (W, y)], fill=tuple(int(c1[i] * (1 - t) + c2[i] * t) for i in range(3)))
-    im.save(dst, "JPEG", quality=88)
+    return im
 
 
-def fetch_images(keywords, folder, want=8):
-    folder.mkdir(parents=True, exist_ok=True)
-    prepared = []
-    urls = []
-    if PIXABAY_API_KEY:
-        for kw in keywords[:8]:
-            try:
-                r = requests.get(
-                    "https://pixabay.com/api/",
-                    params={
-                        "key": PIXABAY_API_KEY,
-                        "q": str(kw)[:90],
-                        "image_type": "photo",
-                        "orientation": "horizontal",
-                        "per_page": 6,
-                        "safesearch": "true",
-                        "min_width": 1280,
-                    },
-                    timeout=30,
-                )
-                hits = r.json().get("hits", []) if r.status_code == 200 else []
-                random.shuffle(hits)
-                for h in hits[:2]:
-                    u = h.get("largeImageURL") or h.get("webformatURL")
-                    if u and u not in urls:
-                        urls.append(u)
-            except Exception as e:
-                log(f"Pixabay search error for '{kw}': {str(e)[:150]}")
-    else:
-        log("PIXABAY_API_KEY missing - using gradient backgrounds")
+def gradient_image(dst):
+    add_watermark(_gradient_bg()).save(dst, "JPEG", quality=88)
 
-    for i, u in enumerate(urls[:want + 4]):
-        if len(prepared) >= want:
+
+def title_card(dst):
+    """Intro/outro card with the channel name (Latin text, so it renders everywhere)."""
+    from PIL import ImageDraw
+
+    im = _gradient_bg()
+    d = ImageDraw.Draw(im)
+    big, small = get_font(92), get_font(36)
+    name = WATERMARK_TEXT
+    b1 = d.textbbox((0, 0), name, font=big)
+    d.text(((W - (b1[2] - b1[0])) / 2 - b1[0], H / 2 - 90), name, font=big, fill=(255, 255, 255))
+    d.rectangle([W / 2 - 160, H / 2 + 40, W / 2 + 160, H / 2 + 44], fill=(220, 60, 60))
+    sub = "POLITICAL NEWS BULLETIN"
+    b2 = d.textbbox((0, 0), sub, font=small)
+    d.text(((W - (b2[2] - b2[0])) / 2 - b2[0], H / 2 + 70), sub, font=small, fill=(200, 210, 230))
+    im.save(dst, "JPEG", quality=90)
+
+
+# ---- Wikipedia / Wikimedia Commons: people, countries, maps, places ----------
+WIKI_UA = {"User-Agent": "AntarticaNewsBot/1.0 (automated news video project)"}
+GOOD_EXT = (".jpg", ".jpeg", ".png", ".svg", ".webp")
+
+
+def _commons_filename(url):
+    """Extract the Commons file name from an upload.wikimedia.org URL."""
+    try:
+        path = url.split("/wikipedia/commons/", 1)[1]
+    except IndexError:
+        return None
+    segs = path.split("/")
+    name = segs[3] if segs and segs[0] == "thumb" and len(segs) > 3 else (segs[2] if len(segs) > 2 else None)
+    return unquote(name) if name else None
+
+
+def wiki_lead_image(title):
+    """Return (filename, width) of the Wikipedia article's lead image if it is on Commons."""
+    from urllib.parse import quote
+
+    url = "https://en.wikipedia.org/api/rest_v1/page/summary/" + quote(title.strip().replace(" ", "_"), safe="")
+    r = requests.get(url, headers=WIKI_UA, timeout=20)
+    if r.status_code != 200:
+        return None
+    j = r.json()
+    if j.get("type") == "disambiguation":
+        return None
+    img = j.get("originalimage") or j.get("thumbnail") or {}
+    src = img.get("source", "")
+    if "/wikipedia/commons/" not in src:
+        return None  # local en.wikipedia files are often non-free: skip
+    fname = _commons_filename(src)
+    if not fname or not fname.lower().endswith(GOOD_EXT):
+        return None
+    width = int(img.get("width") or 0)
+    if width and width < 400:
+        return None
+    return fname, width
+
+
+def commons_credit(fname):
+    """Return (license, author) or None if the license is not safe to reuse."""
+    r = requests.get(
+        "https://commons.wikimedia.org/w/api.php",
+        params={"action": "query", "titles": "File:" + fname, "prop": "imageinfo",
+                "iiprop": "extmetadata", "format": "json", "formatversion": 2},
+        headers=WIKI_UA, timeout=20,
+    )
+    md = r.json()["query"]["pages"][0]["imageinfo"][0]["extmetadata"]
+    lic = (md.get("LicenseShortName", {}).get("value") or "").strip()
+    low = lic.lower()
+    if not lic or "fair" in low or "non-free" in low or "-nc" in low or "-nd" in low:
+        return None
+    artist = re.sub(r"<[^>]+>", "", md.get("Artist", {}).get("value") or "")
+    artist = re.sub(r"\s+", " ", unescape(artist)).strip()[:60] or "unknown author"
+    return lic, artist
+
+
+def download_commons(fname, width, dst_raw):
+    from urllib.parse import quote
+
+    w = min(1280, width) if width else 1280
+    url = f"https://commons.wikimedia.org/wiki/Special:FilePath/{quote(fname)}?width={w}"
+    r = requests.get(url, headers=WIKI_UA, timeout=40)
+    if r.status_code != 200 or len(r.content) < 3000:
+        return False
+    dst_raw.write_bytes(r.content)
+    return True
+
+
+def wiki_images(topics, folder, want=10):
+    paths, credits, used = [], [], set()
+    for topic in topics:
+        if len(paths) >= want:
+            break
+        try:
+            found = wiki_lead_image(str(topic))
+            if not found or found[0] in used:
+                log(f"Wikipedia: no usable image for '{topic}'")
+                continue
+            fname, width = found
+            cred = commons_credit(fname)
+            if not cred:
+                log(f"Wikipedia: license not suitable for '{topic}'")
+                continue
+            raw = folder / f"wraw_{len(paths)}.img"
+            if not download_commons(fname, width, raw):
+                continue
+            dst = folder / f"img_w{len(paths):02d}.jpg"
+            prepare_image(raw, dst, mode="contain")
+            paths.append(dst)
+            used.add(fname)
+            credits.append(f"{topic}: {cred[1]} / {cred[0]} (Wikimedia Commons)")
+            log(f"Wikipedia image OK: {topic} -> {fname}")
+            time.sleep(0.4)
+        except Exception as e:
+            log(f"Wikipedia error for '{topic}': {str(e)[:150]}")
+    return paths, credits
+
+
+# ---- Pixabay: generic fallback ---------------------------------------------
+def pixabay_images(keywords, folder, want=6):
+    paths, urls = [], []
+    if not PIXABAY_API_KEY:
+        return paths
+    for kw in keywords[:6]:
+        try:
+            r = requests.get(
+                "https://pixabay.com/api/",
+                params={"key": PIXABAY_API_KEY, "q": str(kw)[:90], "image_type": "photo",
+                        "orientation": "horizontal", "per_page": 5, "safesearch": "true",
+                        "min_width": 1280},
+                timeout=30,
+            )
+            hits = r.json().get("hits", []) if r.status_code == 200 else []
+            for h in hits[:2]:
+                u = h.get("largeImageURL") or h.get("webformatURL")
+                if u and u not in urls:
+                    urls.append(u)
+        except Exception as e:
+            log(f"Pixabay search error for '{kw}': {str(e)[:150]}")
+    for i, u in enumerate(urls):
+        if len(paths) >= want:
             break
         try:
             r = requests.get(u, timeout=40, headers={"User-Agent": "Mozilla/5.0"})
             if r.status_code != 200 or len(r.content) < 5000:
                 continue
-            raw = folder / f"raw_{i}.img"
+            raw = folder / f"praw_{i}.img"
             raw.write_bytes(r.content)
-            dst = folder / f"img_{len(prepared):02d}.jpg"
-            prepare_image(raw, dst)
-            prepared.append(dst)
+            dst = folder / f"img_p{len(paths):02d}.jpg"
+            prepare_image(raw, dst, mode="fill")
+            paths.append(dst)
         except Exception as e:
-            log(f"Image download/convert error: {str(e)[:150]}")
+            log(f"Pixabay download error: {str(e)[:150]}")
+    return paths
 
-    while len(prepared) < 3:  # guarantee a minimum number of frames
-        dst = folder / f"img_{len(prepared):02d}.jpg"
+
+def fetch_story_images(topics, keywords, folder):
+    folder.mkdir(parents=True, exist_ok=True)
+    topics = [t for t in topics if isinstance(t, str) and t.strip()]
+    keywords = [k for k in keywords if isinstance(k, str) and k.strip()]
+    paths, credits = wiki_images(topics, folder)
+    if len(paths) < 4:
+        log(f"Only {len(paths)} Wikipedia images - adding Pixabay photos")
+        paths += pixabay_images(keywords, folder, want=6 - len(paths) + 2)
+    while len(paths) < 3:  # guarantee a minimum number of frames
+        dst = folder / f"img_g{len(paths):02d}.jpg"
         gradient_image(dst)
-        prepared.append(dst)
-    log(f"Images ready: {len(prepared)}")
-    return prepared
+        paths.append(dst)
+    log(f"Images ready: {len(paths)} ({len(credits)} from Wikipedia)")
+    return paths, credits
 
 
 # --------------------------------------------------------------------------
 # 4) Video
 # --------------------------------------------------------------------------
-def build_video(images, audio, audio_len, out):
+def build_video(images, card, audio, intro_len, body_len, outro_len, out):
     n = len(images)
-    slide = min(max(audio_len / n, 5.0), 12.0)
-    count = max(n, math.ceil(audio_len / slide))
-    seq = [images[i % n] for i in range(count)]
+    per = min(max(body_len / n, 5.0), 18.0)
+    count = max(1, math.ceil(body_len / per))
+    per = body_len / count
+    seq = [(card, intro_len)] + [(images[i % n], per) for i in range(count)] + [(card, outro_len)]
+    total = intro_len + body_len + outro_len
+
     lines = []
-    for p in seq:
+    for p, d in seq:
         lines.append(f"file '{p.as_posix()}'")
-        lines.append(f"duration {slide:.3f}")
-    lines.append(f"file '{seq[-1].as_posix()}'")  # ffmpeg concat quirk
+        lines.append(f"duration {d:.3f}")
+    lines.append(f"file '{seq[-1][0].as_posix()}'")  # ffmpeg concat quirk
     list_file = WORK / "slides.txt"
     list_file.write_text("\n".join(lines), encoding="utf-8")
 
@@ -464,12 +705,13 @@ def build_video(images, audio, audio_len, out):
         "-r", "25",
         "-c:v", "libx264", "-preset", "veryfast", "-crf", "24",
         "-c:a", "aac", "-b:a", "128k", "-ar", "44100",
-        "-shortest", "-movflags", "+faststart",
+        "-t", f"{total:.3f}",
+        "-movflags", "+faststart",
         str(out),
     ])
     if not out.exists() or out.stat().st_size < 50_000:
         raise RuntimeError("Video file was not created correctly")
-    log(f"Video ready: {out.stat().st_size / 1_000_000:.1f} MB, {audio_len:.0f}s")
+    log(f"Video ready: {out.stat().st_size / 1_000_000:.1f} MB, {total:.0f}s")
 
 
 # --------------------------------------------------------------------------
@@ -504,8 +746,11 @@ def build_description(d):
         "AI-generated news summary with a synthetic voice. Please verify details with the original sources.",
         "ملخص إخباري مُعدّ بالذكاء الاصطناعي وبصوت اصطناعي. يُرجى التحقق من المصادر الأصلية.",
         "",
-        "Images: Pixabay",
+        "Images: Wikimedia Commons / Pixabay",
     ]
+    credits = d.get("_credits") or []
+    if credits:
+        parts += ["Image credits:"] + [f"- {c}" for c in credits[:12]]
     return "\n".join(parts)[:4900]
 
 
@@ -603,15 +848,18 @@ def main():
     log(f"Story: {news['headline_en']}")
 
     script = news["script_" + VIDEO_LANGUAGE]
-    audio = WORK / "voice.mp3"
-    make_audio(script, VIDEO_LANGUAGE, audio)
-    length = audio_duration(audio)
-    log(f"Audio length: {length:.0f}s")
+    voice, intro_len, body_len, outro_len = make_voice_track(script, VIDEO_LANGUAGE)
+    log(f"Audio: intro {intro_len:.0f}s + story {body_len:.0f}s + outro {outro_len:.0f}s")
 
-    images = fetch_images(news["image_keywords"], WORK / "images")
+    images, credits = fetch_story_images(
+        news.get("visual_topics") or [], news.get("image_keywords") or [], WORK / "images")
+    news["_credits"] = credits
+
+    card = WORK / "card.jpg"
+    title_card(card)
 
     video = WORK / "video.mp4"
-    build_video(images, audio, length, video)
+    build_video(images, card, voice, intro_len, body_len, outro_len, video)
 
     title = safe_title(news["youtube_title_" + VIDEO_LANGUAGE])
     video_id = None
