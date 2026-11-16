@@ -854,7 +854,10 @@ def build_description(d):
     sources = d.get("sources")
     src = ", ".join(str(s) for s in sources[:6]) if isinstance(sources, list) else ""
     today = datetime.now(timezone.utc)
-    parts = [headline, f"Date / التاريخ: {today:%Y-%m-%d}", ""]
+    from zoneinfo import ZoneInfo
+    local = today.astimezone(ZoneInfo("Europe/Berlin"))
+    parts = [headline, f"Date / التاريخ: {today:%Y-%m-%d}",
+             f"Time / الوقت: {local:%H:%M} (Berlin) | {today:%H:%M} UTC", ""]
     if src:
         parts += [f"Sources / المصادر: {src}", ""]
     parts += [
