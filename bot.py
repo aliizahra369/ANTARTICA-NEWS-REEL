@@ -75,17 +75,33 @@ CHANNEL_NAME_AR = env("CHANNEL_NAME_AR", "أنتاركتيكا نيوز")
 WATERMARK_TEXT = env("WATERMARK_TEXT", CHANNEL_NAME.upper())
 
 
-def intro_outro(lang):
+def clean_sources(sources, limit=4):
+    out = []
+    if isinstance(sources, list):
+        for x in sources:
+            t = re.sub(r"<[^>]+>", "", str(x))
+            t = re.sub(r"[<>\[\]]", "", t).strip()
+            if t and t.lower() not in [o.lower() for o in out]:
+                out.append(t)
+            if len(out) >= limit:
+                break
+    return out
+
+
+def intro_outro(lang, sources=None):
+    names = clean_sources(sources)
     if lang == "ar":
         n = CHANNEL_NAME_AR
+        src = ("اعتمدت هذه النشرة على تقارير من " + "، ".join(names) + ". ") if names else ""
         return (
             f"مرحباً بكم في {n}، نشرتكم الإخبارية السياسية. إليكم أبرز ما يجري الآن.",
-            f"كان هذا موجز {n}. شكراً لمتابعتكم. لا تنسوا الاشتراك في القناة وتفعيل جرس التنبيهات، وإلى اللقاء في النشرة القادمة.",
+            f"{src}كان هذا موجز {n}. شكراً لمتابعتكم. لا تنسوا الاشتراك في القناة وتفعيل جرس التنبيهات، وإلى اللقاء في النشرة القادمة.",
         )
     n = CHANNEL_NAME
+    src = ("This bulletin draws on reporting from " + ", ".join(names) + ". ") if names else ""
     return (
         f"Welcome to {n}, your political news bulletin. Here is what is happening now.",
-        f"That was {n}. Thank you for watching. Please subscribe and turn on notifications. See you in the next bulletin.",
+        f"{src}That was {n}. Thank you for watching. Please subscribe and turn on notifications. See you in the next bulletin.",
     )
 
 
@@ -245,6 +261,7 @@ Choose ONE story. It must NOT be similar to these recently published stories:
 Rules:
 - Report only facts found in the provided sources. Attribute claims (for example "according to Reuters"). No speculation, no invented quotes, no sensational language. Neutral tone; present the main sides when relevant.
 - The scripts are spoken narration: plain text only. No markdown, no headings, no bullet points, no stage directions, no emojis, no URLs, no citation numbers.
+- Name the source outlet inside the narration at least twice, in the sentence itself (for example \"according to BBC News\" / \"بحسب بي بي سي\"), and list in \"sources\" only outlets that are really named in the provided items.
 - No greeting, no channel name and no sign-off in the scripts: the channel adds its own intro and outro.
 - Each script must be 380 to 560 words (about 3 to 4 minutes spoken). Start with a one-sentence hook and end with a one-sentence wrap-up.
 - script_ar must be written in clear Modern Standard Arabic.
@@ -310,6 +327,37 @@ def validate_news(d):
     return d
 
 
+ANTHROPIC_API_KEY = env("ANTHROPIC_API_KEY")
+ANTHROPIC_MODEL = env("ANTHROPIC_MODEL", "claude-sonnet-5-5")
+
+
+def claude_generate(prompt):
+    import anthropic
+
+    client = anthropic.Anthropic(api_key=ANTHROPIC_API_KEY)
+    resp = client.messages.create(
+        model=ANTHROPIC_MODEL,
+        max_tokens=6000,
+        temperature=0.5,
+        messages=[{"role": "user", "content": prompt}],
+    )
+    text = "".join(getattr(b, "text", "") for b in resp.content).strip()
+    if not text:
+        raise RuntimeError("empty response from Claude")
+    return ANTHROPIC_MODEL, text
+
+
+def llm_generate(prompt, use_search=False):
+    """Claude when ANTHROPIC_API_KEY is set (and no web search is needed), otherwise Gemini."""
+    if ANTHROPIC_API_KEY and not use_search:
+        try:
+            log(f"Claude: model={ANTHROPIC_MODEL}")
+            return claude_generate(prompt)
+        except Exception as e:
+            log(f"Claude error, falling back to Gemini: {str(e)[:300]}")
+    return gemini_generate(prompt, use_search=use_search)
+
+
 def get_news(recent_titles):
     headlines = fetch_headlines()
     use_search = len(headlines) < 6
@@ -318,16 +366,16 @@ def get_news(recent_titles):
     prompt = build_prompt(recent_titles, None if use_search else headlines)
     last = None
     for attempt in range(1, 4):
-        model, text = gemini_generate(prompt, use_search=use_search)
+        model, text = llm_generate(prompt, use_search=use_search)
         try:
             data = validate_news(parse_json(text))
             data["_model"] = model
             return data
         except Exception as e:
             last = e
-            log(f"Bad Gemini output (attempt {attempt}): {e}")
+            log(f"Bad model output (attempt {attempt}): {e}")
             time.sleep(5)
-    raise RuntimeError(f"Gemini did not return usable JSON: {last}")
+    raise RuntimeError(f"The model did not return usable JSON: {last}")
 
 
 # --------------------------------------------------------------------------
@@ -408,9 +456,9 @@ def concat_wavs(parts, out, gap=0.4):
                     o.writeframes(b"\x00" * silence)
 
 
-def make_voice_track(script, lang, gap=0.4):
+def make_voice_track(script, lang, sources=None, gap=0.4):
     """Intro + story + outro. Durations are measured on decoded WAV, so they are exact."""
-    intro_txt, outro_txt = intro_outro(lang)
+    intro_txt, outro_txt = intro_outro(lang, sources)
     wavs, lens = [], []
     for name, text in (("intro", intro_txt), ("body", script), ("outro", outro_txt)):
         mp3, wav = WORK / f"{name}.mp3", WORK / f"{name}.wav"
@@ -507,20 +555,30 @@ def gradient_image(dst):
     add_watermark(_gradient_bg()).save(dst, "JPEG", quality=88)
 
 
-def title_card(dst):
-    """Intro/outro card with the channel name (Latin text, so it renders everywhere)."""
+def title_card(dst, sources=None):
+    """Intro/outro card with the channel name (Latin text, so it renders everywhere).
+    When sources are given (end card), they are written under the title."""
     from PIL import ImageDraw
 
     im = _gradient_bg()
     d = ImageDraw.Draw(im)
-    big, small = get_font(92), get_font(36)
+    big, small, mid = get_font(92), get_font(36), get_font(40)
+    shift = -50 if sources else 0
     name = WATERMARK_TEXT
     b1 = d.textbbox((0, 0), name, font=big)
-    d.text(((W - (b1[2] - b1[0])) / 2 - b1[0], H / 2 - 90), name, font=big, fill=(255, 255, 255))
-    d.rectangle([W / 2 - 160, H / 2 + 40, W / 2 + 160, H / 2 + 44], fill=(220, 60, 60))
+    d.text(((W - (b1[2] - b1[0])) / 2 - b1[0], H / 2 - 90 + shift), name, font=big, fill=(255, 255, 255))
+    d.rectangle([W / 2 - 160, H / 2 + 40 + shift, W / 2 + 160, H / 2 + 44 + shift], fill=(220, 60, 60))
     sub = "POLITICAL NEWS BULLETIN"
     b2 = d.textbbox((0, 0), sub, font=small)
-    d.text(((W - (b2[2] - b2[0])) / 2 - b2[0], H / 2 + 70), sub, font=small, fill=(200, 210, 230))
+    d.text(((W - (b2[2] - b2[0])) / 2 - b2[0], H / 2 + 70 + shift), sub, font=small, fill=(200, 210, 230))
+    names = clean_sources(sources)
+    if names:
+        line = "Sources: " + "  |  ".join(names)
+        while d.textlength(line, font=mid) > W - 120 and len(names) > 1:
+            names = names[:-1]
+            line = "Sources: " + "  |  ".join(names)
+        b3 = d.textbbox((0, 0), line, font=mid)
+        d.text(((W - (b3[2] - b3[0])) / 2 - b3[0], H / 2 + 150), line, font=mid, fill=(255, 255, 255))
     im.save(dst, "JPEG", quality=90)
 
 
@@ -733,7 +791,7 @@ def fetch_story_images(topics, keywords, folder, target=16):
 # --------------------------------------------------------------------------
 # 4) Video
 # --------------------------------------------------------------------------
-def build_video(images, card, audio, intro_len, body_len, outro_len, out):
+def build_video(images, card, audio, intro_len, body_len, outro_len, out, end_card=None):
     n = len(images)
     count = max(1, round(body_len / 8.0))          # one image about every 8 seconds
     if count <= n:                                  # enough images: use each one only once
@@ -742,7 +800,7 @@ def build_video(images, card, audio, intro_len, body_len, outro_len, out):
         count = max(n, math.ceil(body_len / 16.0))
         chosen = [images[i % n] for i in range(count)]
     per = body_len / count
-    seq = [(card, intro_len)] + [(p, per) for p in chosen] + [(card, outro_len)]
+    seq = [(card, intro_len)] + [(p, per) for p in chosen] + [(end_card or card, outro_len)]
     total = intro_len + body_len + outro_len
 
     lines = []
@@ -795,7 +853,8 @@ def build_description(d):
     headline = d["headline_" + VIDEO_LANGUAGE]
     sources = d.get("sources")
     src = ", ".join(str(s) for s in sources[:6]) if isinstance(sources, list) else ""
-    parts = [headline, ""]
+    today = datetime.now(timezone.utc)
+    parts = [headline, f"Date / التاريخ: {today:%Y-%m-%d}", ""]
     if src:
         parts += [f"Sources / المصادر: {src}", ""]
     parts += [
@@ -882,7 +941,7 @@ def upload_youtube(video, title, description, tags):
 # --------------------------------------------------------------------------
 def check_env():
     missing = []
-    if not GEMINI_API_KEY:
+    if not GEMINI_API_KEY and not ANTHROPIC_API_KEY:
         missing.append("GEMINI_API_KEY")
     if not DRY_RUN:
         for name, val in (("YOUTUBE_CLIENT_ID", YT_CLIENT_ID),
@@ -904,7 +963,7 @@ def main():
     log(f"Story: {news['headline_en']}")
 
     script = news["script_" + VIDEO_LANGUAGE]
-    voice, intro_len, body_len, outro_len = make_voice_track(script, VIDEO_LANGUAGE)
+    voice, intro_len, body_len, outro_len = make_voice_track(script, VIDEO_LANGUAGE, news.get("sources"))
     log(f"Audio: intro {intro_len:.0f}s + story {body_len:.0f}s + outro {outro_len:.0f}s")
 
     images, credits = fetch_story_images(
@@ -914,9 +973,11 @@ def main():
 
     card = WORK / "card.jpg"
     title_card(card)
+    end_card = WORK / "end_card.jpg"
+    title_card(end_card, news.get("sources"))
 
     video = WORK / "video.mp4"
-    build_video(images, card, voice, intro_len, body_len, outro_len, video)
+    build_video(images, card, voice, intro_len, body_len, outro_len, video, end_card)
 
     title = safe_title(news["youtube_title_" + VIDEO_LANGUAGE])
     video_id = None
