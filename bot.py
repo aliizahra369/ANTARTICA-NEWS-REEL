@@ -88,9 +88,27 @@ def clean_sources(sources, limit=4):
     return out
 
 
+AR_SPOKEN = {
+    "dw": "دويتشه فيله", "deutsche welle": "دويتشه فيله", "dw news": "دويتشه فيله",
+    "bbc": "بي بي سي", "bbc news": "بي بي سي نيوز",
+    "al jazeera": "الجزيرة", "aljazeera": "الجزيرة", "al jazeera english": "الجزيرة",
+    "the guardian": "الغارديان", "guardian": "الغارديان",
+    "npr": "إن بي آر", "france 24": "فرانس ٢٤", "france24": "فرانس ٢٤",
+    "reuters": "رويترز", "associated press": "أسوشيتد برس", "ap": "أسوشيتد برس",
+    "afp": "وكالة فرانس برس", "cnn": "سي إن إن", "bloomberg": "بلومبرغ",
+}
+
+
+def spoken_source(name, lang):
+    if lang != "ar":
+        return name
+    return AR_SPOKEN.get(name.strip().lower(), name)
+
+
 def intro_outro(lang, sources=None):
     names = clean_sources(sources)
     if lang == "ar":
+        names = [spoken_source(x, "ar") for x in names]
         n = CHANNEL_NAME_AR
         src = ("اعتمدت هذه النشرة على تقارير من " + "، ".join(names) + ". ") if names else ""
         return (
@@ -264,7 +282,7 @@ Rules:
 - Name the source outlet inside the narration at least twice, in the sentence itself (for example \"according to BBC News\" / \"بحسب بي بي سي\"), and list in \"sources\" only outlets that are really named in the provided items.
 - No greeting, no channel name and no sign-off in the scripts: the channel adds its own intro and outro.
 - Each script must be 380 to 560 words (about 3 to 4 minutes spoken). Start with a one-sentence hook and end with a one-sentence wrap-up.
-- script_ar must be written in clear Modern Standard Arabic.
+- script_ar must be written in clear Modern Standard Arabic. Write every outlet and organisation name in Arabic letters exactly as it is pronounced (DW = دويتشه فيله, BBC = بي بي سي, NPR = إن بي آر, Guardian = الغارديان, Al Jazeera = الجزيرة, France 24 = فرانس ٢٤); never leave Latin letters or abbreviations in script_ar.
 
 Return ONLY one valid JSON object, no markdown fences, with exactly these keys:
 {{
@@ -936,6 +954,8 @@ def upload_youtube(video, title, description, tags):
                 time.sleep(2 ** retries)
                 continue
             raise
+    ch = (response.get("snippet") or {}).get("channelId", "?")
+    log(f"Uploaded to channelId={ch} ({(response.get('snippet') or {}).get('channelTitle','')})")
     return response["id"]
 
 
