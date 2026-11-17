@@ -95,7 +95,10 @@ AR_SPOKEN = {
     "the guardian": "الغارديان", "guardian": "الغارديان",
     "npr": "إن بي آر", "france 24": "فرانس ٢٤", "france24": "فرانس ٢٤",
     "reuters": "رويترز", "associated press": "أسوشيتد برس", "ap": "أسوشيتد برس",
-    "afp": "وكالة فرانس برس", "cnn": "سي إن إن", "bloomberg": "بلومبرغ",
+    "afp": "وكالة فرانس برس", "euronews": "يورونيوز",
+    "channel news asia": "قناة نيوز آسيا", "cna": "قناة نيوز آسيا",
+    "south china morning post": "ساوث تشاينا مورنينغ بوست",
+    "the japan times": "جابان تايمز", "japan times": "جابان تايمز", "cnn": "سي إن إن", "bloomberg": "بلومبرغ",
 }
 
 
@@ -179,7 +182,7 @@ def gemini_generate(prompt, use_search=False):
     from google import genai
     from google.genai import types
 
-    client = genai.Client(api_key=GEMINI_API_KEY)
+    client = genai.Client(api_key=GEMINI_API_KEY, http_options=types.HttpOptions(timeout=150000))
     kwargs = {"temperature": 0.5}
     if use_search:
         kwargs["tools"] = [types.Tool(google_search=types.GoogleSearch())]
@@ -209,21 +212,32 @@ def gemini_generate(prompt, use_search=False):
 # --------------------------------------------------------------------------
 # News feeds (RSS) - gives Gemini real headlines without the paid search tool
 # --------------------------------------------------------------------------
-FEEDS = {
-    "BBC News": "https://feeds.bbci.co.uk/news/world/rss.xml",
-    "Al Jazeera": "https://www.aljazeera.com/xml/rss/all.xml",
-    "DW": "https://rss.dw.com/rdf/rss-en-world",
-    "The Guardian": "https://www.theguardian.com/world/rss",
-    "NPR": "https://feeds.npr.org/1004/rss.xml",
-    "France 24": "https://www.france24.com/en/rss",
-}
+# (outlet, region, url) - several regions so each bulletin can cover Europe, the Americas and Asia
+FEEDS = [
+    ("BBC News", "Europe", "https://feeds.bbci.co.uk/news/world/europe/rss.xml"),
+    ("BBC News", "Americas", "https://feeds.bbci.co.uk/news/world/us_and_canada/rss.xml"),
+    ("BBC News", "Americas", "https://feeds.bbci.co.uk/news/world/latin_america/rss.xml"),
+    ("BBC News", "Asia", "https://feeds.bbci.co.uk/news/world/asia/rss.xml"),
+    ("BBC News", "Middle East", "https://feeds.bbci.co.uk/news/world/middle_east/rss.xml"),
+    ("BBC News", "Africa", "https://feeds.bbci.co.uk/news/world/africa/rss.xml"),
+    ("DW", "Europe", "https://rss.dw.com/rdf/rss-en-world"),
+    ("France 24", "Europe", "https://www.france24.com/en/europe/rss"),
+    ("Euronews", "Europe", "https://www.euronews.com/rss?format=mrss&level=theme&name=news"),
+    ("The Guardian", "Americas", "https://www.theguardian.com/us-news/rss"),
+    ("The Guardian", "World", "https://www.theguardian.com/world/rss"),
+    ("NPR", "Americas", "https://feeds.npr.org/1004/rss.xml"),
+    ("Al Jazeera", "World", "https://www.aljazeera.com/xml/rss/all.xml"),
+    ("Channel News Asia", "Asia", "https://www.channelnewsasia.com/api/v1/rss-outbound-feed?_format=xml&category=6511"),
+    ("South China Morning Post", "Asia", "https://www.scmp.com/rss/91/feed"),
+    ("The Japan Times", "Asia", "https://www.japantimes.co.jp/feed/"),
+]
 
 
 def _local(tag):
     return tag.rsplit("}", 1)[-1].lower()
 
 
-def parse_feed(xml_bytes, source, limit=8):
+def parse_feed(xml_bytes, source, region="World", limit=6):
     items = []
     root = ET.fromstring(xml_bytes)
     for el in root.iter():
@@ -232,70 +246,86 @@ def parse_feed(xml_bytes, source, limit=8):
         d = {_local(c.tag): (c.text or "") for c in el}
         title = unescape(re.sub(r"<[^>]+>", "", d.get("title", ""))).strip()
         desc = unescape(re.sub(r"<[^>]+>", " ", d.get("description", ""))).strip()
-        desc = re.sub(r"\s+", " ", desc)[:300]
+        desc = re.sub(r"\s+", " ", desc)[:260]
         if title:
-            items.append({"source": source, "title": title, "summary": desc})
+            items.append({"source": source, "region": region, "title": title, "summary": desc})
         if len(items) >= limit:
             break
     return items
 
 
+def _fetch_one(feed):
+    name, region, url = feed
+    try:
+        r = requests.get(url, timeout=12, headers={"User-Agent": "Mozilla/5.0"})
+        if r.status_code == 200:
+            return name, region, parse_feed(r.content, name, region), None
+        return name, region, [], f"HTTP {r.status_code}"
+    except Exception as e:
+        return name, region, [], str(e)[:120]
+
+
 def fetch_headlines():
+    from concurrent.futures import ThreadPoolExecutor
+
     allitems = []
-    for name, url in FEEDS.items():
-        try:
-            r = requests.get(url, timeout=25, headers={"User-Agent": "Mozilla/5.0"})
-            if r.status_code == 200:
-                got = parse_feed(r.content, name)
-                log(f"RSS {name}: {len(got)} items")
-                allitems += got
+    with ThreadPoolExecutor(max_workers=8) as ex:
+        for name, region, got, err in ex.map(_fetch_one, FEEDS):
+            if err:
+                log(f"RSS {name} [{region}] error: {err}")
             else:
-                log(f"RSS {name}: HTTP {r.status_code}")
-        except Exception as e:
-            log(f"RSS {name} error: {str(e)[:120]}")
+                log(f"RSS {name} [{region}]: {len(got)} items")
+                allitems += got
     return allitems
 
 
 def build_prompt(recent_titles, headlines=None):
     today = datetime.now(timezone.utc).strftime("%A, %d %B %Y")
-    recent = "\n".join(f"- {t}" for t in recent_titles[-15:]) or "- (none yet)"
+    recent = "\n".join(f"- {t}" for t in recent_titles[-24:]) or "- (none yet)"
+    lang_name = "Modern Standard Arabic" if VIDEO_LANGUAGE == "ar" else "English"
     if headlines:
-        lines = [f"[{h['source']}] {h['title']} :: {h['summary']}" for h in headlines]
+        lines = [f"[{h.get('region', 'World')} | {h['source']}] {h['title']} :: {h['summary']}"
+                 for h in headlines]
         source_text = (
-            "Below are today's headlines from major news outlets. Pick the most important POLITICAL "
-            "story from them and use ONLY facts contained in these items (combine items about the "
-            "same story). Do not add facts that are not in the items.\n\nHEADLINES:\n"
-            + "\n".join(lines)
+            "Below are today's headlines from major news outlets, tagged with [region | outlet]. "
+            "Use ONLY facts contained in these items (combine items about the same story). "
+            "Do not add facts that are not in the items.\n\nHEADLINES:\n" + "\n".join(lines)
         )
     else:
         source_text = ("Use Google Search to find the most important political news of the last "
-                       "24 hours worldwide.")
+                       "24 hours worldwide, from several regions.")
     return f"""You are the editor of an independent political news video channel.
 Today is {today} (UTC). {source_text}
 
-Choose ONE story. It must NOT be similar to these recently published stories:
+Produce ONE news bulletin made of 4 DIFFERENT stories (never fewer than 3). Choose the most important political / diplomatic / economic-policy stories and spread them across regions: at least one from Europe, one from the Americas and one from Asia; the 4th may be from the Middle East, Africa or any region with the biggest news. The 4 stories must be about different countries or events, and none may resemble these recently published stories:
 {recent}
 
 Rules:
-- Report only facts found in the provided sources. Attribute claims (for example "according to Reuters"). No speculation, no invented quotes, no sensational language. Neutral tone; present the main sides when relevant.
-- The scripts are spoken narration: plain text only. No markdown, no headings, no bullet points, no stage directions, no emojis, no URLs, no citation numbers.
-- Name the source outlet inside the narration at least twice, in the sentence itself (for example \"according to BBC News\" / \"بحسب بي بي سي\"), and list in \"sources\" only outlets that are really named in the provided items.
-- No greeting, no channel name and no sign-off in the scripts: the channel adds its own intro and outro.
-- Each script must be 380 to 560 words (about 3 to 4 minutes spoken). Start with a one-sentence hook and end with a one-sentence wrap-up.
-- script_ar must be written in clear Modern Standard Arabic. Write every outlet and organisation name in Arabic letters exactly as it is pronounced (DW = دويتشه فيله, BBC = بي بي سي, NPR = إن بي آر, Guardian = الغارديان, Al Jazeera = الجزيرة, France 24 = فرانس ٢٤); never leave Latin letters or abbreviations in script_ar.
+- Report only facts found in the provided sources. Attribute claims (for example "according to BBC News"). No speculation, no invented quotes, no sensational language. Neutral tone; present the main sides when relevant.
+- Each story text is spoken narration written in {lang_name}: plain text only. No markdown, no headings, no bullet points, no emojis, no URLs, no citation numbers.
+- Each story text is 110 to 150 words. Begin it with a short transition that names the region or country (for example "We start in Europe..." / "ننتقل إلى آسيا..."), name the source outlet inside the sentence at least once, and end it with one clear sentence on why it matters. The FIRST story starts with a one-sentence hook for the whole bulletin.
+- No greeting, no channel name and no sign-off: the channel adds its own intro and outro.
+- Write every outlet and organisation name the way it is pronounced in the narration language. In Arabic use Arabic letters only (DW = دويتشه فيله, BBC = بي بي سي, NPR = إن بي آر, Guardian = الغارديان, Al Jazeera = الجزيرة, France 24 = فرانس ٢٤, Euronews = يورونيوز, Channel News Asia = قناة نيوز آسيا, South China Morning Post = ساوث تشاينا مورنينغ بوست, The Japan Times = جابان تايمز); never leave Latin letters or abbreviations in Arabic text.
+- The YouTube titles must be attractive and make people want to watch, naming the two or three biggest stories, but they must stay accurate: no clickbait, no exaggeration, no false claims.
 
 Return ONLY one valid JSON object, no markdown fences, with exactly these keys:
 {{
-  "headline_en": "short headline",
-  "headline_ar": "عنوان قصير",
-  "script_en": "narration text",
-  "script_ar": "نص التعليق الصوتي",
-  "youtube_title_en": "max 90 characters",
-  "youtube_title_ar": "max 90 characters",
-  "sources": ["outlet names used"],
-  "tags": ["8 to 12 short tags in English and Arabic"],
-  "visual_topics": ["10 to 12 exact English Wikipedia article titles for the countries, capital cities, regions, places, institutions and the named political leaders or officials that THIS story is about, in the order they appear in the narration. Examples: 'Iran', 'Tehran', 'Strait of Hormuz', 'United Nations Security Council', or the exact Wikipedia title of a named official. Only entities that appear in the provided items."],
-  "image_keywords": ["6 specific English stock photo phrases tied to the exact countries, cities and events of THIS story, such as 'Stockholm parliament building' or 'Kremlin Moscow'. Never generic images (no world maps, compasses, globes, handshakes, businessmen) and never names of real people."]
+  "headline_en": "short headline of the whole bulletin",
+  "headline_ar": "عنوان قصير للنشرة كاملة",
+  "youtube_title_en": "max 90 characters, attractive",
+  "youtube_title_ar": "max 90 characters, جذاب",
+  "stories": [
+    {{
+      "region": "Europe | Americas | Asia | Middle East | Africa",
+      "headline_en": "short headline of this story",
+      "headline_ar": "عنوان قصير لهذا الخبر",
+      "text": "narration of this story in {lang_name}",
+      "sources": ["outlet names used for this story"]
+    }}
+  ],
+  "tags": ["10 to 14 short tags in English and Arabic"],
+  "visual_topics": ["14 to 18 exact English Wikipedia article titles for the countries, capital cities, regions, places, institutions and named political leaders or officials that the stories are about, in the order they appear in the narration (spread over ALL stories). Examples: 'France', 'Paris', 'Strait of Hormuz', 'United Nations Security Council', or the exact Wikipedia title of a named official. Only entities that appear in the provided items."],
+  "image_keywords": ["8 specific English stock photo phrases tied to the exact countries, cities and events of the stories, such as 'Stockholm parliament building' or 'Kremlin Moscow'. Never generic images (no world maps, compasses, globes, handshakes, businessmen) and never names of real people."]
 }}"""
 
 
@@ -312,10 +342,7 @@ def parse_json(text):
         return json.loads(m.group(0))
 
 
-REQUIRED_KEYS = (
-    "headline_en", "headline_ar", "script_en", "script_ar",
-    "youtube_title_en", "youtube_title_ar",
-)
+REQUIRED_KEYS = ("headline_en", "headline_ar", "youtube_title_en", "youtube_title_ar")
 
 
 def clean_script(text):
@@ -333,10 +360,37 @@ def validate_news(d):
     for k in REQUIRED_KEYS:
         if k not in d or not d[k]:
             raise ValueError(f"missing key: {k}")
-    for k in ("script_en", "script_ar"):
-        d[k] = clean_script(str(d[k]))
-    if len(d["script_" + VIDEO_LANGUAGE].split()) < 120:
+    stories = d.get("stories")
+    if not isinstance(stories, list):
+        raise ValueError("missing stories")
+    good = []
+    for st in stories:
+        if not isinstance(st, dict):
+            continue
+        st["text"] = clean_script(str(st.get("text", "")))
+        if len(st["text"].split()) < 40:
+            continue
+        if not st.get("headline_en") or not st.get("headline_ar"):
+            continue
+        srcs = st.get("sources")
+        st["sources"] = srcs if isinstance(srcs, list) else ([str(srcs)] if srcs else [])
+        st["region"] = str(st.get("region") or "World")
+        good.append(st)
+    if len(good) < 3:
+        raise ValueError(f"only {len(good)} usable stories (need at least 3)")
+    d["stories"] = good[:5]
+    d["script_" + VIDEO_LANGUAGE] = "\n\n".join(st["text"] for st in d["stories"])
+    d.setdefault("script_en", "")
+    d.setdefault("script_ar", "")
+    if len(d["script_" + VIDEO_LANGUAGE].split()) < 250:
         raise ValueError("script too short")
+    srcs, seen = [], set()
+    for st in d["stories"]:
+        for x in st["sources"]:
+            if str(x).lower() not in seen:
+                seen.add(str(x).lower())
+                srcs.append(str(x))
+    d["sources"] = srcs
     for k in ("visual_topics", "image_keywords"):
         v = d.get(k)
         d[k] = v if isinstance(v, list) else ([str(v)] if v else [])
@@ -352,7 +406,7 @@ ANTHROPIC_MODEL = env("ANTHROPIC_MODEL", "claude-sonnet-5-5")
 def claude_generate(prompt):
     import anthropic
 
-    client = anthropic.Anthropic(api_key=ANTHROPIC_API_KEY)
+    client = anthropic.Anthropic(api_key=ANTHROPIC_API_KEY, timeout=150)
     resp = client.messages.create(
         model=ANTHROPIC_MODEL,
         max_tokens=6000,
@@ -402,7 +456,7 @@ def get_news(recent_titles):
 async def _edge_save(text, voice, out):
     import edge_tts
 
-    await edge_tts.Communicate(text, voice).save(str(out))
+    await asyncio.wait_for(edge_tts.Communicate(text, voice).save(str(out)), timeout=240)
 
 
 def make_audio(text, lang, out):
@@ -418,7 +472,7 @@ def make_audio(text, lang, out):
     log("Falling back to gTTS")
     from gtts import gTTS
 
-    gTTS(text=text, lang=lang).save(str(out))
+    gTTS(text=text, lang=lang, timeout=60).save(str(out))
     if not out.exists() or out.stat().st_size < 5000:
         raise RuntimeError("Audio generation failed")
 
@@ -433,14 +487,14 @@ def ffmpeg_exe():
 
 
 def run_cmd(cmd):
-    r = subprocess.run(cmd, capture_output=True, text=True)
+    r = subprocess.run(cmd, capture_output=True, text=True, timeout=900)
     if r.returncode != 0:
         raise RuntimeError("Command failed: " + " ".join(cmd[:3]) + "\n" + r.stderr[-1500:])
     return r
 
 
 def audio_duration(path):
-    r = subprocess.run([ffmpeg_exe(), "-i", str(path)], capture_output=True, text=True)
+    r = subprocess.run([ffmpeg_exe(), "-i", str(path)], capture_output=True, text=True, timeout=60)
     m = re.search(r"Duration:\s*(\d+):(\d+):(\d+(?:\.\d+)?)", r.stderr)
     if not m:
         raise RuntimeError("Could not read audio duration")
@@ -867,20 +921,69 @@ def build_tags(d):
     return tags[:15]
 
 
+REGION_LABEL_AR = {"europe": "أوروبا", "americas": "الأمريكتان", "asia": "آسيا",
+                   "middle east": "الشرق الأوسط", "africa": "أفريقيا", "world": "العالم"}
+REGION_EMOJI = {"europe": "🇪🇺", "americas": "🌎", "asia": "🌏",
+                "middle east": "🌍", "africa": "🌍", "world": "🌐"}
+
+
+def _mmss(sec):
+    sec = int(sec)
+    return f"{sec // 60}:{sec % 60:02d}"
+
+
+def compute_chapters(stories, intro_len, body_len):
+    """Approximate chapter start times: words of each story share the narration time."""
+    words = [max(1, len(st["text"].split())) for st in stories]
+    total = float(sum(words))
+    out, acc = [(0, None)], 0.0
+    for st, w in zip(stories, words):
+        out.append((intro_len + body_len * acc / total, st))
+        acc += w
+    return out
+
+
 def build_description(d):
-    headline = d["headline_" + VIDEO_LANGUAGE]
-    sources = d.get("sources")
-    src = ", ".join(str(s) for s in sources[:6]) if isinstance(sources, list) else ""
-    today = datetime.now(timezone.utc)
+    L = VIDEO_LANGUAGE
+    ar = L == "ar"
+    headline = d["headline_" + L]
+    stories = d.get("stories") or []
+    now = datetime.now(timezone.utc)
     from zoneinfo import ZoneInfo
-    local = today.astimezone(ZoneInfo("Europe/Berlin"))
-    parts = [headline, f"Date / التاريخ: {today:%Y-%m-%d}",
-             f"Time / الوقت: {local:%H:%M} (Berlin) | {today:%H:%M} UTC", ""]
-    if src:
-        parts += [f"Sources / المصادر: {src}", ""]
+    local = now.astimezone(ZoneInfo("Europe/Berlin"))
+    parts = [f"📰 {headline}", ""]
+    if stories:
+        parts.append("في هذه النشرة:" if ar else "In this bulletin:")
+        for st in stories:
+            reg = str(st.get("region", "World")).strip().lower()
+            label = REGION_LABEL_AR.get(reg, st.get("region")) if ar else st.get("region", "World")
+            parts.append(f"{REGION_EMOJI.get(reg, '🌐')} {label}: {st['headline_' + L]}")
+        parts.append("")
+    chapters = d.get("_chapters") or []
+    if len(chapters) >= 4:
+        parts.append("⏱ فصول الفيديو:" if ar else "⏱ Chapters:")
+        for t, st in chapters:
+            name = ("المقدمة" if ar else "Intro") if st is None else st["headline_" + L]
+            parts.append(f"{_mmss(t)} {name}")
+        parts.append("")
     parts += [
+        f"🗓 Date / التاريخ: {now:%Y-%m-%d}",
+        f"🕒 Time / الوقت: {local:%H:%M} (Berlin) | {now:%H:%M} UTC",
+        "",
+    ]
+    sources = d.get("sources")
+    src = ", ".join(str(x) for x in sources[:8]) if isinstance(sources, list) else ""
+    if src:
+        parts += [f"📡 Sources / المصادر: {src}", ""]
+    parts += [
+        "🔔 اشترك في القناة وفعّل جرس التنبيهات لتصلك النشرة القادمة." if ar
+        else "🔔 Subscribe and turn on notifications for the next bulletin.",
+        "",
         "AI-generated news summary with a synthetic voice. Please verify details with the original sources.",
         "ملخص إخباري مُعدّ بالذكاء الاصطناعي وبصوت اصطناعي. يُرجى التحقق من المصادر الأصلية.",
+        "",
+        "#أخبار #أخبار_العالم #AntarticaNews #WorldNews" if ar
+        else "#WorldNews #Politics #AntarticaNews #Breaking",
         "",
         "Images: Wikimedia Commons / Pixabay",
     ]
@@ -976,18 +1079,36 @@ def check_env():
         raise RuntimeError("Missing secrets: " + ", ".join(missing))
 
 
+def _watchdog():
+    log("WATCHDOG: run took too long (>22 min), aborting so the next run is not blocked")
+    os._exit(1)
+
+
 def main():
+    import threading
+    wd = threading.Timer(22 * 60, _watchdog)
+    wd.daemon = True
+    wd.start()
     check_env()
     log(f"Start | language={VIDEO_LANGUAGE} privacy={PRIVACY} dry_run={DRY_RUN}")
     archive = load_archive()
-    recent = [a.get("title_en") or a.get("title", "") for a in archive if isinstance(a, dict)]
+    recent = []
+    for a in archive:
+        if not isinstance(a, dict):
+            continue
+        recent += a.get("stories_en") or [a.get("title_en") or a.get("title", "")]
 
     news = get_news([t for t in recent if t])
-    log(f"Story: {news['headline_en']}")
+    log(f"Bulletin: {news['headline_en']} | stories: " +
+        " / ".join(st["headline_en"] for st in news["stories"]))
 
     script = news["script_" + VIDEO_LANGUAGE]
     voice, intro_len, body_len, outro_len = make_voice_track(script, VIDEO_LANGUAGE, news.get("sources"))
     log(f"Audio: intro {intro_len:.0f}s + story {body_len:.0f}s + outro {outro_len:.0f}s")
+    chapters = compute_chapters(news["stories"], intro_len, body_len)
+    # YouTube chapters need 3+ entries, each at least 10 seconds long
+    if all(b[0] - a[0] >= 10 for a, b in zip(chapters, chapters[1:])):
+        news["_chapters"] = chapters
 
     images, credits = fetch_story_images(
         news.get("visual_topics") or [], news.get("image_keywords") or [], WORK / "images",
@@ -1017,6 +1138,7 @@ def main():
         "time": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "title": title,
         "title_en": news["headline_en"],
+        "stories_en": [st["headline_en"] for st in news["stories"]],
         "youtube_id": video_id,
         "language": VIDEO_LANGUAGE,
         "model": news.get("_model"),
