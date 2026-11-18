@@ -45,7 +45,7 @@ jobs:
           YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
           YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
           VIDEO_LANGUAGE: "ar"          # ar or en
-          YOUTUBE_PRIVACY: "private"    # change to public after you check the first videos
+          YOUTUBE_PRIVACY: "public"    # change to public after you check the first videos
           DRY_RUN: ${{ (github.event_name == 'workflow_dispatch' && inputs.dry_run) && '1' || '0' }}
         run: python bot.py
 
