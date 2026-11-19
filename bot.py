@@ -56,6 +56,9 @@ YT_REFRESH_TOKEN = env("YOUTUBE_REFRESH_TOKEN")
 VIDEO_LANGUAGE = env("VIDEO_LANGUAGE", "ar").lower()
 if VIDEO_LANGUAGE not in ("ar", "en"):
     VIDEO_LANGUAGE = "ar"
+FB_PAGE_ID = env("FACEBOOK_PAGE_ID")
+FB_PAGE_TOKEN = env("FACEBOOK_PAGE_TOKEN")
+FB_ENABLED = bool(FB_PAGE_ID and FB_PAGE_TOKEN)
 PRIVACY = env("YOUTUBE_PRIVACY", "private").lower()
 if PRIVACY not in ("private", "unlisted", "public"):
     PRIVACY = "private"
@@ -188,7 +191,25 @@ def gemini_generate(prompt, use_search=False):
         kwargs["tools"] = [types.Tool(google_search=types.GoogleSearch())]
     config = types.GenerateContentConfig(**kwargs)
     last_err = None
-    for model in candidate_models(client):
+    t0 = time.time()
+    busy = {"seen": False}
+    for round_no in (1, 2):
+        if round_no == 2:
+            if time.time() - t0 > 420 or not busy["seen"]:
+                break
+            log("Gemini is busy - waiting 60 s, then trying once more")
+            time.sleep(60)
+        result = _gemini_round(client, config, prompt, use_search, round_no, busy)
+        if isinstance(result, tuple):
+            return result
+        last_err = result
+    raise RuntimeError(f"All Gemini models failed. Last error: {last_err}")
+
+
+def _gemini_round(client, config, prompt, use_search, round_no, busy):
+    """Try the models once. Returns (model, text) or the last exception."""
+    last_err = None
+    for model in (list(candidate_models(client)) if round_no == 1 else list(DEFAULT_MODELS)):
         try:
             log(f"Gemini: model={model} search={use_search}")
             resp = client.models.generate_content(model=model, contents=prompt, config=config)
@@ -200,13 +221,15 @@ def gemini_generate(prompt, use_search=False):
             last_err = e
             s = str(e).lower()
             log(f"Gemini error ({model}): {str(e)[:700]}")
+            if any(k in s for k in ("503", "unavailable", "429", "overloaded", "resource_exhausted")):
+                busy["seen"] = True
             if "api key not valid" in s or "api_key_invalid" in s:
                 raise RuntimeError(
                     "GEMINI_API_KEY is invalid. Create a new key in Google AI Studio "
                     "and update the GitHub secret."
                 )
             time.sleep(3)  # then simply try the next model
-    raise RuntimeError(f"All Gemini models failed. Last error: {last_err}")
+    return last_err
 
 
 # --------------------------------------------------------------------------
@@ -1062,6 +1085,25 @@ def upload_youtube(video, title, description, tags):
     return response["id"]
 
 
+def upload_facebook(video, title, description, youtube_url=None):
+    """Publish the finished video to the Facebook Page (Graph API). Never fails the whole run."""
+    desc = description
+    if youtube_url and PRIVACY == "public":
+        desc = f"{description}\n\n▶ YouTube: {youtube_url}"
+    url = f"https://graph-video.facebook.com/v25.0/{FB_PAGE_ID}/videos"
+    with open(video, "rb") as fh:
+        r = requests.post(
+            url,
+            data={"access_token": FB_PAGE_TOKEN, "title": title[:250], "description": desc[:4900],
+                  "published": "true"},
+            files={"source": ("bulletin.mp4", fh, "video/mp4")},
+            timeout=900,
+        )
+    if r.status_code != 200:
+        raise RuntimeError(f"Facebook upload failed: HTTP {r.status_code} {r.text[:300]}")
+    return r.json().get("id")
+
+
 # --------------------------------------------------------------------------
 # Main
 # --------------------------------------------------------------------------
@@ -1133,6 +1175,14 @@ def main():
 
     video_id = upload_youtube(video, title, build_description(news), build_tags(news))
     log(f"Uploaded: https://www.youtube.com/watch?v={video_id}")
+
+    if FB_ENABLED:
+        try:
+            fb_id = upload_facebook(video, title, build_description(news),
+                                    f"https://www.youtube.com/watch?v={video_id}")
+            log(f"Facebook: published video id {fb_id}")
+        except Exception as e:
+            log(f"Facebook upload skipped (YouTube already done): {str(e)[:400]}")
 
     archive.append({
         "time": datetime.now(timezone.utc).isoformat(timespec="seconds"),
