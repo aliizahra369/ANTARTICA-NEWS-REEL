@@ -63,6 +63,8 @@ PRIVACY = env("YOUTUBE_PRIVACY", "private").lower()
 if PRIVACY not in ("private", "unlisted", "public"):
     PRIVACY = "private"
 DRY_RUN = env("DRY_RUN", "0") == "1"
+MAKE_VERTICAL = env("MAKE_VERTICAL", "1") == "1"   # also build a 9:16 copy for TikTok
+FOCUS = (env("FOCUS") or "").strip()[:200]   # optional editorial focus, e.g. "Iran-US war" or "Syria"
 
 # Newest first. Gemini 2.5 models are being retired, so they are NOT listed.
 DEFAULT_MODELS = ["gemini-3.8-flash", "gemini-3.6-flash", "gemini-3.5-flash-lite"]
@@ -317,10 +319,28 @@ def build_prompt(recent_titles, headlines=None):
     else:
         source_text = ("Use Google Search to find the most important political news of the last "
                        "24 hours worldwide, from several regions.")
+    if FOCUS:
+        structure = (
+            f"EDITOR'S FOCUS FOR THIS BULLETIN: \"{FOCUS}\". Produce ONE news bulletin made of 4 DIFFERENT stories "
+            "(never fewer than 3). At least 3 of the 4 stories MUST be about this focus, each from a different angle "
+            "(for example: latest developments, diplomacy and negotiations, military or security side, economic impact, "
+            "reactions of other countries, humanitarian situation). Use only angles supported by the provided sources. "
+            "If the sources contain too little about the focus, fill the remaining stories with the biggest other news "
+            "of the day, and never invent facts about the focus. The focus stories may overlap in country, but each must "
+            "report different facts, and none may resemble these recently published stories (unless there are genuinely new developments):"
+        )
+    else:
+        structure = (
+            "Produce ONE news bulletin made of 4 DIFFERENT stories (never fewer than 3). Choose the most important "
+            "political / diplomatic / economic-policy stories and spread them across regions: at least one from Europe, "
+            "one from the Americas and one from Asia; the 4th may be from the Middle East, Africa or any region with the "
+            "biggest news. The 4 stories must be about different countries or events, and none may resemble these "
+            "recently published stories:"
+        )
     return f"""You are the editor of an independent political news video channel.
 Today is {today} (UTC). {source_text}
 
-Produce ONE news bulletin made of 4 DIFFERENT stories (never fewer than 3). Choose the most important political / diplomatic / economic-policy stories and spread them across regions: at least one from Europe, one from the Americas and one from Asia; the 4th may be from the Middle East, Africa or any region with the biggest news. The 4 stories must be about different countries or events, and none may resemble these recently published stories:
+{structure}
 {recent}
 
 Rules:
@@ -926,6 +946,24 @@ def build_video(images, card, audio, intro_len, body_len, outro_len, out, end_ca
 # --------------------------------------------------------------------------
 # 5) YouTube
 # --------------------------------------------------------------------------
+def make_vertical(video, out, clip_seconds=None):
+    """9:16 (1080x1920) copy for TikTok / Reels: blurred background + the 16:9 picture in the middle."""
+    cmd = [ffmpeg_exe(), "-y", "-i", str(video)]
+    if clip_seconds:
+        cmd += ["-t", f"{clip_seconds:.1f}"]
+    fc = (
+        "[0:v]split=2[a][b];"
+        "[a]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,boxblur=30:5[bg];"
+        "[b]scale=1080:-2[fg];"
+        "[bg][fg]overlay=(W-w)/2:(H-h)/2,format=yuv420p[v]"
+    )
+    cmd += ["-filter_complex", fc, "-map", "[v]", "-map", "0:a?",
+            "-c:v", "libx264", "-preset", "veryfast", "-crf", "23",
+            "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart", str(out)]
+    run_cmd(cmd)
+    return out
+
+
 def safe_title(t):
     t = re.sub(r"[<>]", "", str(t)).strip()
     return t[:95] or "Political News Update"
@@ -974,6 +1012,11 @@ def build_description(d):
     now = datetime.now(timezone.utc)
     from zoneinfo import ZoneInfo
     local = now.astimezone(ZoneInfo("Europe/Berlin"))
+    try:
+        damascus = now.astimezone(ZoneInfo("Asia/Damascus"))
+    except Exception:
+        from datetime import timedelta
+        damascus = now.astimezone(timezone(timedelta(hours=3)))
     parts = [f"📰 {headline}", ""]
     if stories:
         parts.append("في هذه النشرة:" if ar else "In this bulletin:")
@@ -991,7 +1034,7 @@ def build_description(d):
         parts.append("")
     parts += [
         f"🗓 Date / التاريخ: {now:%Y-%m-%d}",
-        f"🕒 Time / الوقت: {local:%H:%M} (Berlin) | {now:%H:%M} UTC",
+        f"🕒 Time / الوقت: {damascus:%H:%M} (دمشق / Damascus) | {local:%H:%M} (Berlin) | {now:%H:%M} UTC",
         "",
     ]
     sources = d.get("sources")
@@ -1132,7 +1175,7 @@ def main():
     wd.daemon = True
     wd.start()
     check_env()
-    log(f"Start | language={VIDEO_LANGUAGE} privacy={PRIVACY} dry_run={DRY_RUN}")
+    log(f"Start | language={VIDEO_LANGUAGE} privacy={PRIVACY} dry_run={DRY_RUN} focus={FOCUS or '-'}")
     archive = load_archive()
     recent = []
     for a in archive:
@@ -1167,6 +1210,18 @@ def main():
 
     title = safe_title(news["youtube_title_" + VIDEO_LANGUAGE])
     video_id = None
+    if MAKE_VERTICAL:
+        try:
+            # clip = intro + first story (about 60 s), cut where the 2nd story starts
+            clip = chapters[2][0] if len(chapters) > 2 and chapters[2][0] <= 120 else 60
+            OUTPUT_DIR.mkdir(exist_ok=True)
+            make_vertical(video, OUTPUT_DIR / "tiktok.mp4", clip)
+            (OUTPUT_DIR / "tiktok.txt").write_text(
+                f"{title}\n\n{news['headline_' + VIDEO_LANGUAGE]}\n\n"
+                "#أخبار #أخبار_عاجلة #news #worldnews #Antartica_News\n", encoding="utf-8")
+            log(f"TikTok copy ready: output/tiktok.mp4 ({clip:.0f}s, 1080x1920)")
+        except Exception as e:
+            log(f"Vertical copy skipped: {str(e)[:300]}")
     if DRY_RUN:
         OUTPUT_DIR.mkdir(exist_ok=True)
         shutil.copy(video, OUTPUT_DIR / "latest.mp4")
