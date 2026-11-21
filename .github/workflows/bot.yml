@@ -2,7 +2,7 @@ name: News Bot
 
 on:
   schedule:
-    - cron: "17 9,10,11,12,13,14 * * *"   # every 1 hours (YouTube default quota allows ~6 uploads/day)
+    - cron: "17 9,10,11,12,13,14 * * *"   # ] Damascuc every 1 hours (YouTube default quota allows ~6 uploads/day)
   workflow_dispatch:
     inputs:
       dry_run:
