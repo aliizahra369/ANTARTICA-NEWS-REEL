@@ -1034,7 +1034,7 @@ def build_description(d):
         parts.append("")
     parts += [
         f"🗓 Date / التاريخ: {now:%Y-%m-%d}",
-        f"🕒 Time / الوقت: {damascus:%H:%M} (دمشق / Damascus) | {local:%H:%M} (Berlin) | {now:%H:%M} UTC",
+        f"🕒 Time / الوقت: {damascus:%H:%M} (بتوقيت دمشق / Damascus time) | {now:%H:%M} UTC",
         "",
     ]
     sources = d.get("sources")
