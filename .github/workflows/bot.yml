@@ -2,7 +2,7 @@ name: News Bot
 
 on:
   schedule:
-    - cron: "17 13,16,19,22 * * *"   # 14:17, 17:17, 20:17, 23:17 Berlin time (winter)
+    - cron: "17 9,10,11,12,13,14 * * *"   # 12:17 to 17:17 Damascus time (UTC+3)
   workflow_dispatch:
     inputs:
       dry_run:
@@ -85,3 +85,4 @@ jobs:
             git pull --rebase
             git push
           fi
+          
