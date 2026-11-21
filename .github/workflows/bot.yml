@@ -2,13 +2,17 @@ name: News Bot
 
 on:
   schedule:
-    - cron: "17 9,10,11,12,13,14 * * *"   # ] Damascus every 1 hours (YouTube default quota allows ~6 uploads/day)
+    - cron: "17 13,16,19,22 * * *"   # 14:17, 17:17, 20:17, 23:17 Berlin time (winter)
   workflow_dispatch:
     inputs:
       dry_run:
         description: "Test only: build the video but do NOT upload to YouTube"
         type: boolean
         default: true
+      focus:
+        description: "Optional focus, e.g. Iran-US war or Syria (leave empty for the normal mixed bulletin)"
+        type: string
+        default: ""
 
 permissions:
   contents: write
@@ -40,14 +44,15 @@ jobs:
       - name: Run bot
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          FACEBOOK_PAGE_ID: ${{ secrets.FACEBOOK_PAGE_ID }}
-          FACEBOOK_PAGE_TOKEN: ${{ secrets.FACEBOOK_PAGE_TOKEN }}
+          FOCUS: ${{ inputs.focus || vars.NEWS_FOCUS }}
           PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
           YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
           YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
           YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+          FACEBOOK_PAGE_ID: ${{ secrets.FACEBOOK_PAGE_ID }}
+          FACEBOOK_PAGE_TOKEN: ${{ secrets.FACEBOOK_PAGE_TOKEN }}
           VIDEO_LANGUAGE: "ar"          # ar or en
-          YOUTUBE_PRIVACY: "public"    # change to public after you check the first videos
+          YOUTUBE_PRIVACY: "private"    # change to public after you check the first videos
           DRY_RUN: ${{ (github.event_name == 'workflow_dispatch' && inputs.dry_run) && '1' || '0' }}
         run: python bot.py
 
@@ -57,6 +62,17 @@ jobs:
         with:
           name: test-video
           path: output/latest.mp4
+
+      - name: Save TikTok copy (vertical 9:16)
+        if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.dry_run) }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: tiktok-video
+          path: |
+            output/tiktok.mp4
+            output/tiktok.txt
+          retention-days: 3
+          if-no-files-found: ignore
 
       - name: Save archive
         if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.dry_run) }}
