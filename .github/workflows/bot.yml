@@ -2,7 +2,7 @@ name: News Bot
 
 on:
   schedule:
-    - cron: "17 11,12,13,14,15,16 * * *"   # 12:17 to 17:17 Damascus time (UTC+3)
+    - cron: "17 11,12,13,14,15,16 * * *"   # 14:17 to 19:17 Damascus time (UTC+3)
   workflow_dispatch:
     inputs:
       dry_run:
@@ -51,8 +51,10 @@ jobs:
           YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
           FACEBOOK_PAGE_ID: ${{ secrets.FACEBOOK_PAGE_ID }}
           FACEBOOK_PAGE_TOKEN: ${{ secrets.FACEBOOK_PAGE_TOKEN }}
+          INSTAGRAM_USER_ID: ${{ secrets.INSTAGRAM_USER_ID }}
+          INSTAGRAM_PAGE_TOKEN: ${{ secrets.INSTAGRAM_PAGE_TOKEN }}
           VIDEO_LANGUAGE: "ar"          # ar or en
-          YOUTUBE_public: "public"    # change to public after you check the first videos
+          YOUTUBE_PRIVACY: "public"     # private | unlisted | public
           DRY_RUN: ${{ (github.event_name == 'workflow_dispatch' && inputs.dry_run) && '1' || '0' }}
         run: python bot.py
 
@@ -85,4 +87,3 @@ jobs:
             git pull --rebase
             git push
           fi
-          
