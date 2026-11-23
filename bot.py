@@ -9,7 +9,8 @@ Pipeline (one run = one video):
   3. Pixabay                 -> stock images (gradient fallback)
   4. ffmpeg                  -> 1280x720 slideshow video with audio
   5. YouTube Data API        -> upload
-  6. archive.json            -> history (committed back by the workflow)
+  6. Facebook Page + Instagram Reels (vertical 9:16 copy)
+  7. archive.json            -> history (committed back by the workflow)
 
 Environment variables:
   GEMINI_API_KEY, PIXABAY_API_KEY
@@ -17,6 +18,8 @@ Environment variables:
   VIDEO_LANGUAGE   ar | en        (default ar)
   YOUTUBE_PRIVACY  private | unlisted | public   (default private)
   GEMINI_MODEL     optional override of the model name
+  INSTAGRAM_USER_ID, INSTAGRAM_PAGE_TOKEN   optional: publish the vertical copy as an Instagram Reel
+  INSTAGRAM_ENABLED  1 | 0   (default 1; set 0 to switch Instagram off without removing secrets)
   DRY_RUN          1 = build the video but do not upload (saved to output/latest.mp4)
 """
 import asyncio
@@ -59,6 +62,10 @@ if VIDEO_LANGUAGE not in ("ar", "en"):
 FB_PAGE_ID = env("FACEBOOK_PAGE_ID")
 FB_PAGE_TOKEN = env("FACEBOOK_PAGE_TOKEN")
 FB_ENABLED = bool(FB_PAGE_ID and FB_PAGE_TOKEN)
+IG_USER_ID = env("INSTAGRAM_USER_ID")
+IG_TOKEN = env("INSTAGRAM_PAGE_TOKEN")
+IG_ENABLED = bool(IG_USER_ID and IG_TOKEN) and env("INSTAGRAM_ENABLED", "1") == "1"
+GRAPH_VERSION = env("GRAPH_VERSION", "v25.0")
 PRIVACY = env("YOUTUBE_PRIVACY", "private").lower()
 if PRIVACY not in ("private", "unlisted", "public"):
     PRIVACY = "private"
@@ -1147,6 +1154,82 @@ def upload_facebook(video, title, description, youtube_url=None):
     return r.json().get("id")
 
 
+def build_instagram_caption(d, title):
+    """Short caption for the Reel (Instagram limit: 2200 characters, 30 hashtags)."""
+    L = VIDEO_LANGUAGE
+    ar = L == "ar"
+    parts = [title, ""]
+    stories = d.get("stories") or []
+    if stories:
+        parts.append("في هذه النشرة:" if ar else "In this bulletin:")
+        for st in stories:
+            reg = str(st.get("region", "World")).strip().lower()
+            parts.append(f"{REGION_EMOJI.get(reg, '🌐')} {st['headline_' + L]}")
+        parts.append("")
+    parts.append("▶ النشرة الكاملة على يوتيوب: Antartica News" if ar
+                 else "▶ Full bulletin on YouTube: Antartica News")
+    sources = d.get("sources")
+    if isinstance(sources, list) and sources:
+        parts.append(("📡 المصادر: " if ar else "📡 Sources: ") + ", ".join(str(x) for x in sources[:6]))
+    parts += [
+        "",
+        "ملخص إخباري مُعدّ بالذكاء الاصطناعي وبصوت اصطناعي." if ar
+        else "AI-generated news summary with a synthetic voice.",
+        "",
+        "#أخبار #أخبار_العالم #أخبار_عاجلة #سياسة #AntarticaNews #WorldNews #news" if ar
+        else "#WorldNews #Politics #news #AntarticaNews #Breaking",
+    ]
+    return "\n".join(parts)[:2150]
+
+
+def upload_instagram(video, caption):
+    """Publish the vertical video as an Instagram Reel (resumable upload, no public URL needed).
+    Steps: create container -> upload bytes -> wait until FINISHED -> publish."""
+    base = f"https://graph.facebook.com/{GRAPH_VERSION}"
+    size = os.path.getsize(video)
+
+    # 1) container
+    r = requests.post(f"{base}/{IG_USER_ID}/media", data={
+        "media_type": "REELS", "upload_type": "resumable", "caption": caption,
+        "share_to_feed": "true", "access_token": IG_TOKEN}, timeout=60)
+    if r.status_code != 200:
+        raise RuntimeError(f"Instagram container failed: HTTP {r.status_code} {r.text[:300]}")
+    cid = r.json().get("id")
+    if not cid:
+        raise RuntimeError(f"Instagram container has no id: {r.text[:300]}")
+
+    # 2) upload the file bytes
+    with open(video, "rb") as fh:
+        r = requests.post(
+            f"https://rupload.facebook.com/ig-api-upload/{GRAPH_VERSION}/{cid}",
+            headers={"Authorization": f"OAuth {IG_TOKEN}", "offset": "0", "file_size": str(size)},
+            data=fh, timeout=900)
+    if r.status_code != 200:
+        raise RuntimeError(f"Instagram upload failed: HTTP {r.status_code} {r.text[:300]}")
+
+    # 3) wait until Instagram has processed the video (max ~5 minutes)
+    status = ""
+    for _ in range(30):
+        time.sleep(10)
+        s = requests.get(f"{base}/{cid}", params={"fields": "status_code,status",
+                                                    "access_token": IG_TOKEN}, timeout=30)
+        j = s.json() if s.status_code == 200 else {}
+        status = j.get("status_code", "")
+        if status == "FINISHED":
+            break
+        if status in ("ERROR", "EXPIRED"):
+            raise RuntimeError(f"Instagram processing failed: {j.get('status', status)}")
+    if status != "FINISHED":
+        raise RuntimeError(f"Instagram processing timed out (last status: {status or 'unknown'})")
+
+    # 4) publish
+    r = requests.post(f"{base}/{IG_USER_ID}/media_publish",
+                      data={"creation_id": cid, "access_token": IG_TOKEN}, timeout=60)
+    if r.status_code != 200:
+        raise RuntimeError(f"Instagram publish failed: HTTP {r.status_code} {r.text[:300]}")
+    return r.json().get("id")
+
+
 # --------------------------------------------------------------------------
 # Main
 # --------------------------------------------------------------------------
@@ -1175,7 +1258,8 @@ def main():
     wd.daemon = True
     wd.start()
     check_env()
-    log(f"Start | language={VIDEO_LANGUAGE} privacy={PRIVACY} dry_run={DRY_RUN} focus={FOCUS or '-'}")
+    log(f"Start | language={VIDEO_LANGUAGE} privacy={PRIVACY} dry_run={DRY_RUN} focus={FOCUS or '-'} "
+        f"facebook={FB_ENABLED} instagram={IG_ENABLED}")
     archive = load_archive()
     recent = []
     for a in archive:
@@ -1210,12 +1294,13 @@ def main():
 
     title = safe_title(news["youtube_title_" + VIDEO_LANGUAGE])
     video_id = None
-    if MAKE_VERTICAL:
+    vertical = None
+    if MAKE_VERTICAL or IG_ENABLED:
         try:
             # clip = intro + first story (about 60 s), cut where the 2nd story starts
             clip = chapters[2][0] if len(chapters) > 2 and chapters[2][0] <= 120 else 60
             OUTPUT_DIR.mkdir(exist_ok=True)
-            make_vertical(video, OUTPUT_DIR / "tiktok.mp4", clip)
+            vertical = make_vertical(video, OUTPUT_DIR / "tiktok.mp4", clip)
             (OUTPUT_DIR / "tiktok.txt").write_text(
                 f"{title}\n\n{news['headline_' + VIDEO_LANGUAGE]}\n\n"
                 "#أخبار #أخبار_عاجلة #news #worldnews #Antartica_News\n", encoding="utf-8")
@@ -1238,6 +1323,18 @@ def main():
             log(f"Facebook: published video id {fb_id}")
         except Exception as e:
             log(f"Facebook upload skipped (YouTube already done): {str(e)[:400]}")
+
+    if IG_ENABLED:
+        if vertical and Path(vertical).exists():
+            try:
+                ig_id = upload_instagram(vertical, build_instagram_caption(news, title))
+                log(f"Instagram: published Reel id {ig_id}")
+            except Exception as e:
+                log(f"Instagram upload skipped (YouTube/Facebook already done): {str(e)[:400]}")
+        else:
+            log("Instagram skipped: no vertical video was created")
+    else:
+        log("Instagram: off (INSTAGRAM_USER_ID / INSTAGRAM_PAGE_TOKEN not set)")
 
     archive.append({
         "time": datetime.now(timezone.utc).isoformat(timespec="seconds"),
