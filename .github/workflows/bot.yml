@@ -2,7 +2,7 @@ name: News Bot
 
 on:
   schedule:
-    - cron: "17 13,14,15,16,17,18 * * *"   # 14:17 to 19:17 Damascus time (UTC+3)
+    - cron: "17 13,14,15,16,17,18 * * *"   # 16:17 to 21:17 Damascus time (UTC+3) = 14:17 to 19:17 Berlin
   workflow_dispatch:
     inputs:
       dry_run:
@@ -54,6 +54,7 @@ jobs:
           FACEBOOK_PAGE_TOKEN: ${{ secrets.FACEBOOK_PAGE_TOKEN }}
           INSTAGRAM_USER_ID: ${{ secrets.INSTAGRAM_USER_ID }}
           INSTAGRAM_PAGE_TOKEN: ${{ secrets.INSTAGRAM_PAGE_TOKEN }}
+          REELS_TOKEN: ${{ secrets.REELS_TOKEN }}
           VIDEO_LANGUAGE: "ar"          # ar or en
           YOUTUBE_PRIVACY: "public"     # private | unlisted | public
           DRY_RUN: ${{ (github.event_name == 'workflow_dispatch' && inputs.dry_run) && '1' || '0' }}
