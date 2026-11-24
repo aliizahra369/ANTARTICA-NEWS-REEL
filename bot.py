@@ -1188,8 +1188,8 @@ def build_instagram_caption(d, title):
             reg = str(st.get("region", "World")).strip().lower()
             parts.append(f"{REGION_EMOJI.get(reg, '🌐')} {st['headline_' + L]}")
         parts.append("")
-    parts.append("▶ النشرة الكاملة على يوتيوب: Antartica News" if ar
-                 else "▶ Full bulletin on YouTube: Antartica News")
+    parts.append("▶ النشرة الكاملة على يوتيوب - الرابط في البايو 🔗" if ar
+                 else "▶ Full bulletin on YouTube - link in bio 🔗")
     sources = d.get("sources")
     if isinstance(sources, list) and sources:
         parts.append(("📡 المصادر: " if ar else "📡 Sources: ") + ", ".join(str(x) for x in sources[:6]))
@@ -1359,6 +1359,37 @@ def _ig_via_github_pages(base, video, caption):
             log(f"GitHub cleanup skipped: {str(e)[:150]}")
 
 
+def update_latest_redirect(video_id, title):
+    """Write index.html in the public ANTARTICA-REELS repo so that
+    https://aliizahra369.github.io/ANTARTICA-REELS/ always opens the newest YouTube video.
+    Put that address in the Instagram / TikTok bio once - it updates itself every run."""
+    import base64
+    from html import escape
+    url = f"https://www.youtube.com/watch?v={video_id}"
+    page = f"""<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Antartica News - آخر نشرة</title>
+<meta http-equiv="refresh" content="0; url={url}">
+<link rel="canonical" href="{url}">
+<style>body{{font-family:sans-serif;background:#000;color:#fff;text-align:center;padding:60px 20px}}
+a{{color:#4fa3ff;font-size:20px}}</style></head>
+<body><h2>Antartica News</h2><p>{escape(title)}</p>
+<p><a href="{url}">▶ شاهد آخر نشرة على يوتيوب / Watch the latest bulletin</a></p>
+<script>location.replace("{url}");</script></body></html>"""
+    sha = None
+    g = _gh("GET", "contents/index.html")
+    if g.status_code == 200:
+        sha = g.json().get("sha")
+    body = {"message": "latest video", "content": base64.b64encode(page.encode("utf-8")).decode()}
+    if sha:
+        body["sha"] = sha
+    r = _gh("PUT", "contents/index.html", json=body)
+    if r.status_code not in (200, 201):
+        raise RuntimeError(f"HTTP {r.status_code} {r.text[:200]}")
+    log(f"Latest-video link updated: {REELS_PAGES}/ -> {url}")
+
+
 def upload_instagram(video, caption):
     """Publish the vertical video as an Instagram Reel.
     Order: C (GitHub Pages URL, needs REELS_TOKEN) -> A (direct upload) -> B (Facebook video URL)."""
@@ -1476,6 +1507,12 @@ def main():
             log(f"Facebook: published video id {fb_id}")
         except Exception as e:
             log(f"Facebook upload skipped (YouTube already done): {str(e)[:400]}")
+
+    if REELS_TOKEN and video_id:
+        try:
+            update_latest_redirect(video_id, title)
+        except Exception as e:
+            log(f"Latest-video link skipped: {str(e)[:200]}")
 
     if IG_ENABLED:
         if vertical and Path(vertical).exists():
