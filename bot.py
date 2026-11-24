@@ -203,12 +203,13 @@ def gemini_generate(prompt, use_search=False):
     last_err = None
     t0 = time.time()
     busy = {"seen": False}
-    for round_no in (1, 2):
-        if round_no == 2:
-            if time.time() - t0 > 420 or not busy["seen"]:
+    for round_no in (1, 2, 3):
+        if round_no > 1:
+            if time.time() - t0 > 480 or not busy["seen"]:
                 break
-            log("Gemini is busy - waiting 60 s, then trying once more")
-            time.sleep(60)
+            wait = 60 if round_no == 2 else 150
+            log(f"Gemini is busy - waiting {wait} s, then trying again (round {round_no}/3)")
+            time.sleep(wait)
         result = _gemini_round(client, config, prompt, use_search, round_no, busy)
         if isinstance(result, tuple):
             return result
@@ -471,14 +472,16 @@ def claude_generate(prompt):
 
 
 def llm_generate(prompt, use_search=False):
-    """Claude when ANTHROPIC_API_KEY is set (and no web search is needed), otherwise Gemini."""
-    if ANTHROPIC_API_KEY and not use_search:
-        try:
-            log(f"Claude: model={ANTHROPIC_MODEL}")
-            return claude_generate(prompt)
-        except Exception as e:
-            log(f"Claude error, falling back to Gemini: {str(e)[:300]}")
-    return gemini_generate(prompt, use_search=use_search)
+    """Gemini first (free). If all Gemini models are busy/failing and ANTHROPIC_API_KEY is set,
+    Claude writes the bulletin instead (backup, costs a few cents)."""
+    try:
+        return gemini_generate(prompt, use_search=use_search)
+    except Exception as e:
+        if not ANTHROPIC_API_KEY or "is invalid" in str(e):
+            raise
+        log(f"Gemini failed, using Claude as backup: {str(e)[:200]}")
+    log(f"Claude: model={ANTHROPIC_MODEL}")
+    return claude_generate(prompt)
 
 
 def get_news(recent_titles):
@@ -1405,4 +1408,3 @@ if __name__ == "__main__":
         sys.exit(1)
     finally:
         shutil.rmtree(WORK, ignore_errors=True)
-      
