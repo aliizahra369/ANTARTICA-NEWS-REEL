@@ -60,7 +60,8 @@ VIDEO_LANGUAGE = env("VIDEO_LANGUAGE", "ar").lower()
 if VIDEO_LANGUAGE not in ("ar", "en"):
     VIDEO_LANGUAGE = "ar"
 FB_PAGE_ID = env("FACEBOOK_PAGE_ID")
-FB_PAGE_TOKEN = env("FACEBOOK_PAGE_TOKEN")
+# The newer page token (made for Instagram) also works for Facebook, so it is used first.
+FB_PAGE_TOKEN = env("INSTAGRAM_PAGE_TOKEN") or env("FACEBOOK_PAGE_TOKEN")
 FB_ENABLED = bool(FB_PAGE_ID and FB_PAGE_TOKEN)
 IG_USER_ID = env("INSTAGRAM_USER_ID")
 IG_TOKEN = env("INSTAGRAM_PAGE_TOKEN")
@@ -1150,7 +1151,7 @@ def upload_facebook(video, title, description, youtube_url=None):
             timeout=900,
         )
     if r.status_code != 200:
-        raise RuntimeError(f"Facebook upload failed: HTTP {r.status_code} {r.text[:300]}")
+        raise RuntimeError(f"Facebook upload failed: HTTP {r.status_code} {r.text[:600]}")
     return r.json().get("id")
 
 
@@ -1182,34 +1183,10 @@ def build_instagram_caption(d, title):
     return "\n".join(parts)[:2150]
 
 
-def upload_instagram(video, caption):
-    """Publish the vertical video as an Instagram Reel (resumable upload, no public URL needed).
-    Steps: create container -> upload bytes -> wait until FINISHED -> publish."""
-    base = f"https://graph.facebook.com/{GRAPH_VERSION}"
-    size = os.path.getsize(video)
-
-    # 1) container
-    r = requests.post(f"{base}/{IG_USER_ID}/media", data={
-        "media_type": "REELS", "upload_type": "resumable", "caption": caption,
-        "share_to_feed": "true", "access_token": IG_TOKEN}, timeout=60)
-    if r.status_code != 200:
-        raise RuntimeError(f"Instagram container failed: HTTP {r.status_code} {r.text[:300]}")
-    cid = r.json().get("id")
-    if not cid:
-        raise RuntimeError(f"Instagram container has no id: {r.text[:300]}")
-
-    # 2) upload the file bytes
-    with open(video, "rb") as fh:
-        r = requests.post(
-            f"https://rupload.facebook.com/ig-api-upload/{GRAPH_VERSION}/{cid}",
-            headers={"Authorization": f"OAuth {IG_TOKEN}", "offset": "0", "file_size": str(size)},
-            data=fh, timeout=900)
-    if r.status_code != 200:
-        raise RuntimeError(f"Instagram upload failed: HTTP {r.status_code} {r.text[:300]}")
-
-    # 3) wait until Instagram has processed the video (max ~5 minutes)
+def _ig_wait_and_publish(base, cid):
+    """Wait until Instagram has processed the container (max ~6 min), then publish it."""
     status = ""
-    for _ in range(30):
+    for _ in range(36):
         time.sleep(10)
         s = requests.get(f"{base}/{cid}", params={"fields": "status_code,status",
                                                     "access_token": IG_TOKEN}, timeout=30)
@@ -1221,13 +1198,81 @@ def upload_instagram(video, caption):
             raise RuntimeError(f"Instagram processing failed: {j.get('status', status)}")
     if status != "FINISHED":
         raise RuntimeError(f"Instagram processing timed out (last status: {status or 'unknown'})")
-
-    # 4) publish
     r = requests.post(f"{base}/{IG_USER_ID}/media_publish",
                       data={"creation_id": cid, "access_token": IG_TOKEN}, timeout=60)
     if r.status_code != 200:
-        raise RuntimeError(f"Instagram publish failed: HTTP {r.status_code} {r.text[:300]}")
+        raise RuntimeError(f"Instagram publish failed: HTTP {r.status_code} {r.text[:500]}")
     return r.json().get("id")
+
+
+def _ig_resumable(base, video, caption):
+    """Method A: send the file bytes to rupload.facebook.com."""
+    data = Path(video).read_bytes()
+    r = requests.post(f"{base}/{IG_USER_ID}/media", data={
+        "media_type": "REELS", "upload_type": "resumable", "caption": caption,
+        "share_to_feed": "true", "access_token": IG_TOKEN}, timeout=60)
+    if r.status_code != 200:
+        raise RuntimeError(f"container failed: HTTP {r.status_code} {r.text[:500]}")
+    j = r.json()
+    cid = j.get("id")
+    if not cid:
+        raise RuntimeError(f"container has no id: {r.text[:500]}")
+    uri = j.get("uri") or f"https://rupload.facebook.com/ig-api-upload/{GRAPH_VERSION}/{cid}"
+    r = requests.post(uri, headers={
+        "Authorization": f"OAuth {IG_TOKEN}", "offset": "0", "file_size": str(len(data)),
+        "Content-Type": "application/octet-stream"}, data=data, timeout=600)
+    if r.status_code != 200:
+        raise RuntimeError(f"upload failed: HTTP {r.status_code} {r.text[:500]}")
+    return _ig_wait_and_publish(base, cid)
+
+
+def _ig_via_facebook_url(base, video, caption):
+    """Method B (fallback): upload the vertical clip to the Facebook Page as an UNPUBLISHED video,
+    read its temporary public video URL, and give that URL to Instagram."""
+    with open(video, "rb") as fh:
+        r = requests.post(f"https://graph-video.facebook.com/{GRAPH_VERSION}/{FB_PAGE_ID}/videos",
+                          data={"access_token": IG_TOKEN, "published": "false",
+                                "title": "Instagram copy"},
+                          files={"source": ("reel.mp4", fh, "video/mp4")}, timeout=600)
+    if r.status_code != 200:
+        raise RuntimeError(f"helper Facebook upload failed: HTTP {r.status_code} {r.text[:400]}")
+    vid = r.json().get("id")
+    src = ""
+    for _ in range(30):            # wait until Facebook has a playable file (max ~5 min)
+        time.sleep(10)
+        g = requests.get(f"{base}/{vid}", params={"fields": "source",
+                                                   "access_token": IG_TOKEN}, timeout=30)
+        src = (g.json() if g.status_code == 200 else {}).get("source", "")
+        if src:
+            break
+    if not src:
+        raise RuntimeError("helper Facebook video has no source URL")
+    r = requests.post(f"{base}/{IG_USER_ID}/media", data={
+        "media_type": "REELS", "video_url": src, "caption": caption,
+        "share_to_feed": "true", "access_token": IG_TOKEN}, timeout=60)
+    if r.status_code != 200:
+        raise RuntimeError(f"container (video_url) failed: HTTP {r.status_code} {r.text[:500]}")
+    cid = r.json().get("id")
+    try:
+        return _ig_wait_and_publish(base, cid)
+    finally:
+        try:   # remove the hidden helper video from the Page
+            requests.delete(f"{base}/{vid}", params={"access_token": IG_TOKEN}, timeout=30)
+        except Exception:
+            pass
+
+
+def upload_instagram(video, caption):
+    """Publish the vertical video as an Instagram Reel. Tries method A, then method B."""
+    base = f"https://graph.facebook.com/{GRAPH_VERSION}"
+    try:
+        return _ig_resumable(base, video, caption)
+    except Exception as e:
+        log(f"Instagram method A failed: {str(e)[:600]}")
+    if not FB_PAGE_ID:
+        raise RuntimeError("method B needs FACEBOOK_PAGE_ID")
+    log("Instagram: trying method B (via Facebook video URL)")
+    return _ig_via_facebook_url(base, video, caption)
 
 
 # --------------------------------------------------------------------------
@@ -1360,3 +1405,4 @@ if __name__ == "__main__":
         sys.exit(1)
     finally:
         shutil.rmtree(WORK, ignore_errors=True)
+      
