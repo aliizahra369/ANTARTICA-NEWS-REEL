@@ -1158,6 +1158,20 @@ def upload_facebook(video, title, description, youtube_url=None):
     return r.json().get("id")
 
 
+def make_instagram_video(src, out):
+    """Re-encode the vertical clip with Instagram's recommended Reels settings:
+    H.264 High, 30 fps, closed GOP, yuv420p, AAC 48 kHz stereo, moov atom at the front."""
+    run_cmd([ffmpeg_exe(), "-y", "-i", str(src),
+             "-vf", "scale=1080:1920:force_original_aspect_ratio=decrease,"
+                    "pad=1080:1920:(ow-iw)/2:(oh-ih)/2,fps=30,format=yuv420p",
+             "-c:v", "libx264", "-profile:v", "high", "-level", "4.1", "-preset", "veryfast",
+             "-crf", "22", "-maxrate", "8M", "-bufsize", "16M",
+             "-g", "60", "-keyint_min", "60", "-sc_threshold", "0",
+             "-c:a", "aac", "-b:a", "128k", "-ar", "48000", "-ac", "2",
+             "-movflags", "+faststart", str(out)])
+    return out
+
+
 def build_instagram_caption(d, title):
     """Short caption for the Reel (Instagram limit: 2200 characters, 30 hashtags)."""
     L = VIDEO_LANGUAGE
@@ -1230,8 +1244,8 @@ def _ig_resumable(base, video, caption):
 
 
 def _ig_via_facebook_url(base, video, caption):
-    """Method B (fallback): upload the vertical clip to the Facebook Page as an UNPUBLISHED video,
-    read its temporary public video URL, and give that URL to Instagram."""
+    """Method B (fallback): upload the clip to the Facebook Page as an UNPUBLISHED video,
+    wait until Facebook has fully processed it, then give its video URL to Instagram."""
     with open(video, "rb") as fh:
         r = requests.post(f"https://graph-video.facebook.com/{GRAPH_VERSION}/{FB_PAGE_ID}/videos",
                           data={"access_token": IG_TOKEN, "published": "false",
@@ -1240,24 +1254,36 @@ def _ig_via_facebook_url(base, video, caption):
     if r.status_code != 200:
         raise RuntimeError(f"helper Facebook upload failed: HTTP {r.status_code} {r.text[:400]}")
     vid = r.json().get("id")
-    src = ""
-    for _ in range(30):            # wait until Facebook has a playable file (max ~5 min)
-        time.sleep(10)
-        g = requests.get(f"{base}/{vid}", params={"fields": "source",
-                                                   "access_token": IG_TOKEN}, timeout=30)
-        src = (g.json() if g.status_code == 200 else {}).get("source", "")
-        if src:
-            break
-    if not src:
-        raise RuntimeError("helper Facebook video has no source URL")
-    r = requests.post(f"{base}/{IG_USER_ID}/media", data={
-        "media_type": "REELS", "video_url": src, "caption": caption,
-        "share_to_feed": "true", "access_token": IG_TOKEN}, timeout=60)
-    if r.status_code != 200:
-        raise RuntimeError(f"container (video_url) failed: HTTP {r.status_code} {r.text[:500]}")
-    cid = r.json().get("id")
     try:
-        return _ig_wait_and_publish(base, cid)
+        src, state = "", ""
+        for _ in range(36):            # wait until Facebook says "ready" (max ~6 min)
+            time.sleep(10)
+            g = requests.get(f"{base}/{vid}", params={"fields": "source,status",
+                                                       "access_token": IG_TOKEN}, timeout=30)
+            j = g.json() if g.status_code == 200 else {}
+            src = j.get("source", "")
+            state = (j.get("status") or {}).get("video_status", "")
+            if src and state == "ready":
+                break
+        if not src:
+            raise RuntimeError(f"helper Facebook video has no source URL (status {state or '?'})")
+        log(f"Instagram: helper video {state or 'unknown'} - creating Reel from its URL")
+        last = None
+        for attempt in (1, 2):          # Meta sometimes fails once, then works a minute later
+            r = requests.post(f"{base}/{IG_USER_ID}/media", data={
+                "media_type": "REELS", "video_url": src, "caption": caption,
+                "share_to_feed": "true", "access_token": IG_TOKEN}, timeout=60)
+            if r.status_code != 200:
+                last = RuntimeError(f"container (video_url) failed: HTTP {r.status_code} {r.text[:500]}")
+            else:
+                try:
+                    return _ig_wait_and_publish(base, r.json().get("id"))
+                except Exception as e:
+                    last = e
+            log(f"Instagram method B attempt {attempt} failed: {str(last)[:300]}")
+            if attempt == 1:
+                time.sleep(60)
+        raise last
     finally:
         try:   # remove the hidden helper video from the Page
             requests.delete(f"{base}/{vid}", params={"access_token": IG_TOKEN}, timeout=30)
@@ -1268,6 +1294,11 @@ def _ig_via_facebook_url(base, video, caption):
 def upload_instagram(video, caption):
     """Publish the vertical video as an Instagram Reel. Tries method A, then method B."""
     base = f"https://graph.facebook.com/{GRAPH_VERSION}"
+    try:
+        video = make_instagram_video(video, WORK / "instagram.mp4")
+        log(f"Instagram: re-encoded copy ready ({os.path.getsize(video) / 1_000_000:.1f} MB)")
+    except Exception as e:
+        log(f"Instagram re-encode skipped, using the vertical copy: {str(e)[:200]}")
     try:
         return _ig_resumable(base, video, caption)
     except Exception as e:
