@@ -67,6 +67,10 @@ IG_USER_ID = env("INSTAGRAM_USER_ID")
 IG_TOKEN = env("INSTAGRAM_PAGE_TOKEN")
 IG_ENABLED = bool(IG_USER_ID and IG_TOKEN) and env("INSTAGRAM_ENABLED", "1") == "1"
 GRAPH_VERSION = env("GRAPH_VERSION", "v25.0")
+# Public GitHub Pages repo that hosts the Instagram video for a few minutes (Instagram needs a public URL)
+REELS_TOKEN = env("REELS_TOKEN")
+REELS_REPO = env("REELS_REPO", "aliizahra369/ANTARTICA-REELS")
+REELS_PAGES = env("REELS_PAGES", "https://aliizahra369.github.io/ANTARTICA-REELS")
 PRIVACY = env("YOUTUBE_PRIVACY", "private").lower()
 if PRIVACY not in ("private", "unlisted", "public"):
     PRIVACY = "private"
@@ -1291,14 +1295,84 @@ def _ig_via_facebook_url(base, video, caption):
             pass
 
 
+def _gh(method, path, **kw):
+    return requests.request(method, f"https://api.github.com/repos/{REELS_REPO}/{path}",
+                            headers={"Authorization": f"Bearer {REELS_TOKEN}",
+                                     "Accept": "application/vnd.github+json"}, timeout=120, **kw)
+
+
+def _cleanup_reels(keep=None):
+    """Delete old videos from the public repo (keeps only `keep`)."""
+    r = _gh("GET", "contents/reels")
+    if r.status_code != 200:
+        return
+    for f in r.json():
+        if f.get("type") == "file" and f.get("name") != keep:
+            _gh("DELETE", f"contents/reels/{f['name']}",
+                json={"message": f"remove {f['name']}", "sha": f["sha"]})
+
+
+def _ig_via_github_pages(base, video, caption):
+    """Method C: put the video on GitHub Pages (public direct URL) and give that URL to Instagram."""
+    import base64
+    name = datetime.now(timezone.utc).strftime("reel_%Y%m%d_%H%M%S.mp4")
+    content = base64.b64encode(Path(video).read_bytes()).decode()
+    r = _gh("PUT", f"contents/reels/{name}", json={"message": f"add {name}", "content": content})
+    if r.status_code not in (200, 201):
+        raise RuntimeError(f"GitHub upload failed: HTTP {r.status_code} {r.text[:300]}")
+    url = f"{REELS_PAGES}/reels/{name}"
+    size = os.path.getsize(video)
+    ok = False
+    for _ in range(40):              # wait until GitHub Pages serves the file (max ~6-7 min)
+        time.sleep(10)
+        try:
+            h = requests.head(url, timeout=20, allow_redirects=True)
+            if h.status_code == 200 and int(h.headers.get("Content-Length", "0") or 0) >= size * 0.9:
+                ok = True
+                break
+        except Exception:
+            pass
+    if not ok:
+        raise RuntimeError(f"GitHub Pages did not publish the file in time: {url}")
+    log(f"Instagram: video is public at {url}")
+    try:
+        last = None
+        for attempt in (1, 2):
+            r = requests.post(f"{base}/{IG_USER_ID}/media", data={
+                "media_type": "REELS", "video_url": url, "caption": caption,
+                "share_to_feed": "true", "access_token": IG_TOKEN}, timeout=60)
+            if r.status_code != 200:
+                last = RuntimeError(f"container (pages url) failed: HTTP {r.status_code} {r.text[:500]}")
+            else:
+                try:
+                    return _ig_wait_and_publish(base, r.json().get("id"))
+                except Exception as e:
+                    last = e
+            log(f"Instagram method C attempt {attempt} failed: {str(last)[:300]}")
+            if attempt == 1:
+                time.sleep(60)
+        raise last
+    finally:
+        try:
+            _cleanup_reels()        # remove the video again (and any old leftovers)
+        except Exception as e:
+            log(f"GitHub cleanup skipped: {str(e)[:150]}")
+
+
 def upload_instagram(video, caption):
-    """Publish the vertical video as an Instagram Reel. Tries method A, then method B."""
+    """Publish the vertical video as an Instagram Reel.
+    Order: C (GitHub Pages URL, needs REELS_TOKEN) -> A (direct upload) -> B (Facebook video URL)."""
     base = f"https://graph.facebook.com/{GRAPH_VERSION}"
     try:
         video = make_instagram_video(video, WORK / "instagram.mp4")
         log(f"Instagram: re-encoded copy ready ({os.path.getsize(video) / 1_000_000:.1f} MB)")
     except Exception as e:
         log(f"Instagram re-encode skipped, using the vertical copy: {str(e)[:200]}")
+    if REELS_TOKEN:
+        try:
+            return _ig_via_github_pages(base, video, caption)
+        except Exception as e:
+            log(f"Instagram method C failed: {str(e)[:600]}")
     try:
         return _ig_resumable(base, video, caption)
     except Exception as e:
