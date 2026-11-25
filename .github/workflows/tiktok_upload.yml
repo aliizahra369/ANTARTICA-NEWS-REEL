@@ -1,0 +1,97 @@
+name: TikTok Upload
+
+on:
+  workflow_run:
+    workflows: ["News Bot"]
+    types: [completed]
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: "News Bot run ID to take the video from (empty = latest successful run)"
+        required: false
+        type: string
+        default: ""
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  upload:
+    if: ${{ github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success' }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download TikTok copy
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENT_RUN_ID: ${{ github.event.workflow_run.id }}
+          INPUT_RUN_ID: ${{ inputs.run_id }}
+        run: |
+          RUN_ID="$EVENT_RUN_ID"
+          if [ -z "$RUN_ID" ]; then RUN_ID="$INPUT_RUN_ID"; fi
+          if [ -z "$RUN_ID" ]; then
+            RUN_ID=$(gh run list --repo "$GITHUB_REPOSITORY" --workflow "News Bot" --status success --limit 1 --json databaseId -q '.[0].databaseId')
+          fi
+          echo "Using run $RUN_ID"
+          mkdir -p tt
+          gh run download "$RUN_ID" --repo "$GITHUB_REPOSITORY" -n tiktok-video -D tt || echo "No tiktok-video artifact in that run (test run?). Nothing to upload."
+          ls -la tt
+
+      - name: Upload to TikTok as draft
+        env:
+          TT_KEY: ${{ secrets.TIKTOK_CLIENT_KEY }}
+          TT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
+          TT_REFRESH: ${{ secrets.TIKTOK_REFRESH_TOKEN }}
+        run: |
+          if [ ! -f tt/tiktok.mp4 ]; then echo "No video found, skipping."; exit 0; fi
+          python3 - <<'PY'
+          import os, sys, time, requests
+          API = "https://open.tiktokapis.com"
+          r = requests.post(API + "/v2/oauth/token/", data={
+              "client_key": os.environ["TT_KEY"],
+              "client_secret": os.environ["TT_SECRET"],
+              "grant_type": "refresh_token",
+              "refresh_token": os.environ["TT_REFRESH"],
+          }, timeout=60)
+          d = r.json()
+          token = d.get("access_token")
+          if not token:
+              print("Token refresh FAILED:", d.get("error"), "-", d.get("error_description"))
+              sys.exit(1)
+          if d.get("refresh_token") and d["refresh_token"] != os.environ["TT_REFRESH"]:
+              print("NOTE: TikTok issued a new refresh token; the saved one keeps working until it expires.")
+          path = "tt/tiktok.mp4"
+          size = os.path.getsize(path)
+          if size > 60 * 1024 * 1024:
+              print("Video too large for single upload:", size)
+              sys.exit(1)
+          H = {"Authorization": "Bearer " + token, "Content-Type": "application/json; charset=UTF-8"}
+          init = requests.post(API + "/v2/post/publish/inbox/video/init/", headers=H, json={
+              "source_info": {"source": "FILE_UPLOAD", "video_size": size, "chunk_size": size, "total_chunk_count": 1}
+          }, timeout=60).json()
+          err = init.get("error", {})
+          if err.get("code") not in (None, "ok"):
+              print("Init FAILED:", err.get("code"), "-", err.get("message"))
+              sys.exit(1)
+          upload_url = init["data"]["upload_url"]
+          publish_id = init["data"]["publish_id"]
+          with open(path, "rb") as f:
+              body = f.read()
+          put = requests.put(upload_url, data=body, headers={
+              "Content-Type": "video/mp4",
+              "Content-Length": str(size),
+              "Content-Range": "bytes 0-%d/%d" % (size - 1, size),
+          }, timeout=600)
+          print("Upload HTTP status:", put.status_code)
+          if put.status_code not in (200, 201, 206):
+              print(put.text[:300])
+              sys.exit(1)
+          for i in range(6):
+              time.sleep(5)
+              st = requests.post(API + "/v2/post/publish/status/fetch/", headers=H, json={"publish_id": publish_id}, timeout=60).json()
+              status = st.get("data", {}).get("status")
+              print("TikTok status:", status)
+              if status in ("SEND_TO_USER_INBOX", "PUBLISH_COMPLETE", "FAILED"):
+                  break
+          print("DONE. Open the TikTok app on the Antartica account and finish the draft.")
+          PY
