@@ -1,0 +1,40 @@
+name: TikTok Token
+
+on:
+  workflow_dispatch:
+    inputs:
+      code:
+        description: "Authorization code from TikTok (the part after code= and before &scopes)"
+        required: true
+        type: string
+
+jobs:
+  token:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Exchange code for tokens
+        env:
+          TT_CODE: ${{ inputs.code }}
+          TT_KEY: ${{ secrets.TIKTOK_CLIENT_KEY }}
+          TT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
+        run: |
+          CODE=$(python3 -c "import os,urllib.parse;print(urllib.parse.unquote(os.environ['TT_CODE']))")
+          curl -s -X POST https://open.tiktokapis.com/v2/oauth/token/ \
+            -H "Content-Type: application/x-www-form-urlencoded" \
+            --data-urlencode "client_key=$TT_KEY" \
+            --data-urlencode "client_secret=$TT_SECRET" \
+            --data-urlencode "code=$CODE" \
+            --data-urlencode "grant_type=authorization_code" \
+            --data-urlencode "redirect_uri=https://aliizahra369.github.io/ANTARTICA-NEWS-SEITE/" \
+            -o resp.json
+          python3 - <<'PY'
+          import json
+          d = json.load(open("resp.json"))
+          if "refresh_token" in d:
+              print("SUCCESS. scope:", d.get("scope"))
+              print("refresh_expires_in (seconds):", d.get("refresh_expires_in"))
+              print("TIKTOK_REFRESH_TOKEN=" + d["refresh_token"])
+          else:
+              print("FAILED:", d.get("error"), "-", d.get("error_description"))
+              raise SystemExit(1)
+          PY
