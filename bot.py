@@ -76,6 +76,7 @@ if PRIVACY not in ("private", "unlisted", "public"):
     PRIVACY = "private"
 DRY_RUN = env("DRY_RUN", "0") == "1"
 MAKE_VERTICAL = env("MAKE_VERTICAL", "1") == "1"   # also build a 9:16 copy for TikTok
+YT_SHORTS = env("YOUTUBE_SHORTS", "1") == "1"      # also upload the 9:16 copy as a YouTube Short
 FOCUS = (env("FOCUS") or "").strip()[:200]   # optional editorial focus, e.g. "Iran-US war" or "Syria"
 
 # Newest first. Gemini 2.5 models are being retired, so they are NOT listed.
@@ -466,7 +467,6 @@ def claude_generate(prompt):
     resp = client.messages.create(
         model=ANTHROPIC_MODEL,
         max_tokens=6000,
-        temperature=0.5,
         messages=[{"role": "user", "content": prompt}],
     )
     text = "".join(getattr(b, "text", "") for b in resp.content).strip()
@@ -1143,6 +1143,22 @@ def upload_youtube(video, title, description, tags):
     return response["id"]
 
 
+def upload_youtube_short(vertical, news, title, full_url):
+    """Upload the 9:16 clip as a YouTube Short that points to the full bulletin."""
+    ar = VIDEO_LANGUAGE == "ar"
+    st = safe_title(title)
+    short_title = (st[:88] + " #Shorts") if len(st) > 88 else (st + " #Shorts")
+    desc = "\n".join([
+        news["headline_" + VIDEO_LANGUAGE], "",
+        ("▶ النشرة الكاملة: " if ar else "▶ Full bulletin: ") + full_url, "",
+        "🔔 اشترك في القناة لتصلك النشرات القادمة" if ar else "🔔 Subscribe for the next bulletins", "",
+        "ملخص إخباري مُعدّ بالذكاء الاصطناعي وبصوت اصطناعي." if ar
+        else "AI-generated news summary with a synthetic voice.", "",
+        "#Shorts #أخبار #أخبار_العالم #AntarticaNews" if ar else "#Shorts #WorldNews #AntarticaNews",
+    ])
+    return upload_youtube(vertical, short_title, desc, build_tags(news))
+
+
 def upload_facebook(video, title, description, youtube_url=None):
     """Publish the finished video to the Facebook Page (Graph API). Never fails the whole run."""
     desc = description
@@ -1507,6 +1523,14 @@ def main():
             log(f"Facebook: published video id {fb_id}")
         except Exception as e:
             log(f"Facebook upload skipped (YouTube already done): {str(e)[:400]}")
+
+    if YT_SHORTS and vertical and Path(vertical).exists():
+        try:
+            short_id = upload_youtube_short(vertical, news, title,
+                                            f"https://www.youtube.com/watch?v={video_id}")
+            log(f"YouTube Short: https://www.youtube.com/shorts/{short_id}")
+        except Exception as e:
+            log(f"YouTube Short skipped (main video already done): {str(e)[:300]}")
 
     if REELS_TOKEN and video_id:
         try:
