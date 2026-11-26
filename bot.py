@@ -9,7 +9,7 @@ Pipeline (one run = one video):
   3. Pixabay                 -> stock images (gradient fallback)
   4. ffmpeg                  -> 1280x720 slideshow video with audio
   5. YouTube Data API        -> upload
-  6. Facebook Page + Instagram Reels (vertical 9:16 copy)
+  6. Facebook Page + Instagram Reels + TikTok copy (vertical 9:16, one story, burned-in Arabic subtitles)
   7. archive.json            -> history (committed back by the workflow)
 
 Environment variables:
@@ -20,6 +20,7 @@ Environment variables:
   GEMINI_MODEL     optional override of the model name
   INSTAGRAM_USER_ID, INSTAGRAM_PAGE_TOKEN   optional: publish the vertical copy as an Instagram Reel
   INSTAGRAM_ENABLED  1 | 0   (default 1; set 0 to switch Instagram off without removing secrets)
+  BULLETIN_MODE    auto | me | world   (auto = 3 Middle-East bulletins, then 3 great-powers bulletins, repeating)
   DRY_RUN          1 = build the video but do not upload (saved to output/latest.mp4)
 """
 import asyncio
@@ -76,7 +77,11 @@ if PRIVACY not in ("private", "unlisted", "public"):
     PRIVACY = "private"
 DRY_RUN = env("DRY_RUN", "0") == "1"
 MAKE_VERTICAL = env("MAKE_VERTICAL", "1") == "1"   # also build a 9:16 copy for TikTok
-YT_SHORTS = env("YOUTUBE_SHORTS", "1") == "1"      # also upload the 9:16 copy as a YouTube Short
+YT_SHORTS = env("YOUTUBE_SHORTS", "0") == "1"      # YouTube Shorts are OFF by default (they use up the daily upload quota)
+BULLETIN_MODE = env("BULLETIN_MODE", "auto").lower()   # auto | me | world
+if BULLETIN_MODE not in ("auto", "me", "world"):
+    BULLETIN_MODE = "auto"
+MODE = "world"   # set in main(): "me" = Middle East bulletin, "world" = great powers bulletin
 FOCUS = (env("FOCUS") or "").strip()[:200]   # optional editorial focus, e.g. "Iran-US war" or "Syria"
 
 # Newest first. Gemini 2.5 models are being retired, so they are NOT listed.
@@ -117,6 +122,8 @@ AR_SPOKEN = {
     "channel news asia": "قناة نيوز آسيا", "cna": "قناة نيوز آسيا",
     "south china morning post": "ساوث تشاينا مورنينغ بوست",
     "the japan times": "جابان تايمز", "japan times": "جابان تايمز", "cnn": "سي إن إن", "bloomberg": "بلومبرغ",
+    "bbc arabic": "بي بي سي عربي", "bbc news arabic": "بي بي سي عربي", "dw arabic": "دويتشه فيله عربي",
+    "france 24 arabic": "فرانس ٢٤", "euronews arabic": "يورونيوز", "sky news arabia": "سكاي نيوز عربية",
 }
 
 
@@ -132,15 +139,21 @@ def intro_outro(lang, sources=None):
         names = [spoken_source(x, "ar") for x in names]
         n = CHANNEL_NAME_AR
         src = ("اعتمدت هذه النشرة على تقارير من " + "، ".join(names) + ". ") if names else ""
-        return (
-            f"مرحباً بكم في {n}، نشرتكم الإخبارية السياسية. إليكم أبرز ما يجري الآن.",
-            f"{src}كان هذا موجز {n}. شكراً لمتابعتكم. لا تنسوا الاشتراك في القناة وتفعيل جرس التنبيهات، وإلى اللقاء في النشرة القادمة.",
-        )
+        if MODE == "me":
+            intro = f"مرحباً بكم في {n}، نشرتكم الإخبارية من الشرق الأوسط. إليكم أبرز ما يجري في المنطقة الآن."
+        else:
+            intro = f"مرحباً بكم في {n}، نشرتكم الإخبارية عن القوى الكبرى في العالم. إليكم أبرز ما يجري الآن."
+        outro = (f"{src}كان هذا موجز {n}. شكراً لمتابعتكم. "
+                 "إذا أعجبتكم النشرة فاشتركوا في القناة، وفعّلوا جرس التنبيهات، وشاركوا الفيديو مع أصدقائكم، "
+                 "وإلى اللقاء في النشرة القادمة.")
+        return intro, outro
     n = CHANNEL_NAME
     src = ("This bulletin draws on reporting from " + ", ".join(names) + ". ") if names else ""
+    topic = "from the Middle East" if MODE == "me" else "on the world's great powers"
     return (
-        f"Welcome to {n}, your political news bulletin. Here is what is happening now.",
-        f"{src}That was {n}. Thank you for watching. Please subscribe and turn on notifications. See you in the next bulletin.",
+        f"Welcome to {n}, your news bulletin {topic}. Here is what is happening now.",
+        f"{src}That was {n}. Thank you for watching. If you liked this bulletin, please subscribe, "
+        "turn on notifications and share the video with your friends. See you in the next bulletin.",
     )
 
 
@@ -272,6 +285,31 @@ FEEDS = [
 ]
 
 
+# Middle East bulletin: Syria, Saudi Arabia and neighbouring countries (Lebanon is NOT covered)
+ME_FEEDS = [
+    ("BBC News", "Middle East", "https://feeds.bbci.co.uk/news/world/middle_east/rss.xml"),
+    ("Al Jazeera", "Middle East", "https://www.aljazeera.com/xml/rss/all.xml"),
+    ("The Guardian", "Middle East", "https://www.theguardian.com/world/middleeast/rss"),
+    ("BBC Arabic", "Middle East", "https://feeds.bbci.co.uk/arabic/middleeast/rss.xml"),
+    ("BBC Arabic", "Middle East", "https://feeds.bbci.co.uk/arabic/rss.xml"),
+    ("DW Arabic", "Middle East", "https://rss.dw.com/xml/rss-ar-all"),
+    ("France 24 Arabic", "Middle East", "https://www.france24.com/ar/middle-east/rss"),
+    ("Euronews Arabic", "Middle East", "https://arabic.euronews.com/rss?format=mrss"),
+    ("Sky News Arabia", "Middle East", "https://www.skynewsarabia.com/web/rss"),
+    ("France 24", "Middle East", "https://www.france24.com/en/middle-east/rss"),
+    ("DW", "Middle East", "https://rss.dw.com/rdf/rss-en-world"),
+    ("BBC News", "Europe", "https://feeds.bbci.co.uk/news/world/europe/rss.xml"),
+]
+# Great-powers bulletin: USA, China, Russia, EU/Europe, India, Japan ...
+WORLD_FEEDS = FEEDS + [
+    ("The Guardian", "Russia", "https://www.theguardian.com/world/russia/rss"),
+    ("The Guardian", "China", "https://www.theguardian.com/world/china/rss"),
+    ("BBC News", "Asia", "https://feeds.bbci.co.uk/news/world/asia/china/rss.xml"),
+    ("BBC News", "Europe", "https://feeds.bbci.co.uk/news/business/rss.xml"),
+]
+LEBANON_WORDS = ("lebanon", "lebanese", "beirut", "لبنان", "لبناني", "بيروت")
+
+
 def _local(tag):
     return tag.rsplit("}", 1)[-1].lower()
 
@@ -304,18 +342,45 @@ def _fetch_one(feed):
         return name, region, [], str(e)[:120]
 
 
-def fetch_headlines():
+def fetch_headlines(mode="world"):
     from concurrent.futures import ThreadPoolExecutor
 
+    feeds = ME_FEEDS if mode == "me" else WORLD_FEEDS
     allitems = []
     with ThreadPoolExecutor(max_workers=8) as ex:
-        for name, region, got, err in ex.map(_fetch_one, FEEDS):
+        for name, region, got, err in ex.map(_fetch_one, feeds):
             if err:
                 log(f"RSS {name} [{region}] error: {err}")
             else:
                 log(f"RSS {name} [{region}]: {len(got)} items")
                 allitems += got
-    return allitems
+    if mode == "me":   # Lebanon is excluded from the Middle East bulletin
+        allitems = [h for h in allitems
+                    if not any(w in (h["title"] + " " + h["summary"]).lower() for w in LEBANON_WORDS)]
+    seen, out = set(), []
+    for h in allitems:   # drop duplicates (same title from the same outlet)
+        k = (h["source"], h["title"].lower())
+        if k not in seen:
+            seen.add(k)
+            out.append(h)
+    return out
+
+
+def pick_mode(archive):
+    """3 Middle-East bulletins, then 3 great-powers bulletins, then again (counted from archive.json)."""
+    if BULLETIN_MODE in ("me", "world"):
+        return BULLETIN_MODE
+    modes = [a.get("mode") for a in archive if isinstance(a, dict) and a.get("mode") in ("me", "world")]
+    if not modes:
+        return "me"
+    last, streak = modes[-1], 0
+    for m in reversed(modes):
+        if m != last:
+            break
+        streak += 1
+    if streak >= 3:
+        return "world" if last == "me" else "me"
+    return last
 
 
 def build_prompt(recent_titles, headlines=None):
@@ -333,25 +398,41 @@ def build_prompt(recent_titles, headlines=None):
     else:
         source_text = ("Use Google Search to find the most important political news of the last "
                        "24 hours worldwide, from several regions.")
+    n_st = 6 if MODE == "me" else 5
+    if MODE == "me":
+        scope = (
+            "SCOPE OF THIS BULLETIN: news from the Arabic-speaking Middle East. Cover Syria and Saudi Arabia first, and "
+            "neighbouring countries as the news requires (Iraq, Jordan, Turkey, Gulf states, Yemen, Egypt, Palestine/Israel, Iran). "
+            "NEVER mention or cover Lebanon (no Lebanese stories at all). Each story must be about a different country or "
+            "a clearly different event; do not use more than two stories about the same country. "
+        )
+        spread = (f"Produce ONE news bulletin made of {n_st} DIFFERENT stories (never fewer than 4), spread over several countries. ")
+    else:
+        scope = (
+            "SCOPE OF THIS BULLETIN: the biggest news about the world's great powers and superpowers: the United States, "
+            "China, Russia, the European Union and its leading states (Germany, France, the United Kingdom), India and Japan "
+            "(diplomacy, security, trade and sanctions, elections and policy, economy, technology competition, alliances). "
+            "Each story must be about a different power or a clearly different event. "
+        )
+        spread = (f"Produce ONE news bulletin made of {n_st} DIFFERENT stories (never fewer than 4), spread over different great powers. ")
     if FOCUS:
         structure = (
-            f"EDITOR'S FOCUS FOR THIS BULLETIN: \"{FOCUS}\". Produce ONE news bulletin made of 4 DIFFERENT stories "
-            "(never fewer than 3). At least 3 of the 4 stories MUST be about this focus, each from a different angle "
+            scope + f"EDITOR'S FOCUS FOR THIS BULLETIN: \"{FOCUS}\". Produce ONE news bulletin made of {n_st} DIFFERENT stories "
+            "(never fewer than 3). At least half of the stories MUST be about this focus, each from a different angle "
             "(for example: latest developments, diplomacy and negotiations, military or security side, economic impact, "
             "reactions of other countries, humanitarian situation). Use only angles supported by the provided sources. "
             "If the sources contain too little about the focus, fill the remaining stories with the biggest other news "
-            "of the day, and never invent facts about the focus. The focus stories may overlap in country, but each must "
+            "within the scope, and never invent facts about the focus. The focus stories may overlap in country, but each must "
             "report different facts, and none may resemble these recently published stories (unless there are genuinely new developments):"
         )
     else:
         structure = (
-            "Produce ONE news bulletin made of 4 DIFFERENT stories (never fewer than 3). Choose the most important "
-            "political / diplomatic / economic-policy stories and spread them across regions: at least one from Europe, "
-            "one from the Americas and one from Asia; the 4th may be from the Middle East, Africa or any region with the "
-            "biggest news. The 4 stories must be about different countries or events, and none may resemble these "
-            "recently published stories:"
+            scope + spread + "Choose the most important political / diplomatic / security / economic-policy stories. "
+            "None may resemble these recently published stories (unless there are genuinely new developments):"
         )
-    return f"""You are the editor of an independent political news video channel.
+    kind = "Middle East news" if MODE == "me" else "great-powers news"
+    words = "110 to 140" if MODE == "me" else "110 to 150"
+    return f"""You are the editor of an independent political news video channel ({kind} bulletin).
 Today is {today} (UTC). {source_text}
 
 {structure}
@@ -360,9 +441,10 @@ Today is {today} (UTC). {source_text}
 Rules:
 - Report only facts found in the provided sources. Attribute claims (for example "according to BBC News"). No speculation, no invented quotes, no sensational language. Neutral tone; present the main sides when relevant.
 - Each story text is spoken narration written in {lang_name}: plain text only. No markdown, no headings, no bullet points, no emojis, no URLs, no citation numbers.
-- Each story text is 110 to 150 words. Begin it with a short transition that names the region or country (for example "We start in Europe..." / "ننتقل إلى آسيا..."), name the source outlet inside the sentence at least once, and end it with one clear sentence on why it matters. The FIRST story starts with a one-sentence hook for the whole bulletin.
+- Each story text is {words} words. Begin it with a short transition that names the region or country (for example "We start in Syria..." / "ننتقل إلى سوريا..."), name the source outlet inside the sentence at least once, and end it with one clear sentence on why it matters. The FIRST story starts with a one-sentence hook for the whole bulletin.
 - No greeting, no channel name and no sign-off: the channel adds its own intro and outro.
-- Write every outlet and organisation name the way it is pronounced in the narration language. In Arabic use Arabic letters only (DW = دويتشه فيله, BBC = بي بي سي, NPR = إن بي آر, Guardian = الغارديان, Al Jazeera = الجزيرة, France 24 = فرانس ٢٤, Euronews = يورونيوز, Channel News Asia = قناة نيوز آسيا, South China Morning Post = ساوث تشاينا مورنينغ بوست, The Japan Times = جابان تايمز); never leave Latin letters or abbreviations in Arabic text.
+- Write every outlet and organisation name the way it is pronounced in the narration language. In Arabic use Arabic letters only (DW = دويتشه فيله, BBC = بي بي سي, BBC Arabic = بي بي سي عربي, Sky News Arabia = سكاي نيوز عربية, NPR = إن بي آر, Guardian = الغارديان, Al Jazeera = الجزيرة, France 24 = فرانس ٢٤, Euronews = يورونيوز, Channel News Asia = قناة نيوز آسيا, South China Morning Post = ساوث تشاينا مورنينغ بوست, The Japan Times = جابان تايمز); never leave Latin letters or abbreviations in Arabic text.
+- "tiktok.story_index" is the zero-based index of the single most gripping story; "tiktok.text" is a self-contained shorter version of that story used alone as a 45-second vertical video.
 - The YouTube titles must be attractive and make people want to watch, naming the two or three biggest stories, but they must stay accurate: no clickbait, no exaggeration, no false claims.
 
 Return ONLY one valid JSON object, no markdown fences, with exactly these keys:
@@ -373,15 +455,21 @@ Return ONLY one valid JSON object, no markdown fences, with exactly these keys:
   "youtube_title_ar": "max 90 characters, جذاب",
   "stories": [
     {{
-      "region": "Europe | Americas | Asia | Middle East | Africa",
+      "region": "the country or region of this story in English, e.g. Syria | Saudi Arabia | Iraq | United States | China | Russia | Europe",
       "headline_en": "short headline of this story",
       "headline_ar": "عنوان قصير لهذا الخبر",
       "text": "narration of this story in {lang_name}",
       "sources": ["outlet names used for this story"]
     }}
   ],
+  "tiktok": {{
+    "story_index": 0,
+    "text": "a STANDALONE 90 to 115 word narration of that one story in {lang_name}: it must make sense on its own, with no transition such as 'we move to', no bulletin greeting, no outlet list; name the source outlet once; end with one sentence on why it matters",
+    "hook": "ONE short, catchy opening sentence (max 12 words) in {lang_name} that makes people stop scrolling, true to the facts, no clickbait lies",
+    "cta": "ONE short closing sentence (max 14 words) in {lang_name} asking viewers to follow Antartica News for the next news"
+  }},
   "tags": ["10 to 14 short tags in English and Arabic"],
-  "visual_topics": ["14 to 18 exact English Wikipedia article titles for the countries, capital cities, regions, places, institutions and named political leaders or officials that the stories are about, in the order they appear in the narration (spread over ALL stories). Examples: 'France', 'Paris', 'Strait of Hormuz', 'United Nations Security Council', or the exact Wikipedia title of a named official. Only entities that appear in the provided items."],
+  "visual_topics": ["14 to 20 exact English Wikipedia article titles for the countries, capital cities, regions, places, institutions and named political leaders or officials that the stories are about, in the order they appear in the narration (spread over ALL stories). Examples: 'France', 'Paris', 'Strait of Hormuz', 'United Nations Security Council', or the exact Wikipedia title of a named official. Only entities that appear in the provided items."],
   "image_keywords": ["8 specific English stock photo phrases tied to the exact countries, cities and events of the stories, such as 'Stockholm parliament building' or 'Kremlin Moscow'. Never generic images (no world maps, compasses, globes, handshakes, businessmen) and never names of real people."]
 }}"""
 
@@ -435,10 +523,26 @@ def validate_news(d):
         good.append(st)
     if len(good) < 3:
         raise ValueError(f"only {len(good)} usable stories (need at least 3)")
-    d["stories"] = good[:5]
+    d["stories"] = good[:7]
     d["script_" + VIDEO_LANGUAGE] = "\n\n".join(st["text"] for st in d["stories"])
     d.setdefault("script_en", "")
     d.setdefault("script_ar", "")
+    tk = d.get("tiktok") if isinstance(d.get("tiktok"), dict) else {}
+    try:
+        idx = int(tk.get("story_index", 0))
+    except Exception:
+        idx = 0
+    if not 0 <= idx < len(d["stories"]):
+        idx = 0
+    ar = VIDEO_LANGUAGE == "ar"
+    d["tiktok"] = {
+        "story_index": idx,
+        "text": (clean_script(str(tk.get("text") or "")) if len(str(tk.get("text") or "").split()) >= 40
+                 else d["stories"][idx]["text"]),
+        "hook": clean_script(str(tk.get("hook") or "")) or ("خبر يستحق أن تتوقف عنده." if ar else "This story is worth your attention."),
+        "cta": clean_script(str(tk.get("cta") or "")) or (
+            "تابعوا أنتاركتيكا نيوز لمزيد من الأخبار." if ar else "Follow Antartica News for more news."),
+    }
     if len(d["script_" + VIDEO_LANGUAGE].split()) < 250:
         raise ValueError("script too short")
     srcs, seen = [], set()
@@ -466,7 +570,7 @@ def claude_generate(prompt):
     client = anthropic.Anthropic(api_key=ANTHROPIC_API_KEY, timeout=150)
     resp = client.messages.create(
         model=ANTHROPIC_MODEL,
-        max_tokens=6000,
+        max_tokens=9000,
         messages=[{"role": "user", "content": prompt}],
     )
     text = "".join(getattr(b, "text", "") for b in resp.content).strip()
@@ -489,7 +593,7 @@ def llm_generate(prompt, use_search=False):
 
 
 def get_news(recent_titles):
-    headlines = fetch_headlines()
+    headlines = fetch_headlines(MODE)
     use_search = len(headlines) < 6
     if use_search:
         log("Too few RSS items - falling back to Gemini Google Search")
@@ -698,7 +802,7 @@ def title_card(dst, sources=None):
     b1 = d.textbbox((0, 0), name, font=big)
     d.text(((W - (b1[2] - b1[0])) / 2 - b1[0], H / 2 - 90 + shift), name, font=big, fill=(255, 255, 255))
     d.rectangle([W / 2 - 160, H / 2 + 40 + shift, W / 2 + 160, H / 2 + 44 + shift], fill=(220, 60, 60))
-    sub = "POLITICAL NEWS BULLETIN"
+    sub = "MIDDLE EAST NEWS BULLETIN" if MODE == "me" else "WORLD POWERS NEWS BULLETIN"
     b2 = d.textbbox((0, 0), sub, font=small)
     d.text(((W - (b2[2] - b2[0])) / 2 - b2[0], H / 2 + 70 + shift), sub, font=small, fill=(200, 210, 230))
     names = clean_sources(sources)
@@ -979,6 +1083,130 @@ def make_vertical(video, out, clip_seconds=None):
     return out
 
 
+# --------------------------------------------------------------------------
+# TikTok / Reels copy: ONE story, written Arabic subtitles, cover headline, hook + closing sentence
+# --------------------------------------------------------------------------
+SUB_FONT = env("SUB_FONT", "DejaVu Sans")
+
+
+def split_sentences(text):
+    parts = re.split(r"(?<=[.!?؟…])\s+|\n+", text.strip())
+    out = []
+    for x in parts:
+        x = x.strip()
+        if not x:
+            continue
+        if out and len(x.split()) < 3:
+            out[-1] += " " + x
+        else:
+            out.append(x)
+    return out
+
+
+def chunk_words(sentence, size=5):
+    words = sentence.split()
+    n = max(1, math.ceil(len(words) / size))
+    per = math.ceil(len(words) / n)
+    return [" ".join(words[i:i + per]) for i in range(0, len(words), per)]
+
+
+def _ass_time(t):
+    cs = int(round(t * 100))
+    return f"{cs // 360000}:{cs // 6000 % 60:02d}:{cs // 100 % 60:02d}.{cs % 100:02d}"
+
+
+def _ass_text(t):
+    return re.sub(r"[{}\\]", "", str(t)).replace("\n", " ").strip()
+
+
+def write_ass(path, cues, title, title_until):
+    head = (
+        "[Script Info]\nScriptType: v4.00+\nPlayResX: 1080\nPlayResY: 1920\nWrapStyle: 0\nScaledBorderAndShadow: yes\n\n"
+        "[V4+ Styles]\n"
+        "Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, "
+        "Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, "
+        "MarginR, MarginV, Encoding\n"
+        f"Style: Sub,{SUB_FONT},68,&H00FFFFFF,&H00FFFFFF,&H00000000,&H80000000,-1,0,0,0,100,100,0,0,1,5,2,2,70,70,330,1\n"
+        f"Style: Title,{SUB_FONT},84,&H00FFFFFF,&H00FFFFFF,&H00241AB0,&H00000000,-1,0,0,0,100,100,0,0,3,26,0,8,70,70,210,1\n"
+        "\n[Events]\nFormat: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\n"
+    )
+    ev = []
+    if title:
+        ev.append(f"Dialogue: 1,{_ass_time(0)},{_ass_time(title_until)},Title,,0,0,0,,{_ass_text(title)}")
+    for a, b, txt in cues:
+        ev.append(f"Dialogue: 0,{_ass_time(a)},{_ass_time(b)},Sub,,0,0,0,,{_ass_text(txt)}")
+    Path(path).write_text(head + "\n".join(ev) + "\n", encoding="utf-8")
+
+
+def make_tiktok_clip(news, images, end_card, out, cover_seconds=2.6):
+    """Vertical 1080x1920 clip of ONE story (~45-60 s): hook sentence, story, closing follow sentence.
+    Burned-in subtitles, headline cover on top for the first seconds, picture slideshow in the middle."""
+    tk = news["tiktok"]
+    idx = tk["story_index"]
+    story = news["stories"][idx]
+    L = VIDEO_LANGUAGE
+    sentences = [("hook", tk["hook"])] + [("body", x) for x in split_sentences(tk["text"])] + [("cta", tk["cta"])]
+    gap = 0.15
+    wavs, cues, t = [], [], 0.0
+    cta_start = 0.0
+    for i, (kind, text) in enumerate(sentences):
+        mp3, wav = WORK / f"tk{i}.mp3", WORK / f"tk{i}.wav"
+        make_audio(text, L, mp3)
+        to_wav(mp3, wav)
+        dur = wav_duration(wav)
+        wavs.append(wav)
+        if kind == "cta":
+            cta_start = t
+        chunks = chunk_words(text)
+        weights = [max(1, len(c)) for c in chunks]
+        acc = 0.0
+        for c, w in zip(chunks, weights):
+            a = t + dur * acc / sum(weights)
+            acc += w
+            b = t + dur * acc / sum(weights)
+            cues.append((a, b, c))
+        t += dur + gap
+    total = t - gap + 0.4
+    voice = WORK / "tk_voice.wav"
+    concat_wavs(wavs, voice, gap)
+
+    # picture slideshow: the images that belong to this story, about one every 5 s
+    n_img = max(2, math.ceil((cta_start) / 5.0))
+    start = int(idx / max(1, len(news["stories"])) * len(images))
+    pool = images[start:] + images[:start]
+    chosen = [pool[i % len(pool)] for i in range(n_img)]
+    body_len = cta_start
+    per = body_len / n_img
+    seq = [(p, per) for p in chosen] + [(end_card, max(1.0, total - body_len))]
+    lines = []
+    for p, d in seq:
+        lines += [f"file '{Path(p).as_posix()}'", f"duration {d:.3f}"]
+    lines.append(f"file '{Path(seq[-1][0]).as_posix()}'")
+    lst = WORK / "tk_slides.txt"
+    lst.write_text("\n".join(lines), encoding="utf-8")
+
+    ass = WORK / "tk.ass"
+    write_ass(ass, cues, story["headline_" + L], cover_seconds)
+    fc = (
+        "[0:v]format=yuv420p,split=2[a][b];"
+        "[a]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,boxblur=30:5,eq=brightness=-0.12[bg];"
+        "[b]scale=1080:-2[fg];"
+        "[bg][fg]overlay=(W-w)/2:(H-h)/2,"
+        f"subtitles={ass.name}:fontsdir=/usr/share/fonts,format=yuv420p[v]"
+    )
+    OUTPUT_DIR.mkdir(exist_ok=True)
+    cmd = [ffmpeg_exe(), "-y", "-f", "concat", "-safe", "0", "-i", str(lst), "-i", str(voice),
+           "-filter_complex", fc, "-map", "[v]", "-map", "1:a", "-r", "30",
+           "-c:v", "libx264", "-preset", "veryfast", "-crf", "23",
+           "-c:a", "aac", "-b:a", "160k", "-ar", "48000", "-t", f"{total:.2f}",
+           "-movflags", "+faststart", str(out)]
+    r = subprocess.run(cmd, capture_output=True, text=True, timeout=900, cwd=str(WORK))
+    if r.returncode != 0:
+        raise RuntimeError("TikTok clip failed: " + r.stderr[-1200:])
+    log(f"TikTok clip: story {idx + 1}/{len(news['stories'])}, {total:.0f}s")
+    return out, total
+
+
 def safe_title(t):
     t = re.sub(r"[<>]", "", str(t)).strip()
     return t[:95] or "Political News Update"
@@ -998,7 +1226,16 @@ def build_tags(d):
 
 
 REGION_LABEL_AR = {"europe": "أوروبا", "americas": "الأمريكتان", "asia": "آسيا",
-                   "middle east": "الشرق الأوسط", "africa": "أفريقيا", "world": "العالم"}
+                   "middle east": "الشرق الأوسط", "africa": "أفريقيا", "world": "العالم",
+                   "syria": "سوريا", "saudi arabia": "السعودية", "iraq": "العراق", "jordan": "الأردن",
+                   "turkey": "تركيا", "turkiye": "تركيا", "egypt": "مصر", "yemen": "اليمن", "iran": "إيران",
+                   "israel": "إسرائيل", "palestine": "فلسطين", "gaza": "غزة", "qatar": "قطر",
+                   "united arab emirates": "الإمارات", "uae": "الإمارات", "kuwait": "الكويت", "oman": "عُمان",
+                   "bahrain": "البحرين", "gulf": "الخليج", "united states": "الولايات المتحدة", "usa": "الولايات المتحدة",
+                   "us": "الولايات المتحدة", "china": "الصين", "russia": "روسيا", "india": "الهند",
+                   "japan": "اليابان", "germany": "ألمانيا", "france": "فرنسا", "united kingdom": "بريطانيا",
+                   "uk": "بريطانيا", "european union": "الاتحاد الأوروبي", "eu": "الاتحاد الأوروبي",
+                   "ukraine": "أوكرانيا"}
 REGION_EMOJI = {"europe": "🇪🇺", "americas": "🌎", "asia": "🌏",
                 "middle east": "🌍", "africa": "🌍", "world": "🌐"}
 
@@ -1026,7 +1263,6 @@ def build_description(d):
     stories = d.get("stories") or []
     now = datetime.now(timezone.utc)
     from zoneinfo import ZoneInfo
-    local = now.astimezone(ZoneInfo("Europe/Berlin"))
     try:
         damascus = now.astimezone(ZoneInfo("Asia/Damascus"))
     except Exception:
@@ -1063,8 +1299,9 @@ def build_description(d):
         "AI-generated news summary with a synthetic voice. Please verify details with the original sources.",
         "ملخص إخباري مُعدّ بالذكاء الاصطناعي وبصوت اصطناعي. يُرجى التحقق من المصادر الأصلية.",
         "",
-        "#أخبار #أخبار_العالم #AntarticaNews #WorldNews" if ar
-        else "#WorldNews #Politics #AntarticaNews #Breaking",
+        ("#أخبار #الشرق_الأوسط #سوريا #السعودية #AntarticaNews #MiddleEast" if MODE == "me"
+         else "#أخبار #أخبار_العالم #القوى_العظمى #AntarticaNews #WorldNews") if ar
+        else ("#MiddleEast #News #AntarticaNews" if MODE == "me" else "#WorldNews #Politics #AntarticaNews #Breaking"),
         "",
         "Images: Wikimedia Commons / Pixabay",
     ]
@@ -1214,7 +1451,8 @@ def build_instagram_caption(d, title):
         "ملخص إخباري مُعدّ بالذكاء الاصطناعي وبصوت اصطناعي." if ar
         else "AI-generated news summary with a synthetic voice.",
         "",
-        "#أخبار #أخبار_العالم #أخبار_عاجلة #سياسة #AntarticaNews #WorldNews #news" if ar
+        ("#أخبار #الشرق_الأوسط #سوريا #السعودية #أخبار_عاجلة #AntarticaNews #news" if MODE == "me"
+         else "#أخبار #أخبار_العالم #القوى_العظمى #أخبار_عاجلة #سياسة #AntarticaNews #WorldNews #news") if ar
         else "#WorldNews #Politics #news #AntarticaNews #Breaking",
     ]
     return "\n".join(parts)[:2150]
@@ -1448,19 +1686,22 @@ def check_env():
 
 
 def _watchdog():
-    log("WATCHDOG: run took too long (>22 min), aborting so the next run is not blocked")
+    log("WATCHDOG: run took too long (>26 min), aborting so the next run is not blocked")
     os._exit(1)
 
 
 def main():
     import threading
-    wd = threading.Timer(22 * 60, _watchdog)
+    wd = threading.Timer(26 * 60, _watchdog)
     wd.daemon = True
     wd.start()
     check_env()
     log(f"Start | language={VIDEO_LANGUAGE} privacy={PRIVACY} dry_run={DRY_RUN} focus={FOCUS or '-'} "
-        f"facebook={FB_ENABLED} instagram={IG_ENABLED}")
+        f"facebook={FB_ENABLED} instagram={IG_ENABLED} mode_setting={BULLETIN_MODE}")
     archive = load_archive()
+    global MODE
+    MODE = pick_mode(archive)
+    log(f"Bulletin type: {MODE} ({'Middle East' if MODE == 'me' else 'great powers'}) | shorts={YT_SHORTS}")
     recent = []
     for a in archive:
         if not isinstance(a, dict):
@@ -1497,15 +1738,25 @@ def main():
     vertical = None
     if MAKE_VERTICAL or IG_ENABLED:
         try:
-            # clip = intro + first story (about 60 s), cut where the 2nd story starts
-            clip = chapters[2][0] if len(chapters) > 2 and chapters[2][0] <= 120 else 60
             OUTPUT_DIR.mkdir(exist_ok=True)
-            vertical = make_vertical(video, OUTPUT_DIR / "tiktok.mp4", clip)
+            try:
+                vertical, clip = make_tiktok_clip(news, images, end_card, OUTPUT_DIR / "tiktok.mp4")
+            except Exception as e:
+                log(f"New TikTok clip failed, using simple vertical cut instead: {str(e)[:500]}")
+                clip = chapters[2][0] if len(chapters) > 2 and chapters[2][0] <= 120 else 60
+                vertical = make_vertical(video, OUTPUT_DIR / "tiktok.mp4", clip)
+            tk = news["tiktok"]
+            ar = VIDEO_LANGUAGE == "ar"
             (OUTPUT_DIR / "tiktok.txt").write_text(
-                f"{title}\n\n{news['headline_' + VIDEO_LANGUAGE]}\n\n"
-                "#أخبار #أخبار_عاجلة #news #worldnews #Antartica_News\n", encoding="utf-8")
+                f"{news['stories'][tk['story_index']]['headline_' + VIDEO_LANGUAGE]}\n\n{tk['hook']}\n"
+                f"{tk['cta']}\n\n"
+                + ("#أخبار #أخبار_عاجلة #الشرق_الأوسط #news #Antartica_News\n" if MODE == "me"
+                   else "#أخبار #أخبار_العالم #news #worldnews #Antartica_News\n")
+                + ("\nمحتوى مُعدّ بالذكاء الاصطناعي / AI-generated\n" if ar else "\nAI-generated\n"),
+                encoding="utf-8")
             log(f"TikTok copy ready: output/tiktok.mp4 ({clip:.0f}s, 1080x1920)")
         except Exception as e:
+            vertical = None
             log(f"Vertical copy skipped: {str(e)[:300]}")
     if DRY_RUN:
         OUTPUT_DIR.mkdir(exist_ok=True)
@@ -1557,6 +1808,7 @@ def main():
         "stories_en": [st["headline_en"] for st in news["stories"]],
         "youtube_id": video_id,
         "language": VIDEO_LANGUAGE,
+        "mode": MODE,
         "model": news.get("_model"),
         "sources": news.get("sources", []),
         "script_en": news["script_en"],
