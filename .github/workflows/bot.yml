@@ -2,13 +2,18 @@ name: News Bot
 
 on:
   schedule:
-    - cron: "17 13,14,15,16,17,18 * * *"   # 16:17 to 21:17 Damascus time (UTC+3) = 14:17 to 19:17 Berlin
+    - cron: "17 13,14,15,16,17,18 * * *"   # 16:17 to 21:17 Damascus time (UTC+3)
   workflow_dispatch:
     inputs:
       dry_run:
         description: "Test only: build the video but do NOT upload to YouTube"
         type: boolean
         default: true
+      mode:
+        description: "Bulletin type: auto = 3 Middle East then 3 great-powers bulletins (normal), or force one"
+        type: choice
+        options: [auto, me, world]
+        default: auto
       focus:
         description: "Optional focus, e.g. Iran-US war or Syria (leave empty for the normal mixed bulletin)"
         type: string
@@ -36,7 +41,7 @@ jobs:
       - name: Install ffmpeg
         run: |
           sudo apt-get update -y
-          sudo apt-get install -y ffmpeg
+          sudo apt-get install -y ffmpeg fonts-dejavu-core
 
       - name: Install Python packages
         run: pip install -r requirements.txt
@@ -55,6 +60,8 @@ jobs:
           INSTAGRAM_USER_ID: ${{ secrets.INSTAGRAM_USER_ID }}
           INSTAGRAM_PAGE_TOKEN: ${{ secrets.INSTAGRAM_PAGE_TOKEN }}
           REELS_TOKEN: ${{ secrets.REELS_TOKEN }}
+          BULLETIN_MODE: ${{ inputs.mode || 'auto' }}   # auto = 3 Middle East, then 3 great powers, repeating
+          YOUTUBE_SHORTS: "0"           # no YouTube Shorts (keeps the daily upload quota for the 6 full videos)
           VIDEO_LANGUAGE: "ar"          # ar or en
           YOUTUBE_PRIVACY: "public"     # private | unlisted | public
           DRY_RUN: ${{ (github.event_name == 'workflow_dispatch' && inputs.dry_run) && '1' || '0' }}
@@ -66,6 +73,17 @@ jobs:
         with:
           name: test-video
           path: output/latest.mp4
+
+      - name: Save TikTok test copy (dry run only)
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: tiktok-test
+          path: |
+            output/tiktok.mp4
+            output/tiktok.txt
+          retention-days: 3
+          if-no-files-found: ignore
 
       - name: Save TikTok copy (vertical 9:16)
         if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.dry_run) }}
