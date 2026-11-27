@@ -2,7 +2,7 @@ name: News Bot
 
 on:
   schedule:
-    - cron: "17 12,13,14,15,16,17 * * *"   # 16:17 to 21:17 Damascus time (UTC+3)
+    - cron: "17 13,14,15,16,17,18 * * *"   # 16:17 to 21:17 Damascus time (UTC+3)
   workflow_dispatch:
     inputs:
       dry_run:
@@ -60,7 +60,8 @@ jobs:
           INSTAGRAM_USER_ID: ${{ secrets.INSTAGRAM_USER_ID }}
           INSTAGRAM_PAGE_TOKEN: ${{ secrets.INSTAGRAM_PAGE_TOKEN }}
           REELS_TOKEN: ${{ secrets.REELS_TOKEN }}
-          BULLETIN_MODE: ${{ inputs.mode || 'auto' }}   # auto = 3 Middle East, then 3 great powers, repeating
+          BULLETIN_MODE: ${{ inputs.mode || 'auto' }}   # auto = by Damascus time
+          MODE_SWITCH: "18:50"          # Damascus time: runs before = Middle East, runs after = great powers (3 + 3)
           YOUTUBE_SHORTS: "0"           # no YouTube Shorts (keeps the daily upload quota for the 6 full videos)
           VIDEO_LANGUAGE: "ar"          # ar or en
           YOUTUBE_PRIVACY: "public"     # private | unlisted | public
