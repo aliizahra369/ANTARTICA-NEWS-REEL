@@ -20,7 +20,8 @@ Environment variables:
   GEMINI_MODEL     optional override of the model name
   INSTAGRAM_USER_ID, INSTAGRAM_PAGE_TOKEN   optional: publish the vertical copy as an Instagram Reel
   INSTAGRAM_ENABLED  1 | 0   (default 1; set 0 to switch Instagram off without removing secrets)
-  BULLETIN_MODE    auto | me | world   (auto = 3 Middle-East bulletins, then 3 great-powers bulletins, repeating)
+  BULLETIN_MODE    auto | me | world   (auto = by Damascus time: before MODE_SWITCH Middle East, after it great powers)
+  MODE_SWITCH      HH:MM Damascus time, default 18:50
   DRY_RUN          1 = build the video but do not upload (saved to output/latest.mp4)
 """
 import asyncio
@@ -288,18 +289,25 @@ FEEDS = [
 # Middle East bulletin: Syria, Saudi Arabia and neighbouring countries (Lebanon is NOT covered)
 ME_FEEDS = [
     ("BBC News", "Middle East", "https://feeds.bbci.co.uk/news/world/middle_east/rss.xml"),
-    ("Al Jazeera", "Middle East", "https://www.aljazeera.com/xml/rss/all.xml"),
     ("The Guardian", "Middle East", "https://www.theguardian.com/world/middleeast/rss"),
-    ("BBC Arabic", "Middle East", "https://feeds.bbci.co.uk/arabic/middleeast/rss.xml"),
-    ("BBC Arabic", "Middle East", "https://feeds.bbci.co.uk/arabic/rss.xml"),
-    ("DW Arabic", "Middle East", "https://rss.dw.com/xml/rss-ar-all"),
-    ("France 24 Arabic", "Middle East", "https://www.france24.com/ar/middle-east/rss"),
-    ("Euronews Arabic", "Middle East", "https://arabic.euronews.com/rss?format=mrss"),
-    ("Sky News Arabia", "Middle East", "https://www.skynewsarabia.com/web/rss"),
     ("France 24", "Middle East", "https://www.france24.com/en/middle-east/rss"),
-    ("DW", "Middle East", "https://rss.dw.com/rdf/rss-en-world"),
-    ("BBC News", "Europe", "https://feeds.bbci.co.uk/news/world/europe/rss.xml"),
+    ("BBC Arabic", "Middle East", "https://feeds.bbci.co.uk/arabic/middleeast/rss.xml"),
+    ("France 24 Arabic", "Middle East", "https://www.france24.com/ar/middle-east/rss"),
+    ("Sky News Arabia", "Middle East", "https://www.skynewsarabia.com/web/rss"),
+    # general feeds: only items that mention the region are kept (region tag "World" = needs keyword check)
+    ("Al Jazeera", "World", "https://www.aljazeera.com/xml/rss/all.xml"),
+    ("DW Arabic", "World", "https://rss.dw.com/xml/rss-ar-all"),
+    ("BBC Arabic", "World", "https://feeds.bbci.co.uk/arabic/rss.xml"),
+    ("Euronews Arabic", "World", "https://arabic.euronews.com/rss?format=mrss"),
 ]
+ME_KEYWORDS = (
+    "syria", "damascus", "saudi", "riyadh", "iraq", "baghdad", "jordan", "amman", "turkey", "turkiye", "ankara",
+    "kuwait", "qatar", "doha", "emirates", "uae", "abu dhabi", "dubai", "bahrain", "oman", "yemen", "houthi",
+    "egypt", "cairo", "gaza", "palestin", "israel", "west bank", "iran", "tehran", "gulf", "middle east", "hamas",
+    "سوري", "دمشق", "السعود", "الرياض", "العراق", "بغداد", "الأردن", "عمان", "تركي", "أنقرة", "الكويت", "قطر",
+    "الدوحة", "الإمارات", "أبوظبي", "دبي", "البحرين", "عُمان", "مسقط", "اليمن", "الحوثي", "مصر", "القاهرة", "غزة",
+    "فلسطين", "إسرائيل", "الضفة", "إيران", "طهران", "الخليج", "الشرق الأوسط", "حماس",
+)
 # Great-powers bulletin: USA, China, Russia, EU/Europe, India, Japan ...
 WORLD_FEEDS = FEEDS + [
     ("The Guardian", "Russia", "https://www.theguardian.com/world/russia/rss"),
@@ -354,9 +362,18 @@ def fetch_headlines(mode="world"):
             else:
                 log(f"RSS {name} [{region}]: {len(got)} items")
                 allitems += got
-    if mode == "me":   # Lebanon is excluded from the Middle East bulletin
-        allitems = [h for h in allitems
-                    if not any(w in (h["title"] + " " + h["summary"]).lower() for w in LEBANON_WORDS)]
+    if mode == "me":
+        kept = []
+        for h in allitems:
+            text = (h["title"] + " " + h["summary"]).lower()
+            if any(w in text for w in LEBANON_WORDS):      # Lebanon is excluded from the Middle East bulletin
+                continue
+            if h["region"] == "World":                     # general feed: keep only Middle East items
+                if not any(w in text for w in ME_KEYWORDS):
+                    continue
+                h["region"] = "Middle East"
+            kept.append(h)
+        allitems = kept
     seen, out = set(), []
     for h in allitems:   # drop duplicates (same title from the same outlet)
         k = (h["source"], h["title"].lower())
@@ -366,21 +383,21 @@ def fetch_headlines(mode="world"):
     return out
 
 
-def pick_mode(archive):
-    """3 Middle-East bulletins, then 3 great-powers bulletins, then again (counted from archive.json)."""
+MODE_SWITCH = env("MODE_SWITCH", "18:50")   # Damascus time HH:MM: before = Middle East bulletins, from then on = great powers
+
+
+def pick_mode(archive=None):
+    """Runs before MODE_SWITCH (Damascus time) = Middle East bulletin, runs after it = great-powers bulletin.
+    With the 6 daily runs 16:17-21:17 Damascus this gives 3 + 3. Delayed runs are tolerated."""
     if BULLETIN_MODE in ("me", "world"):
         return BULLETIN_MODE
-    modes = [a.get("mode") for a in archive if isinstance(a, dict) and a.get("mode") in ("me", "world")]
-    if not modes:
-        return "me"
-    last, streak = modes[-1], 0
-    for m in reversed(modes):
-        if m != last:
-            break
-        streak += 1
-    if streak >= 3:
-        return "world" if last == "me" else "me"
-    return last
+    from datetime import timedelta
+    now = datetime.now(timezone.utc).astimezone(timezone(timedelta(hours=3)))   # Damascus = UTC+3
+    try:
+        hh, mm = [int(x) for x in MODE_SWITCH.split(":")]
+    except Exception:
+        hh, mm = 18, 50
+    return "me" if (now.hour, now.minute) < (hh, mm) else "world"
 
 
 def build_prompt(recent_titles, headlines=None):
@@ -442,9 +459,10 @@ Rules:
 - Report only facts found in the provided sources. Attribute claims (for example "according to BBC News"). No speculation, no invented quotes, no sensational language. Neutral tone; present the main sides when relevant.
 - Each story text is spoken narration written in {lang_name}: plain text only. No markdown, no headings, no bullet points, no emojis, no URLs, no citation numbers.
 - Each story text is {words} words. Begin it with a short transition that names the region or country (for example "We start in Syria..." / "ننتقل إلى سوريا..."), name the source outlet inside the sentence at least once, and end it with one clear sentence on why it matters. The FIRST story starts with a one-sentence hook for the whole bulletin.
+- ONE story = ONE subject. Never insert a sentence about a different event, country or company into a story (no side remarks, no "meanwhile" items). Ignore every provided item that does not belong to the scope of this bulletin.
 - No greeting, no channel name and no sign-off: the channel adds its own intro and outro.
 - Write every outlet and organisation name the way it is pronounced in the narration language. In Arabic use Arabic letters only (DW = دويتشه فيله, BBC = بي بي سي, BBC Arabic = بي بي سي عربي, Sky News Arabia = سكاي نيوز عربية, NPR = إن بي آر, Guardian = الغارديان, Al Jazeera = الجزيرة, France 24 = فرانس ٢٤, Euronews = يورونيوز, Channel News Asia = قناة نيوز آسيا, South China Morning Post = ساوث تشاينا مورنينغ بوست, The Japan Times = جابان تايمز); never leave Latin letters or abbreviations in Arabic text.
-- "tiktok.story_index" is the zero-based index of the single most gripping story; "tiktok.text" is a self-contained shorter version of that story used alone as a 45-second vertical video.
+- "tiktok.story_index" is the zero-based index of the single most gripping story; "tiktok.text" is a shorter version of THAT SAME story (same facts, same outlet, same wording where possible, no new facts) used alone as a 45-second vertical video.
 - The YouTube titles must be attractive and make people want to watch, naming the two or three biggest stories, but they must stay accurate: no clickbait, no exaggeration, no false claims.
 
 Return ONLY one valid JSON object, no markdown fences, with exactly these keys:
@@ -1430,22 +1448,21 @@ def make_instagram_video(src, out):
 
 
 def build_instagram_caption(d, title):
-    """Short caption for the Reel (Instagram limit: 2200 characters, 30 hashtags)."""
+    """Short caption for the Reel (Instagram limit: 2200 characters, 30 hashtags): the story of the clip only."""
     L = VIDEO_LANGUAGE
     ar = L == "ar"
-    parts = [title, ""]
+    tk = d.get("tiktok") or {}
+    idx = tk.get("story_index", 0)
     stories = d.get("stories") or []
-    if stories:
-        parts.append("في هذه النشرة:" if ar else "In this bulletin:")
-        for st in stories:
-            reg = str(st.get("region", "World")).strip().lower()
-            parts.append(f"{REGION_EMOJI.get(reg, '🌐')} {st['headline_' + L]}")
-        parts.append("")
+    st = stories[idx] if 0 <= idx < len(stories) else None
+    head = st["headline_" + L] if st else title
+    parts = [head, ""]
+    if tk.get("hook"):
+        parts += [tk["hook"], ""]
     parts.append("▶ النشرة الكاملة على يوتيوب - الرابط في البايو 🔗" if ar
                  else "▶ Full bulletin on YouTube - link in bio 🔗")
-    sources = d.get("sources")
-    if isinstance(sources, list) and sources:
-        parts.append(("📡 المصادر: " if ar else "📡 Sources: ") + ", ".join(str(x) for x in sources[:6]))
+    if st and st.get("sources"):
+        parts.append(("📡 المصدر: " if ar else "📡 Source: ") + ", ".join(clean_sources(st["sources"], 3)))
     parts += [
         "",
         "ملخص إخباري مُعدّ بالذكاء الاصطناعي وبصوت اصطناعي." if ar
