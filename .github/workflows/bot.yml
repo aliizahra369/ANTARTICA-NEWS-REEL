@@ -41,7 +41,7 @@ jobs:
       - name: Install ffmpeg
         run: |
           sudo apt-get update -y
-          sudo apt-get install -y ffmpeg fonts-dejavu-core
+          sudo apt-get install -y ffmpeg fonts-dejavu-core fonts-noto-core libraqm0 libfribidi0   # Arabic fonts + Arabic text shaping for the cover
 
       - name: Install Python packages
         run: pip install -r requirements.txt
@@ -65,6 +65,7 @@ jobs:
           YOUTUBE_SHORTS: "0"           # no YouTube Shorts (keeps the daily upload quota for the 6 full videos)
           VIDEO_LANGUAGE: "ar"          # ar or en
           YOUTUBE_PRIVACY: "public"     # private | unlisted | public
+          COVER_DESIGN: "1"             # 1 = new cover/thumbnail design (black-red-green-gold frame), 0 = off
           DRY_RUN: ${{ (github.event_name == 'workflow_dispatch' && inputs.dry_run) && '1' || '0' }}
         run: python bot.py
 
@@ -73,7 +74,10 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: test-video
-          path: output/latest.mp4
+          path: |
+            output/latest.mp4
+            output/thumbnail.jpg
+            output/cover_vertical.jpg
 
       - name: Save TikTok test copy (dry run only)
         if: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run }}
