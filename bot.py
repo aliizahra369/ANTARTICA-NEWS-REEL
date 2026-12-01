@@ -1102,6 +1102,282 @@ def make_vertical(video, out, clip_seconds=None):
 
 
 # --------------------------------------------------------------------------
+# Cover / thumbnail design (December 2026 design):
+#   frame black -> red -> green -> gold (outside to inside), news photo as background,
+#   dark band behind the text, country/region pill + date pill (Damascus time),
+#   headline in the middle (line 1 white, line 2 gold), logo in the corner, ANTARTICA NEWS.
+#   Used for: YouTube custom thumbnail (1280x720) and the first seconds of the TikTok/Reels clip (1080x1920).
+#   COVER_DESIGN=0 switches it off.
+# --------------------------------------------------------------------------
+COVER_ON = env("COVER_DESIGN", "1") == "1"
+COVER_SECONDS = float(env("COVER_SECONDS", "2.2") or 2.2)
+LOGO_FILE = ROOT / env("LOGO_FILE", "logo.png")      # optional: real logo in the repo (square image)
+TH_RED = (229, 9, 20)
+TH_GREEN = (0, 150, 64)
+TH_GOLD_TXT = (255, 210, 80)
+TH_DARK = (6, 8, 16)
+GOLD_STOPS = [(0.0, (255, 236, 160)), (0.35, (232, 182, 40)), (0.55, (255, 220, 110)), (1.0, (176, 120, 10))]
+AR_FONT_CANDIDATES = [
+    "/usr/share/fonts/truetype/noto/NotoSansArabic-Black.ttf",
+    "/usr/share/fonts/truetype/noto/NotoSansArabic-Bold.ttf",
+    "/usr/share/fonts/truetype/noto/NotoNaskhArabic-Bold.ttf",
+    "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
+]
+AR_DAYS = ["الإثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت", "الأحد"]   # Monday = 0
+AR_MONTHS = ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو", "أغسطس",
+             "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"]
+
+
+def cover_supported():
+    """Arabic text needs Pillow with raqm (libraqm0 + libfribidi0 are installed by the workflow)."""
+    if not COVER_ON:
+        return False
+    if VIDEO_LANGUAGE != "ar":
+        return True
+    try:
+        from PIL import features
+        return bool(features.check("raqm"))
+    except Exception:
+        return False
+
+
+def _cover_font(size):
+    from PIL import ImageFont
+    for p in AR_FONT_CANDIDATES:
+        if os.path.exists(p):
+            try:
+                return ImageFont.truetype(p, size)
+            except Exception:
+                pass
+    return get_font(size)
+
+
+def _txt_kw():
+    return {"direction": "rtl", "language": "ar"} if VIDEO_LANGUAGE == "ar" else {}
+
+
+def damascus_now():
+    from datetime import timedelta
+    now = datetime.now(timezone.utc)
+    try:
+        from zoneinfo import ZoneInfo
+        return now.astimezone(ZoneInfo("Asia/Damascus"))
+    except Exception:
+        return now.astimezone(timezone(timedelta(hours=3)))
+
+
+def cover_date():
+    d = damascus_now()
+    if VIDEO_LANGUAGE == "ar":
+        return f"{AR_DAYS[d.weekday()]} {d.day} {AR_MONTHS[d.month - 1]} {d.year}"
+    return d.strftime("%A %d %B %Y")
+
+
+def region_label(region):
+    if VIDEO_LANGUAGE != "ar":
+        return str(region or "World")
+    label = REGION_LABEL_AR.get(str(region or "world").strip().lower())
+    return label or bulletin_label()      # unknown country name in Latin letters -> general label
+
+
+def bulletin_label():
+    if VIDEO_LANGUAGE == "ar":
+        return "الشرق الأوسط" if MODE == "me" else "أخبار العالم"
+    return "Middle East" if MODE == "me" else "World Powers"
+
+
+def _vstrip(h, stops):
+    """1 x h vertical colour gradient (no numpy needed)."""
+    from PIL import Image
+    im = Image.new("RGB", (1, h))
+    px = im.load()
+    for y in range(h):
+        t = y / max(1, h - 1)
+        for (p0, c0), (p1, c1) in zip(stops, stops[1:]):
+            if p0 <= t <= p1:
+                k = (t - p0) / max(1e-6, p1 - p0)
+                px[0, y] = tuple(int(c0[i] + (c1[i] - c0[i]) * k) for i in range(3))
+                break
+    return im
+
+
+def _gold(w, h):
+    return _vstrip(h, GOLD_STOPS).resize((w, h))
+
+
+def _mask_from(values, horizontal, size):
+    """Build an L mask from a list of 0..255 values along one axis."""
+    from PIL import Image
+    n = len(values)
+    m = Image.new("L", (n, 1) if horizontal else (1, n))
+    m.putdata([int(max(0, min(255, v))) for v in values])
+    return m.resize(size)
+
+
+def _cover_frames(inner_img, size, s):
+    """black -> red -> green -> gold, then the picture inside."""
+    from PIL import Image, ImageDraw
+    w, h = size
+    k, r, g, gd = int(12 * s), int(8 * s), int(8 * s), int(9 * s)
+    out = Image.new("RGB", (w, h), (0, 0, 0))
+    d = ImageDraw.Draw(out)
+    d.rectangle([k, k, w - k - 1, h - k - 1], fill=TH_RED)
+    o1 = k + r
+    d.rectangle([o1, o1, w - o1 - 1, h - o1 - 1], fill=TH_GREEN)
+    o2 = o1 + g
+    out.paste(_gold(w - 2 * o2, h - 2 * o2), (o2, o2))
+    o = o2 + gd
+    out.paste(inner_img.resize((w - 2 * o, h - 2 * o)), (o, o))
+    return out
+
+
+def _shadow_text(base, xy, text, font, fill):
+    from PIL import Image, ImageDraw, ImageFilter
+    w, h = base.size
+    mask = Image.new("L", (w, h), 0)
+    ImageDraw.Draw(mask).text(xy, text, font=font, fill=255, anchor="mm", **_txt_kw())
+    blur = mask.filter(ImageFilter.GaussianBlur(max(6, font.size // 11)))
+    base.paste(Image.new("RGB", (w, h), (0, 0, 0)), (0, 6), blur)
+    base.paste(Image.new("RGB", (w, h), (0, 0, 0)), (0, 3), mask)
+    base.paste(fill if not isinstance(fill, tuple) else Image.new("RGB", (w, h), fill), (0, 0), mask)
+
+
+def _split_two(text):
+    words = str(text).split()
+    if len(words) < 3:
+        return [" ".join(words)]
+    best, cut = None, 1
+    for i in range(1, len(words)):
+        a, b = " ".join(words[:i]), " ".join(words[i:])
+        score = abs(len(a) - len(b))
+        if best is None or score < best:
+            best, cut = score, i
+    return [" ".join(words[:cut]), " ".join(words[cut:])]
+
+
+def _fit_lines(text, max_w, start, minimum):
+    from PIL import Image, ImageDraw
+    d = ImageDraw.Draw(Image.new("RGB", (10, 10)))
+    lines = _split_two(text)
+    size = start
+    while size > minimum:
+        f = _cover_font(size)
+        if all(d.textlength(x, font=f, **_txt_kw()) <= max_w for x in lines):
+            return lines, f
+        size -= 4
+    return lines, _cover_font(minimum)
+
+
+def _pill(base, cx, y, text, sz, col, tcol=(255, 255, 255)):
+    from PIL import ImageDraw
+    d = ImageDraw.Draw(base)
+    f = _cover_font(sz)
+    tw = d.textlength(text, font=f, **_txt_kw())
+    pad = sz * 0.8
+    d.rounded_rectangle([cx - tw / 2 - pad, y - sz * .85, cx + tw / 2 + pad, y + sz * .85],
+                        radius=sz * .85, fill=col)
+    d.text((cx, y), text, font=f, fill=tcol, anchor="mm", **_txt_kw())
+    return tw + 2 * pad
+
+
+def _pill_row(base, cx, y, label, date, sz):
+    from PIL import Image, ImageDraw
+    d = ImageDraw.Draw(Image.new("RGB", (10, 10)))
+    f = _cover_font(sz)
+    wa = d.textlength(label, font=f, **_txt_kw()) + 1.6 * sz
+    wb = d.textlength(date, font=f, **_txt_kw()) + 1.6 * sz
+    gap = sz * 0.6
+    total = wa + wb + gap
+    if VIDEO_LANGUAGE == "ar":      # right to left: region first (right), date on the left
+        _pill(base, cx + total / 2 - wa / 2, y, label, sz, TH_RED)
+        _pill(base, cx - total / 2 + wb / 2, y, date, sz, (15, 18, 28), TH_GOLD_TXT)
+    else:
+        _pill(base, cx - total / 2 + wa / 2, y, label, sz, TH_RED)
+        _pill(base, cx + total / 2 - wb / 2, y, date, sz, (15, 18, 28), TH_GOLD_TXT)
+
+
+def _cover_logo(base, cx, cy, R):
+    from PIL import Image, ImageDraw, ImageFilter, ImageOps
+    glow = Image.new("L", base.size, 0)
+    ImageDraw.Draw(glow).ellipse([cx - R - 10, cy - R - 10, cx + R + 10, cy + R + 10], fill=200)
+    base.paste((255, 200, 60), (0, 0), glow.filter(ImageFilter.GaussianBlur(14)))
+    d = ImageDraw.Draw(base)
+    if LOGO_FILE.exists():
+        try:
+            with Image.open(LOGO_FILE) as lg:
+                lg = ImageOps.fit(lg.convert("RGB"), (2 * R, 2 * R))
+            m = Image.new("L", (2 * R, 2 * R), 0)
+            ImageDraw.Draw(m).ellipse([0, 0, 2 * R - 1, 2 * R - 1], fill=255)
+            base.paste(lg, (cx - R, cy - R), m)
+            d.ellipse([cx - R, cy - R, cx + R, cy + R], outline=TH_GOLD_TXT, width=max(3, R // 12))
+            return
+        except Exception as e:
+            log(f"Logo file not usable, drawing the logo instead: {str(e)[:120]}")
+    d.ellipse([cx - R, cy - R, cx + R, cy + R], fill=(5, 5, 8), outline=TH_GOLD_TXT, width=max(3, R // 12))
+    c, rr, yc = (80, 190, 255), R * 0.42, cy - R * 0.12
+    for k in range(6):
+        a = math.pi / 3 * k + math.pi / 2
+        d.line([cx, yc, cx + rr * math.cos(a), yc + rr * math.sin(a)], fill=c, width=max(3, R // 14))
+        px, py = cx + rr * .55 * math.cos(a), yc + rr * .55 * math.sin(a)
+        for da in (.65, -.65):
+            d.line([px, py, px + rr * .32 * math.cos(a + da), py + rr * .32 * math.sin(a + da)],
+                   fill=c, width=max(2, R // 18))
+    d.text((cx, cy + R * 0.55), "ANTARTICA", font=get_font(int(R * .2)), fill=TH_GOLD_TXT, anchor="mm")
+
+
+def make_cover(bg_path, headline, label, out, vertical=False):
+    """Draw the cover. bg_path = news photo (None = dark gradient)."""
+    from PIL import Image, ImageDraw, ImageOps
+    size = (1080, 1920) if vertical else (1280, 720)
+    w, h = size
+    try:
+        with Image.open(bg_path) as im:
+            bg = ImageOps.fit(im.convert("RGB"), size, method=Image.LANCZOS)
+    except Exception:
+        bg = _gradient_bg().resize(size)
+    dark = Image.new("RGB", size, TH_DARK)
+    if vertical:   # dark band in the middle, photo visible above and below
+        c, half = 1110, 560
+        vals = [max(min(1.0, max(0.0, 1 - (abs(y - c) - half * 0.55) / (half * 0.45))) * 232,
+                    max(0.0, 1 - y / (h * 0.12)) * 120) for y in range(h)]
+        bg = Image.composite(dark, bg, _mask_from(vals, False, size))
+    else:          # photo on the left, dark on the right behind the text
+        start = w * 0.12 if VIDEO_LANGUAGE == "ar" else 0
+        vals = [min(1.0, max(0.0, (x - start) / (w * 0.33))) * 225 for x in range(w)]
+        if VIDEO_LANGUAGE != "ar":
+            vals = vals[::-1]
+        bg = Image.composite(dark, bg, _mask_from(vals, True, size))
+    img = _cover_frames(bg, size, 1.5 if vertical else 1.0)
+    gold = _gold(w, h)
+    date = cover_date()
+    if vertical:
+        cx, max_w = w // 2, 900
+        _cover_logo(img, w - 160, 180, 78)
+        _pill_row(img, cx, 900, label, date, 40)
+        lines, f = _fit_lines(headline, max_w, 112, 64)
+        mid, bottom = 1128, 0
+    else:
+        cx, max_w = (790 if VIDEO_LANGUAGE == "ar" else 490), 860
+        _cover_logo(img, (110 if VIDEO_LANGUAGE == "ar" else w - 110), 110, 54)
+        _pill_row(img, cx, 205, label, date, 26)
+        lines, f = _fit_lines(headline, max_w, 82, 50)
+        mid = 378
+    step = int(f.size * 1.38)
+    y0 = mid - step * (len(lines) - 1) / 2
+    for i, line in enumerate(lines):
+        fill = (255, 255, 255) if (i == 0 and len(lines) > 1) else gold
+        _shadow_text(img, (cx, int(y0 + i * step)), line, f, fill)
+    bottom = y0 + (len(lines) - 1) * step + f.size * 0.75
+    d = ImageDraw.Draw(img)
+    bsz = 44 if vertical else 32
+    lw = 300 if vertical else 240
+    d.rounded_rectangle([cx - lw / 2, bottom + bsz * 0.6, cx + lw / 2, bottom + bsz * 0.78], radius=4, fill=TH_RED)
+    d.text((cx, bottom + bsz * 1.9), WATERMARK_TEXT, font=get_font(bsz), fill=TH_GOLD_TXT, anchor="mm")
+    img.save(out, "JPEG", quality=92)
+    return Path(out)
+
+
+# --------------------------------------------------------------------------
 # TikTok / Reels copy: ONE story, written Arabic subtitles, cover headline, hook + closing sentence
 # --------------------------------------------------------------------------
 SUB_FONT = env("SUB_FONT", "DejaVu Sans")
@@ -1156,7 +1432,7 @@ def write_ass(path, cues, title, title_until):
     Path(path).write_text(head + "\n".join(ev) + "\n", encoding="utf-8")
 
 
-def make_tiktok_clip(news, images, end_card, out, cover_seconds=2.6):
+def make_tiktok_clip(news, images, end_card, out, cover_seconds=COVER_SECONDS):
     """Vertical 1080x1920 clip of ONE story (~45-60 s): hook sentence, story, closing follow sentence.
     Burned-in subtitles, headline cover on top for the first seconds, picture slideshow in the middle."""
     tk = news["tiktok"]
@@ -1203,17 +1479,36 @@ def make_tiktok_clip(news, images, end_card, out, cover_seconds=2.6):
     lst = WORK / "tk_slides.txt"
     lst.write_text("\n".join(lines), encoding="utf-8")
 
+    # cover (new design) for the first seconds = the picture TikTok / Instagram show in the profile grid
+    cover = None
+    if cover_supported():
+        try:
+            cover = make_cover(chosen[0], story["headline_" + L], region_label(story.get("region")),
+                               WORK / "tk_cover.jpg", vertical=True)
+            OUTPUT_DIR.mkdir(exist_ok=True)
+            shutil.copy(cover, OUTPUT_DIR / "cover_vertical.jpg")
+        except Exception as e:
+            cover = None
+            log(f"Vertical cover skipped: {str(e)[:300]}")
+
     ass = WORK / "tk.ass"
-    write_ass(ass, cues, story["headline_" + L], cover_seconds)
-    fc = (
-        "[0:v]format=yuv420p,split=2[a][b];"
+    write_ass(ass, cues, None if cover else story["headline_" + L], cover_seconds)
+    base_fc = (
+        "[0:v]fps=30,format=yuv420p,split=2[a][b];"     # constant 30 fps so subtitles and cover switch on time
         "[a]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,boxblur=30:5,eq=brightness=-0.12[bg];"
         "[b]scale=1080:-2[fg];"
         "[bg][fg]overlay=(W-w)/2:(H-h)/2,"
-        f"subtitles={ass.name}:fontsdir=/usr/share/fonts,format=yuv420p[v]"
+        f"subtitles={ass.name}:fontsdir=/usr/share/fonts"
     )
+    if cover:
+        fc = (base_fc + "[s];[2:v]scale=1080:1920,format=yuv420p[c];"
+              f"[s][c]overlay=0:0:enable='lt(t,{COVER_SECONDS:.2f})':eof_action=pass,format=yuv420p[v]")
+        cover_in = ["-loop", "1", "-t", f"{COVER_SECONDS + 0.5:.2f}", "-i", str(cover)]
+    else:
+        fc = base_fc + ",format=yuv420p[v]"
+        cover_in = []
     OUTPUT_DIR.mkdir(exist_ok=True)
-    cmd = [ffmpeg_exe(), "-y", "-f", "concat", "-safe", "0", "-i", str(lst), "-i", str(voice),
+    cmd = [ffmpeg_exe(), "-y", "-f", "concat", "-safe", "0", "-i", str(lst), "-i", str(voice), *cover_in,
            "-filter_complex", fc, "-map", "[v]", "-map", "1:a", "-r", "30",
            "-c:v", "libx264", "-preset", "veryfast", "-crf", "23",
            "-c:a", "aac", "-b:a", "160k", "-ar", "48000", "-t", f"{total:.2f}",
@@ -1253,7 +1548,14 @@ REGION_LABEL_AR = {"europe": "أوروبا", "americas": "الأمريكتان",
                    "us": "الولايات المتحدة", "china": "الصين", "russia": "روسيا", "india": "الهند",
                    "japan": "اليابان", "germany": "ألمانيا", "france": "فرنسا", "united kingdom": "بريطانيا",
                    "uk": "بريطانيا", "european union": "الاتحاد الأوروبي", "eu": "الاتحاد الأوروبي",
-                   "ukraine": "أوكرانيا"}
+                   "ukraine": "أوكرانيا", "spain": "إسبانيا", "italy": "إيطاليا", "poland": "بولندا",
+                   "estonia": "إستونيا", "netherlands": "هولندا", "belgium": "بلجيكا", "sweden": "السويد",
+                   "norway": "النرويج", "finland": "فنلندا", "greece": "اليونان", "hungary": "المجر",
+                   "canada": "كندا", "mexico": "المكسيك", "brazil": "البرازيل", "argentina": "الأرجنتين",
+                   "venezuela": "فنزويلا", "taiwan": "تايوان", "south korea": "كوريا الجنوبية",
+                   "north korea": "كوريا الشمالية", "pakistan": "باكستان", "afghanistan": "أفغانستان",
+                   "nato": "الناتو", "lebanon": "لبنان", "sudan": "السودان", "libya": "ليبيا",
+                   "algeria": "الجزائر", "morocco": "المغرب", "tunisia": "تونس", "west bank": "الضفة الغربية"}
 REGION_EMOJI = {"europe": "🇪🇺", "americas": "🌎", "asia": "🌏",
                 "middle east": "🌍", "africa": "🌍", "world": "🌐"}
 
@@ -1396,6 +1698,21 @@ def upload_youtube(video, title, description, tags):
     ch = (response.get("snippet") or {}).get("channelId", "?")
     log(f"Uploaded to channelId={ch} ({(response.get('snippet') or {}).get('channelTitle','')})")
     return response["id"]
+
+
+def set_youtube_thumbnail(video_id, image):
+    """Upload the custom cover as the video thumbnail (needs a verified channel). Never fails the run."""
+    from google.auth.transport.requests import Request
+    from google.oauth2.credentials import Credentials
+    from googleapiclient.discovery import build
+    from googleapiclient.http import MediaFileUpload
+
+    creds = Credentials(token=None, refresh_token=YT_REFRESH_TOKEN, token_uri="https://oauth2.googleapis.com/token",
+                        client_id=YT_CLIENT_ID, client_secret=YT_CLIENT_SECRET,
+                        scopes=["https://www.googleapis.com/auth/youtube.upload"])
+    creds.refresh(Request())
+    yt = build("youtube", "v3", credentials=creds, cache_discovery=False)
+    yt.thumbnails().set(videoId=video_id, media_body=MediaFileUpload(str(image), mimetype="image/jpeg")).execute()
 
 
 def upload_youtube_short(vertical, news, title, full_url):
@@ -1742,6 +2059,20 @@ def main():
         target=max(8, min(24, math.ceil(body_len / 8.0))))
     news["_credits"] = credits
 
+    thumb = None
+    if cover_supported():
+        try:
+            thumb = make_cover(images[0] if images else None, news["headline_" + VIDEO_LANGUAGE],
+                               bulletin_label(), WORK / "thumbnail.jpg", vertical=False)
+            OUTPUT_DIR.mkdir(exist_ok=True)
+            shutil.copy(thumb, OUTPUT_DIR / "thumbnail.jpg")
+            log("Cover: YouTube thumbnail ready (output/thumbnail.jpg)")
+        except Exception as e:
+            thumb = None
+            log(f"Cover skipped: {str(e)[:300]}")
+    elif COVER_ON:
+        log("Cover skipped: Pillow has no Arabic text support (raqm missing)")
+
     card = WORK / "card.jpg"
     title_card(card)
     end_card = WORK / "end_card.jpg"
@@ -1783,6 +2114,12 @@ def main():
 
     video_id = upload_youtube(video, title, build_description(news), build_tags(news))
     log(f"Uploaded: https://www.youtube.com/watch?v={video_id}")
+    if thumb:
+        try:
+            set_youtube_thumbnail(video_id, thumb)
+            log("YouTube: custom thumbnail set")
+        except Exception as e:
+            log(f"YouTube thumbnail skipped (video already online): {str(e)[:300]}")
 
     if FB_ENABLED:
         try:
