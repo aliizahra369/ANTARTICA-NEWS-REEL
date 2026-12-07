@@ -583,18 +583,33 @@ ANTHROPIC_MODEL = env("ANTHROPIC_MODEL", "claude-haiku-5-5")
 
 
 def claude_generate(prompt):
+    """Claude backup. Retries once, then tries a second model; logs WHY a reply was empty."""
     import anthropic
 
-    client = anthropic.Anthropic(api_key=ANTHROPIC_API_KEY, timeout=150)
-    resp = client.messages.create(
-        model=ANTHROPIC_MODEL,
-        max_tokens=9000,
-        messages=[{"role": "user", "content": prompt}],
-    )
-    text = "".join(getattr(b, "text", "") for b in resp.content).strip()
-    if not text:
-        raise RuntimeError("empty response from Claude")
-    return ANTHROPIC_MODEL, text
+    client = anthropic.Anthropic(api_key=ANTHROPIC_API_KEY, timeout=180)
+    models = [ANTHROPIC_MODEL] + [m for m in ("claude-sonnet-5-5",) if m != ANTHROPIC_MODEL]
+    last = ""
+    for model in models:
+        for attempt in (1, 2):
+            try:
+                resp = client.messages.create(
+                    model=model,
+                    max_tokens=9000,
+                    messages=[{"role": "user", "content": prompt}],
+                )
+            except Exception as e:
+                last = f"{model}: {str(e)[:300]}"
+                log(f"Claude error (attempt {attempt}): {last}")
+                time.sleep(10)
+                continue
+            text = "".join(getattr(b, "text", "") for b in resp.content).strip()
+            if text:
+                return model, text
+            kinds = [getattr(b, "type", "?") for b in resp.content]
+            last = f"{model}: empty reply (stop_reason={getattr(resp, 'stop_reason', '?')}, blocks={kinds})"
+            log(f"Claude (attempt {attempt}): {last}")
+            time.sleep(10)
+    raise RuntimeError(f"Claude backup failed: {last}")
 
 
 def llm_generate(prompt, use_search=False):
