@@ -463,21 +463,29 @@ Rules:
 - No greeting, no channel name and no sign-off: the channel adds its own intro and outro.
 - Write every outlet and organisation name the way it is pronounced in the narration language. In Arabic use Arabic letters only (DW = دويتشه فيله, BBC = بي بي سي, BBC Arabic = بي بي سي عربي, Sky News Arabia = سكاي نيوز عربية, NPR = إن بي آر, Guardian = الغارديان, Al Jazeera = الجزيرة, France 24 = فرانس ٢٤, Euronews = يورونيوز, Channel News Asia = قناة نيوز آسيا, South China Morning Post = ساوث تشاينا مورنينغ بوست, The Japan Times = جابان تايمز); never leave Latin letters or abbreviations in Arabic text.
 - "tiktok.story_index" is the zero-based index of the single most gripping story; "tiktok.text" is a shorter version of THAT SAME story (same facts, same outlet, same wording where possible, no new facts) used alone as a 45-second vertical video.
-- The YouTube titles must be attractive and make people want to watch, naming the two or three biggest stories, but they must stay accurate: no clickbait, no exaggeration, no false claims.
+- ORDER: put FIRST the story whose main person or country is the best known worldwide (a head of state, a famous leader, a superpower), because people search for these names.
+- The YouTube titles must start with the best-known person name (or, if there is none, the country name) of the FIRST story, then a few words on what happened, then one or two other stories, for example "زيلينسكي في لندن، اعتزال شومر وتحذيرات صاروخية صينية". Max 70 characters, accurate, no clickbait, no exaggeration, no false claims. Only names that really appear in the stories.
+- "thumbnail_title" is 3 to 7 words for the video thumbnail about the FIRST story, starting with the same famous name (for example "زيلينسكي في لندن").
+- IMAGES: for EACH story give "image_topics": 3 to 5 exact English Wikipedia article titles of the places, institutions and PEOPLE that THIS story is about. A person may be listed ONLY if this story names him or her. Never list a person only because he or she is linked to the country (no former rulers, no leaders who are not part of this story). Also give "summary_en": one or two English sentences with the key facts and the full names of every person this story mentions.
 
 Return ONLY one valid JSON object, no markdown fences, with exactly these keys:
 {{
   "headline_en": "short headline of the whole bulletin",
   "headline_ar": "عنوان قصير للنشرة كاملة",
   "youtube_title_en": "max 90 characters, attractive",
-  "youtube_title_ar": "max 90 characters, جذاب",
+  "youtube_title_ar": "max 70 characters, starts with the famous name",
+  "thumbnail_title_en": "3 to 7 words, starts with the famous name",
+  "thumbnail_title_ar": "3 إلى 7 كلمات تبدأ بالاسم المشهور",
   "stories": [
     {{
       "region": "the country or region of this story in English, e.g. Syria | Saudi Arabia | Iraq | United States | China | Russia | Europe",
       "headline_en": "short headline of this story",
       "headline_ar": "عنوان قصير لهذا الخبر",
+      "summary_en": "1-2 English sentences: key facts + full names of the people in THIS story",
       "text": "narration of this story in {lang_name}",
-      "sources": ["outlet names used for this story"]
+      "sources": ["outlet names used for this story"],
+      "image_topics": ["3 to 5 exact English Wikipedia titles for THIS story only: country, city, place, institution, and named people of THIS story"],
+      "image_keywords": ["2 English stock photo phrases for THIS story, e.g. 'Riyadh skyline', 'Red Sea cargo ship'; never names of real people"]
     }}
   ],
   "tiktok": {{
@@ -486,9 +494,7 @@ Return ONLY one valid JSON object, no markdown fences, with exactly these keys:
     "hook": "ONE short, catchy opening sentence (max 12 words) in {lang_name} that makes people stop scrolling, true to the facts, no clickbait lies",
     "cta": "ONE short closing sentence (max 14 words) in {lang_name} asking viewers to follow Antartica News for the next news"
   }},
-  "tags": ["10 to 14 short tags in English and Arabic"],
-  "visual_topics": ["14 to 20 exact English Wikipedia article titles for the countries, capital cities, regions, places, institutions and named political leaders or officials that the stories are about, in the order they appear in the narration (spread over ALL stories). Examples: 'France', 'Paris', 'Strait of Hormuz', 'United Nations Security Council', or the exact Wikipedia title of a named official. Only entities that appear in the provided items."],
-  "image_keywords": ["8 specific English stock photo phrases tied to the exact countries, cities and events of the stories, such as 'Stockholm parliament building' or 'Kremlin Moscow'. Never generic images (no world maps, compasses, globes, handshakes, businessmen) and never names of real people."]
+  "tags": ["10 to 14 short tags in English and Arabic"]
 }}"""
 
 
@@ -538,6 +544,11 @@ def validate_news(d):
         srcs = st.get("sources")
         st["sources"] = srcs if isinstance(srcs, list) else ([str(srcs)] if srcs else [])
         st["region"] = str(st.get("region") or "World")
+        st["summary_en"] = str(st.get("summary_en") or "")
+        for k in ("image_topics", "image_keywords"):
+            v = st.get(k)
+            v = v if isinstance(v, list) else ([v] if v else [])
+            st[k] = [str(x).strip() for x in v if str(x).strip()][:6]
         good.append(st)
     if len(good) < 3:
         raise ValueError(f"only {len(good)} usable stories (need at least 3)")
@@ -573,8 +584,13 @@ def validate_news(d):
     for k in ("visual_topics", "image_keywords"):
         v = d.get(k)
         d[k] = v if isinstance(v, list) else ([str(v)] if v else [])
-    if not d["visual_topics"] and not d["image_keywords"]:
-        raise ValueError("no visual_topics or image_keywords")
+    # every story gets at least its own country/region as image topic
+    for st in d["stories"]:
+        if st["region"] and st["region"] not in st["image_topics"]:
+            st["image_topics"].append(st["region"])
+    L = VIDEO_LANGUAGE
+    tt = clean_script(str(d.get("thumbnail_title_" + L) or ""))
+    d["thumbnail_title"] = tt if 2 <= len(tt.split()) <= 10 else d["stories"][0]["headline_" + L]
     return d
 
 
@@ -886,7 +902,7 @@ def wiki_lead_image(title):
     width = int(img.get("width") or 0)
     if width and width < 400:
         return None
-    return fname, width
+    return fname, width, str(j.get("description") or "")
 
 
 def commons_credit(fname):
@@ -953,18 +969,80 @@ def download_commons(fname, width, dst_raw):
     return True
 
 
-def wiki_images(topics, folder, want=24, per_topic=3, max_seconds=170):
-    paths, credits, used = [], [], set()
+# ---- Rule against wrong people in the pictures -----------------------------
+# A photo of one of these people is used ONLY if the story itself names that person
+# (example: no Bashar al-Assad pictures in a Saudi story).
+FAMOUS_PEOPLE = {
+    "assad": ("assad", "الأسد"), "sharaa": ("sharaa", "jolani", "julani", "الشرع", "الجولاني"),
+    "putin": ("putin", "بوتين"), "trump": ("trump", "ترامب"), "biden": ("biden", "بايدن"),
+    "erdogan": ("erdogan", "erdoğan", "أردوغان"), "netanyahu": ("netanyahu", "نتنياهو"),
+    "khamenei": ("khamenei", "خامنئي"), "pezeshkian": ("pezeshkian", "بزشكيان"),
+    "salman": ("bin salman", "mohammed bin salman", "king salman", "سلمان"),
+    "xi": ("xi jinping", "شي جين"), "zelensky": ("zelensky", "zelenskyy", "زيلينسكي"),
+    "macron": ("macron", "ماكرون"), "merz": ("merz", "ميرتس"), "scholz": ("scholz", "شولتس"),
+    "starmer": ("starmer", "ستارمر"), "modi": ("modi", "مودي"), "kim": ("kim jong", "كيم جونغ"),
+    "sisi": ("sisi", "السيسي"), "abdullah": ("abdullah ii", "king abdullah", "عبد الله الثاني"),
+    "tamim": ("tamim", "تميم"), "nasrallah": ("nasrallah", "نصر الله"), "saddam": ("saddam", "صدام"),
+    "gaddafi": ("gaddafi", "القذافي"), "sinwar": ("sinwar", "السنوار"), "houthi": ("abdul-malik", "عبد الملك الحوثي"),
+}
+PERSON_DESC = ("politician", "president", "minister", "leader", "king of", "crown prince", "prince", "emir",
+               "monarch", "officer", "diplomat", "businessman", "businesswoman", "activist",
+               "chancellor", "premier", "spokes", "commander", "judge", "journalist", "born ")
+PEOPLE_FILE_WORDS = ("president", "minister", "prime", "king", "prince", "emir", "meeting", "meets", "with",
+                     "visit", "portrait", "official", "delegation", "summit", "leader", "speech", "_and_",
+                     " and ", "cabinet", "sheikh", "sultan", "general", "talks")
+
+
+def name_in_text(name, text):
+    """True if a part of the person's name (e.g. 'Zelensky' for 'Volodymyr Zelenskyy') is in the text."""
+    base = re.sub(r"\(.*?\)", "", name.replace("_", " ")).lower()
+    for tok in re.split(r"[\s-]+", base):
+        tok = tok.strip(".,'")
+        if tok in ("al", "el", "bin", "ibn", "von", "van", "de", "der") or len(tok) < 4:
+            continue
+        if tok[:5] in text:
+            return True
+    return False
+
+
+def people_ok(name, allowed):
+    """False if the name/file shows a famous person that the story does not mention."""
+    low = name.lower().replace("_", " ")
+    for words in FAMOUS_PEOPLE.values():
+        if any(w in low for w in words) and not any(w in allowed for w in words):
+            return False
+    return True
+
+
+def wiki_images(topics, folder, want=24, per_topic=3, max_seconds=170, allowed="", used=None):
+    """allowed = lower-case text of the story (headline, summary, narration): used to check people."""
+    paths, credits = [], []
+    used = used if used is not None else set()
     t0 = time.time()
     for topic in topics:
         if len(paths) >= want or time.time() - t0 > max_seconds:
             break
-        cands = []
+        if allowed and not people_ok(str(topic), allowed):
+            log(f"Images: skipped '{topic}' (person not named in this story)")
+            continue
+        cands, is_person = [], False
         try:
             lead = wiki_lead_image(str(topic))
             if lead:
+                desc = lead[2].lower()
+                is_person = any(w in desc for w in PERSON_DESC)
+                if is_person and allowed:
+                    if not name_in_text(str(topic), allowed):
+                        log(f"Images: skipped '{topic}' ({desc[:60]}) - not named in this story")
+                        continue
                 cands.append((lead[0], lead[1], True))
             for fname in wiki_extra_names(str(topic)):
+                low = fname.lower()
+                # country / city articles: no photos of people (avoids leaders who are not in the story)
+                if not is_person and any(w in low for w in PEOPLE_FILE_WORDS):
+                    continue
+                if allowed and not people_ok(fname, allowed):
+                    continue
                 cands.append((fname, 0, False))
         except Exception as e:
             log(f"Wikipedia error for '{topic}': {str(e)[:150]}")
@@ -1002,8 +1080,9 @@ def wiki_images(topics, folder, want=24, per_topic=3, max_seconds=170):
 
 
 # ---- Pixabay: generic fallback ---------------------------------------------
-def pixabay_images(keywords, folder, want=6):
+def pixabay_images(keywords, folder, want=6, seen_urls=None):
     paths, urls = [], []
+    seen_urls = seen_urls if seen_urls is not None else set()
     if not PIXABAY_API_KEY:
         return paths
     for kw in keywords[:8]:
@@ -1018,7 +1097,7 @@ def pixabay_images(keywords, folder, want=6):
             hits = r.json().get("hits", []) if r.status_code == 200 else []
             for h in hits[:3]:
                 u = h.get("largeImageURL") or h.get("webformatURL")
-                if u and u not in urls:
+                if u and u not in urls and u not in seen_urls:
                     urls.append(u)
         except Exception as e:
             log(f"Pixabay search error for '{kw}': {str(e)[:150]}")
@@ -1034,40 +1113,61 @@ def pixabay_images(keywords, folder, want=6):
             dst = folder / f"img_p{len(paths):02d}.jpg"
             prepare_image(raw, dst, mode="fill")
             paths.append(dst)
+            seen_urls.add(u)
         except Exception as e:
             log(f"Pixabay download error: {str(e)[:150]}")
     return paths
 
 
-def fetch_story_images(topics, keywords, folder, target=16):
+def story_allowed_text(st):
+    return " ".join(str(st.get(k) or "") for k in ("headline_en", "headline_ar", "summary_en", "text")).lower()
+
+
+def fetch_images_per_story(stories, folder, body_len, max_seconds=200):
+    """Pictures for EACH story separately, in narration order. Returns (groups, credits)."""
     folder.mkdir(parents=True, exist_ok=True)
-    topics = [t for t in topics if isinstance(t, str) and t.strip()]
-    keywords = [k for k in keywords if isinstance(k, str) and k.strip()]
-    paths, credits = wiki_images(topics, folder, want=target)
-    if len(paths) < target:
-        log(f"{len(paths)} Wikipedia images (target {target}) - adding Pixabay photos")
-        paths += pixabay_images(keywords, folder, want=target - len(paths))
-    while len(paths) < 3:  # guarantee a minimum number of frames
-        dst = folder / f"img_g{len(paths):02d}.jpg"
-        gradient_image(dst)
-        paths.append(dst)
-    log(f"Images ready: {len(paths)} ({len(credits)} from Wikipedia)")
-    return paths, credits
+    words = [max(1, len(st["text"].split())) for st in stories]
+    used, seen_urls, groups, credits = set(), set(), [], []
+    budget = max(25, max_seconds / max(1, len(stories)))
+    for i, st in enumerate(stories):
+        sub = folder / f"s{i}"
+        sub.mkdir(exist_ok=True)
+        dur = body_len * words[i] / sum(words)
+        want = max(2, min(6, math.ceil(dur / 8.0)))
+        allowed = story_allowed_text(st)
+        paths, cr = wiki_images(st.get("image_topics") or [st.get("region", "World")], sub, want=want,
+                                per_topic=2, max_seconds=budget, allowed=allowed, used=used)
+        credits += cr
+        if len(paths) < want:
+            kws = [k for k in (st.get("image_keywords") or []) if people_ok(k, allowed)]
+            kws += [f"{st.get('region', '')} city"]
+            paths += pixabay_images(kws, sub, want=want - len(paths), seen_urls=seen_urls)
+        if not paths:
+            dst = sub / "img_g00.jpg"
+            gradient_image(dst)
+            paths.append(dst)
+        log(f"Story {i + 1} ({st.get('region')}): {len(paths)} images")
+        groups.append(paths)
+    return groups, credits
 
 
 # --------------------------------------------------------------------------
 # 4) Video
 # --------------------------------------------------------------------------
-def build_video(images, card, audio, intro_len, body_len, outro_len, out, end_card=None):
-    n = len(images)
-    count = max(1, round(body_len / 8.0))          # one image about every 8 seconds
-    if count <= n:                                  # enough images: use each one only once
-        chosen = [images[int(i * n / count)] for i in range(count)]
-    else:                                           # not enough images: slower pace, repeat only if unavoidable
-        count = max(n, math.ceil(body_len / 16.0))
-        chosen = [images[i % n] for i in range(count)]
-    per = body_len / count
-    seq = [(card, intro_len)] + [(p, per) for p in chosen] + [(end_card or card, outro_len)]
+def build_video(groups, weights, card, audio, intro_len, body_len, outro_len, out, end_card=None):
+    """groups = list of image lists, one per story; each story shows ONLY its own pictures
+    while it is being read (time share by number of words, same as the chapters)."""
+    total_w = float(sum(weights)) or 1.0
+    body = []
+    for imgs, w in zip(groups, weights):
+        dur = body_len * w / total_w
+        n = len(imgs)
+        count = max(1, round(dur / 8.0))       # about one picture every 8 seconds
+        if count > n:                            # few pictures: show them longer, repeat only if needed
+            count = max(n, math.ceil(dur / 16.0))
+        chosen = [imgs[i % n] for i in range(count)] if count > n else [imgs[int(i * n / count)] for i in range(count)]
+        body += [(p, dur / count) for p in chosen]
+    seq = [(card, intro_len)] + body + [(end_card or card, outro_len)]
     total = intro_len + body_len + outro_len
 
     lines = []
@@ -1479,10 +1579,9 @@ def make_tiktok_clip(news, images, end_card, out, cover_seconds=COVER_SECONDS):
     voice = WORK / "tk_voice.wav"
     concat_wavs(wavs, voice, gap)
 
-    # picture slideshow: the images that belong to this story, about one every 5 s
+    # picture slideshow: ONLY the images of this story (images = that story's list), about one every 5 s
     n_img = max(2, math.ceil((cta_start) / 5.0))
-    start = int(idx / max(1, len(news["stories"])) * len(images))
-    pool = images[start:] + images[:start]
+    pool = list(images)
     chosen = [pool[i % len(pool)] for i in range(n_img)]
     body_len = cta_start
     per = body_len / n_img
@@ -2069,16 +2168,17 @@ def main():
     if all(b[0] - a[0] >= 10 for a, b in zip(chapters, chapters[1:])):
         news["_chapters"] = chapters
 
-    images, credits = fetch_story_images(
-        news.get("visual_topics") or [], news.get("image_keywords") or [], WORK / "images",
-        target=max(8, min(24, math.ceil(body_len / 8.0))))
+    groups, credits = fetch_images_per_story(news["stories"], WORK / "images", body_len)
     news["_credits"] = credits
+    images = [p for g in groups for p in g]
 
     thumb = None
     if cover_supported():
         try:
-            thumb = make_cover(images[0] if images else None, news["headline_" + VIDEO_LANGUAGE],
-                               bulletin_label(), WORK / "thumbnail.jpg", vertical=False)
+            # thumbnail = picture + country label of the FIRST story (the one with the famous name)
+            top = news["stories"][0]
+            thumb = make_cover(groups[0][0] if groups and groups[0] else None, news["thumbnail_title"],
+                               region_label(top.get("region")), WORK / "thumbnail.jpg", vertical=False)
             OUTPUT_DIR.mkdir(exist_ok=True)
             shutil.copy(thumb, OUTPUT_DIR / "thumbnail.jpg")
             log("Cover: YouTube thumbnail ready (output/thumbnail.jpg)")
@@ -2094,7 +2194,8 @@ def main():
     title_card(end_card, news.get("sources"))
 
     video = WORK / "video.mp4"
-    build_video(images, card, voice, intro_len, body_len, outro_len, video, end_card)
+    build_video(groups, [max(1, len(st["text"].split())) for st in news["stories"]],
+                card, voice, intro_len, body_len, outro_len, video, end_card)
 
     title = safe_title(news["youtube_title_" + VIDEO_LANGUAGE])
     video_id = None
@@ -2103,7 +2204,8 @@ def main():
         try:
             OUTPUT_DIR.mkdir(exist_ok=True)
             try:
-                vertical, clip = make_tiktok_clip(news, images, end_card, OUTPUT_DIR / "tiktok.mp4")
+                tk_imgs = groups[news["tiktok"]["story_index"]] or images
+                vertical, clip = make_tiktok_clip(news, tk_imgs, end_card, OUTPUT_DIR / "tiktok.mp4")
             except Exception as e:
                 log(f"New TikTok clip failed, using simple vertical cut instead: {str(e)[:500]}")
                 clip = chapters[2][0] if len(chapters) > 2 and chapters[2][0] <= 120 else 60
