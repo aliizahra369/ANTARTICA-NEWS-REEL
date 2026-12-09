@@ -95,7 +95,10 @@ BAD_MODEL_WORDS = (
 VOICES = {"ar": "ar-SA-HamedNeural", "en": "en-US-GuyNeural"}
 
 CHANNEL_NAME = env("CHANNEL_NAME", "Antartica News")
-CHANNEL_NAME_AR = env("CHANNEL_NAME_AR", "أنتاركتيكا نيوز")
+# NAMES_IN_ENGLISH=1: the voice says foreign names (people, outlets, the channel) in English letters,
+# so they are pronounced the English way. Arab names stay Arabic. Set "0" in bot.yml for the old way.
+NAMES_EN = env("NAMES_IN_ENGLISH", "1") == "1"
+CHANNEL_NAME_AR = env("CHANNEL_NAME_AR", "Antartica News" if NAMES_EN else "أنتارتيكا نيوز")
 WATERMARK_TEXT = env("WATERMARK_TEXT", CHANNEL_NAME.upper())
 
 
@@ -128,9 +131,16 @@ AR_SPOKEN = {
 }
 
 
+ARAB_OUTLETS = {"dw": "Deutsche Welle", "dw news": "Deutsche Welle", "deutsche welle": "Deutsche Welle",
+                "dw arabic": "Deutsche Welle", "al jazeera": "الجزيرة", "aljazeera": "الجزيرة", "al jazeera english": "الجزيرة",
+                "sky news arabia": "سكاي نيوز عربية", "bbc arabic": "بي بي سي عربي", "bbc news arabic": "بي بي سي عربي"}
+
+
 def spoken_source(name, lang):
     if lang != "ar":
         return name
+    if NAMES_EN:   # English pronunciation; only Arab outlets keep their Arabic name
+        return ARAB_OUTLETS.get(name.strip().lower(), name)
     return AR_SPOKEN.get(name.strip().lower(), name)
 
 
@@ -448,6 +458,22 @@ def build_prompt(recent_titles, headlines=None):
             "None may resemble these recently published stories (unless there are genuinely new developments):"
         )
     kind = "Middle East news" if MODE == "me" else "great-powers news"
+    if VIDEO_LANGUAGE == "ar" and NAMES_EN:
+        names_rule = (
+            "- NAMES IN THE SPOKEN TEXT (\"text\", \"tiktok.text\", \"tiktok.hook\"): write the names of NON-Arab people, "
+            "non-Arab cities and organisations, and of news outlets, in English Latin letters exactly as in English "
+            "(e.g. Volodymyr Zelensky, Friedrich Merz, Keir Starmer, Xi Jinping, NATO, BBC, Deutsche Welle, Reuters), "
+            "so the voice pronounces them the English way. Arab people, Arab countries and cities, Iran and Turkey, and "
+            "Al Jazeera stay in Arabic letters. Use exactly the same spelling every time.\n"
+            "- In the HEADLINES, the YouTube titles and the thumbnail title use Arabic letters only, with the most common "
+            "spelling used by Al Jazeera and BBC Arabic (e.g. زيلينسكي، ترامب، ميرتس، ستارمر), always the same spelling."
+        )
+    else:
+        names_rule = (
+            "- Write every outlet and organisation name the way it is pronounced in the narration language. In Arabic use "
+            "Arabic letters only (DW = دويتشه فيله, BBC = بي بي سي, Guardian = الغارديان, Al Jazeera = الجزيرة, "
+            "France 24 = فرانس ٢٤, Euronews = يورونيوز), with the most common spelling, always the same."
+        )
     words = "110 to 140" if MODE == "me" else "110 to 150"
     return f"""You are the editor of an independent political news video channel ({kind} bulletin).
 Today is {today} (UTC). {source_text}
@@ -461,7 +487,8 @@ Rules:
 - Each story text is {words} words. Begin it with a short transition that names the region or country (for example "We start in Syria..." / "ننتقل إلى سوريا..."), name the source outlet inside the sentence at least once, and end it with one clear sentence on why it matters. The FIRST story starts with a one-sentence hook for the whole bulletin.
 - ONE story = ONE subject. Never insert a sentence about a different event, country or company into a story (no side remarks, no "meanwhile" items). Ignore every provided item that does not belong to the scope of this bulletin.
 - No greeting, no channel name and no sign-off: the channel adds its own intro and outro.
-- Write every outlet and organisation name the way it is pronounced in the narration language. In Arabic use Arabic letters only (DW = دويتشه فيله, BBC = بي بي سي, BBC Arabic = بي بي سي عربي, Sky News Arabia = سكاي نيوز عربية, NPR = إن بي آر, Guardian = الغارديان, Al Jazeera = الجزيرة, France 24 = فرانس ٢٤, Euronews = يورونيوز, Channel News Asia = قناة نيوز آسيا, South China Morning Post = ساوث تشاينا مورنينغ بوست, The Japan Times = جابان تايمز); never leave Latin letters or abbreviations in Arabic text.
+{names_rule}
+- Never ask viewers to follow or subscribe and never name the channel inside "text", "tiktok.text" or "tiktok.hook" (the channel adds this itself, only once).
 - "tiktok.story_index" is the zero-based index of the single most gripping story; "tiktok.text" is a shorter version of THAT SAME story (same facts, same outlet, same wording where possible, no new facts) used alone as a 45-second vertical video.
 - ORDER: put FIRST the story whose main person or country is the best known worldwide (a head of state, a famous leader, a superpower), because people search for these names.
 - The YouTube titles must start with the best-known person name (or, if there is none, the country name) of the FIRST story, then a few words on what happened, then one or two other stories, for example "زيلينسكي في لندن، اعتزال شومر وتحذيرات صاروخية صينية". Max 70 characters, accurate, no clickbait, no exaggeration, no false claims. Only names that really appear in the stories.
@@ -491,8 +518,7 @@ Return ONLY one valid JSON object, no markdown fences, with exactly these keys:
   "tiktok": {{
     "story_index": 0,
     "text": "a STANDALONE 90 to 115 word narration of that one story in {lang_name}: it must make sense on its own, with no transition such as 'we move to', no bulletin greeting, no outlet list; name the source outlet once; end with one sentence on why it matters",
-    "hook": "ONE short, catchy opening sentence (max 12 words) in {lang_name} that makes people stop scrolling, true to the facts, no clickbait lies",
-    "cta": "ONE short closing sentence (max 14 words) in {lang_name} asking viewers to follow Antartica News for the next news"
+    "hook": "ONE short, catchy opening sentence (max 12 words) in {lang_name} that makes people stop scrolling, true to the facts, no clickbait lies"
   }},
   "tags": ["10 to 14 short tags in English and Arabic"]
 }}"""
@@ -523,6 +549,17 @@ def clean_script(text):
     return text.strip()
 
 
+FOLLOW_WORDS = ("تابعونا", "تابعوا", "اشتركوا", "antartica news", "أنتاركتيكا نيوز", "انتاركتيكا نيوز",
+                "أنتارتيكا نيوز", "انتارتيكا نيوز", "subscribe", "follow us")
+
+
+def drop_follow_lines(text):
+    """Remove sentences that ask to follow/subscribe or name the channel (the code adds this ONCE itself)."""
+    parts = re.split(r"(?<=[.!?؟])\s+", text.strip())
+    keep = [x for x in parts if not any(w in x.lower() for w in FOLLOW_WORDS)]
+    return " ".join(keep).strip() or text
+
+
 def validate_news(d):
     if not isinstance(d, dict):
         raise ValueError("response is not a JSON object")
@@ -536,7 +573,7 @@ def validate_news(d):
     for st in stories:
         if not isinstance(st, dict):
             continue
-        st["text"] = clean_script(str(st.get("text", "")))
+        st["text"] = drop_follow_lines(clean_script(str(st.get("text", ""))))
         if len(st["text"].split()) < 40:
             continue
         if not st.get("headline_en") or not st.get("headline_ar"):
@@ -566,11 +603,10 @@ def validate_news(d):
     ar = VIDEO_LANGUAGE == "ar"
     d["tiktok"] = {
         "story_index": idx,
-        "text": (clean_script(str(tk.get("text") or "")) if len(str(tk.get("text") or "").split()) >= 40
+        "text": (drop_follow_lines(clean_script(str(tk.get("text") or ""))) if len(str(tk.get("text") or "").split()) >= 40
                  else d["stories"][idx]["text"]),
         "hook": clean_script(str(tk.get("hook") or "")) or ("خبر يستحق أن تتوقف عنده." if ar else "This story is worth your attention."),
-        "cta": clean_script(str(tk.get("cta") or "")) or (
-            "تابعوا أنتاركتيكا نيوز لمزيد من الأخبار." if ar else "Follow Antartica News for more news."),
+        "cta": (f"تابعوا {CHANNEL_NAME_AR} لمزيد من الأخبار." if ar else "Follow Antartica News for more news."),
     }
     if len(d["script_" + VIDEO_LANGUAGE].split()) < 250:
         raise ValueError("script too short")
