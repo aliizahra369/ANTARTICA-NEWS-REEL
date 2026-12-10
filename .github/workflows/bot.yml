@@ -2,7 +2,7 @@ name: News Bot
 
 on:
   schedule:
-    - cron: "17 06,08,10,14,16,18 * * *"   # 16:17 to 21:17 Damascus time (UTC+3)
+    - cron: "17 10,12,14,16,18,19 * * *"   # 16:17 to 21:17 Damascus time (UTC+3)
   workflow_dispatch:
     inputs:
       dry_run:
