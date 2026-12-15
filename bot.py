@@ -96,6 +96,7 @@ try:   # number of short stories in every Reel: 2 to 4, half Middle East, half r
 except ValueError:
     REEL_N = 2
 PERSON_IMAGES = set()   # image paths that are portraits of a person named in the story (best covers)
+RAW_OF = {}             # prepared 16:9 image -> original downloaded picture (the cover uses the original, uncropped)
 RUN_IMAGES = []         # non-portrait images used in this run (saved in archive.json, not reused for ~1 day)
 BLOCKED_IMAGES = set()  # non-portrait images already used in the last ~26 hours
 
@@ -1247,6 +1248,7 @@ def wiki_images(topics, folder, want=24, per_topic=3, max_seconds=170, allowed="
                 dst = folder / f"img_w{len(paths):02d}.jpg"
                 landscape = bool(w and h and w / h >= 1.4)
                 prepare_image(raw, dst, mode="fill" if (landscape and not is_lead) else "contain")
+                RAW_OF[str(dst)] = str(raw)
                 paths.append(dst)
                 used.add(fname)
                 if portrait:
@@ -1299,6 +1301,7 @@ def pixabay_images(keywords, folder, want=6, seen_urls=None):
             raw.write_bytes(r.content)
             dst = folder / f"img_p{len(paths):02d}.jpg"
             prepare_image(raw, dst, mode="fill")
+            RAW_OF[str(dst)] = str(raw)
             paths.append(dst)
             seen_urls.add(u)
             RUN_IMAGES.append(u)
@@ -1655,6 +1658,24 @@ def _cover_logo(base, cx, cy, R):
     d.text((cx, cy + R * 0.55), "ANTARTICA", font=get_font(int(R * .2)), fill=TH_GOLD_TXT, anchor="mm")
 
 
+def _cover_photo(path, box):
+    """Picture for the cover WITHOUT cutting the person: if the picture has about the shape of the box it is cropped
+    a little (top kept, faces are usually high); if not (e.g. a wide photo in a tall box) the WHOLE picture is shown
+    on a blurred copy of itself."""
+    from PIL import Image, ImageEnhance, ImageFilter, ImageOps
+    bw, bh = box
+    with Image.open(path) as im:
+        im = ImageOps.exif_transpose(im).convert("RGB")
+    ratio = (im.width / im.height) / (bw / bh)
+    if 0.77 <= ratio <= 1.3:
+        return ImageOps.fit(im, box, method=Image.LANCZOS, centering=(0.5, 0.18))
+    bg = ImageOps.fit(im, box, method=Image.LANCZOS).filter(ImageFilter.GaussianBlur(30))
+    bg = ImageEnhance.Brightness(bg).enhance(0.5)
+    fg = ImageOps.contain(im, box, method=Image.LANCZOS)
+    bg.paste(fg, ((bw - fg.width) // 2, (bh - fg.height) // 2))
+    return bg
+
+
 def make_cover(bg_path, headline, label, out, vertical=False):
     """Cover WITHOUT frame (December 2026, version 4): news photo on top (a famous face if there is one),
     dark area below, region + date pills, headline centred (white / gold), never cut off."""
@@ -1663,8 +1684,7 @@ def make_cover(bg_path, headline, label, out, vertical=False):
     w, h = size
     photo_h = 1180 if vertical else 470            # height of the photo area at the top
     try:
-        with Image.open(bg_path) as im:
-            photo = ImageOps.fit(im.convert("RGB"), (w, photo_h), method=Image.LANCZOS, centering=(0.5, 0.2))
+        photo = _cover_photo(RAW_OF.get(str(bg_path), bg_path), (w, photo_h))
     except Exception:
         photo = _gradient_bg().resize((w, photo_h))
     img = Image.new("RGB", size, TH_DARK)
