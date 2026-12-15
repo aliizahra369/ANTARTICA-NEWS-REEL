@@ -2,13 +2,22 @@ name: News Bot
 
 on:
   schedule:
-    - cron: "17 10,12,14,16,18,19 * * *"   # 16:17 to 21:17 Damascus time (UTC+3)
+    # Times are UTC (Damascus = UTC+3, Berlin winter = UTC+1). You can change the HOURS freely.
+    # RULE: minute 17 = FULL run (YouTube + Facebook + Instagram Reel)  -> keep max. 6 per day (YouTube limit)
+    #       minute 47 = REEL ONLY (Instagram Reel + TikTok copy, no YouTube/Facebook)
+    - cron: "17 10,12,14,16,18,19 * * *"   # 6 full runs: 13:17 15:17 17:17 19:17 21:17 22:17 Damascus
+    - cron: "47 6,8,11,15 * * *"           # 4 Reel-only runs: 09:47 11:47 14:47 18:47 Damascus
   workflow_dispatch:
     inputs:
       dry_run:
         description: "Test only: build the video but do NOT upload to YouTube"
         type: boolean
         default: true
+      kind:
+        description: "full = YouTube + Facebook + Instagram, reel = Instagram Reel only"
+        type: choice
+        options: [full, reel]
+        default: full
       mode:
         description: "Bulletin type: auto = 3 Middle East then 3 great-powers bulletins (normal), or force one"
         type: choice
@@ -60,12 +69,14 @@ jobs:
           INSTAGRAM_USER_ID: ${{ secrets.INSTAGRAM_USER_ID }}
           INSTAGRAM_PAGE_TOKEN: ${{ secrets.INSTAGRAM_PAGE_TOKEN }}
           REELS_TOKEN: ${{ secrets.REELS_TOKEN }}
+          RUN_KIND: ${{ github.event_name == 'schedule' && (startsWith(github.event.schedule, '47 ') && 'reel' || 'full') || inputs.kind || 'full' }}
+          REEL_STORIES: "2"             # stories in every Instagram Reel: 2, 3 or 4 (half Middle East, half world)
           BULLETIN_MODE: ${{ inputs.mode || 'auto' }}   # auto = by Damascus time
           MODE_SWITCH: "18:50"          # Damascus time: runs before = Middle East, runs after = great powers (3 + 3)
           YOUTUBE_SHORTS: "0"           # no YouTube Shorts (keeps the daily upload quota for the 6 full videos)
           VIDEO_LANGUAGE: "ar"          # ar or en
           YOUTUBE_PRIVACY: "public"     # private | unlisted | public
-          COVER_DESIGN: "1"             # 1 = new cover/thumbnail design (black-red-green-gold frame), 0 = off
+          COVER_DESIGN: "1"             # 1 = cover/thumbnail (photo + centred headline, no frame), 0 = off
           DRY_RUN: ${{ (github.event_name == 'workflow_dispatch' && inputs.dry_run) && '1' || '0' }}
         run: python bot.py
 
@@ -78,6 +89,7 @@ jobs:
             output/latest.mp4
             output/thumbnail.jpg
             output/cover_vertical.jpg
+          if-no-files-found: ignore
 
       - name: Save TikTok test copy (dry run only)
         if: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run }}
