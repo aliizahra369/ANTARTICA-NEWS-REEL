@@ -437,7 +437,9 @@ def reel_rules():
         "people stop scrolling, true to the facts, no clickbait.\n"
         "- IMAGES for every reel story: \"image_topics\" = 3 to 5 exact English Wikipedia titles of the places, institutions "
         "and PEOPLE of THIS story (a person only if this story names him or her; the famous person FIRST), and "
-        "\"summary_en\" = 1-2 English sentences with the key facts and the full names of the people of this story."
+        "\"summary_en\" = 1-2 English sentences with the key facts and the full names of the people of this story. "
+        "\"people_en\" = the full English names (exactly as the English Wikipedia article title) of every politician or "
+        "leader this story names, the most important first: THEIR PHOTO is the first picture of the story."
     )
 
 
@@ -450,6 +452,7 @@ REEL_JSON = """  "reel": {{
         "headline_en": "short headline",
         "headline_ar": "عنوان قصير",
         "summary_en": "1-2 English sentences: key facts + full names of the people",
+        "people_en": ["full English names of the politicians / leaders named in this story, most important first"],
         "text": "45 to 60 words of narration in {lang_name}",
         "sources": ["outlet names"],
         "image_topics": ["3 to 5 exact English Wikipedia titles, the famous person first"],
@@ -591,6 +594,7 @@ Return ONLY one valid JSON object, no markdown fences, with exactly these keys:
       "headline_en": "short headline of this story",
       "headline_ar": "عنوان قصير لهذا الخبر",
       "summary_en": "1-2 English sentences: key facts + full names of the people in THIS story",
+      "people_en": ["full English names of the politicians / leaders named in THIS story, most important first"],
       "text": "narration of this story in {lang_name}",
       "sources": ["outlet names used for this story"],
       "image_topics": ["3 to 5 exact English Wikipedia titles for THIS story only: country, city, place, institution, and named people of THIS story"],
@@ -638,6 +642,32 @@ def drop_follow_lines(text):
     return " ".join(keep).strip() or text
 
 
+FAMOUS_TITLES = {   # key of FAMOUS_PEOPLE -> English Wikipedia article (portrait used when the story names the person)
+    "assad": "Bashar al-Assad", "sharaa": "Ahmed al-Sharaa", "putin": "Vladimir Putin", "trump": "Donald Trump",
+    "biden": "Joe Biden", "erdogan": "Recep Tayyip Erdoğan", "netanyahu": "Benjamin Netanyahu",
+    "khamenei": "Ali Khamenei", "pezeshkian": "Masoud Pezeshkian", "salman": "Mohammed bin Salman",
+    "xi": "Xi Jinping", "zelensky": "Volodymyr Zelenskyy", "macron": "Emmanuel Macron", "merz": "Friedrich Merz",
+    "scholz": "Olaf Scholz", "starmer": "Keir Starmer", "modi": "Narendra Modi", "kim": "Kim Jong Un",
+    "sisi": "Abdel Fattah el-Sisi", "abdullah": "Abdullah II of Jordan", "tamim": "Tamim bin Hamad Al Thani",
+}
+
+
+def _word_in(word, text):
+    if re.fullmatch(r"[a-z .'-]+", word):          # Latin: whole word only ("modi" must not match "modified")
+        return re.search(r"(?<![a-z])" + re.escape(word) + r"(?![a-z])", text) is not None
+    return word in text
+
+
+def famous_in_story(st):
+    """English Wikipedia titles of famous leaders that this story really names."""
+    txt = " ".join(str(st.get(k) or "") for k in ("headline_en", "headline_ar", "summary_en", "text")).lower()
+    out = []
+    for key, words in FAMOUS_PEOPLE.items():
+        if key in FAMOUS_TITLES and any(_word_in(w, txt) for w in words):
+            out.append(FAMOUS_TITLES[key])
+    return out
+
+
 def _clean_story(st, min_words):
     if not isinstance(st, dict):
         return None
@@ -654,6 +684,17 @@ def _clean_story(st, min_words):
         v = st.get(k)
         v = v if isinstance(v, list) else ([v] if v else [])
         st[k] = [str(x).strip() for x in v if str(x).strip()][:6]
+    # PEOPLE FIRST: the politicians named in the story (and every famous leader it names) lead the picture list,
+    # so their portrait is the first picture and the cover of the Reel / thumbnail
+    pe = st.get("people_en")
+    pe = pe if isinstance(pe, list) else ([pe] if pe else [])
+    people = []
+    for x in [str(v).strip() for v in pe] + famous_in_story(st):
+        if x and x.lower() not in [y.lower() for y in people]:
+            people.append(x)
+    st["people_en"] = people[:4]
+    rest = [x for x in st["image_topics"] if x.lower() not in [y.lower() for y in people]]
+    st["image_topics"] = (people[:4] + rest)[:8]
     if st["region"] and st["region"] not in st["image_topics"]:
         st["image_topics"].append(st["region"])   # at least the country/region as image topic
     return st
@@ -1222,6 +1263,8 @@ def wiki_images(topics, folder, want=24, per_topic=3, max_seconds=170, allowed="
 
 
 # ---- Pixabay: generic fallback ---------------------------------------------
+PIXABAY_PEOPLE_TAGS = ("people", "person", "woman", "women", "man", "men", "business", "girl", "boy", "portrait",
+                       "face", "model", "team", "meeting", "handshake", "office", "lady", "child", "crowd")
 def pixabay_images(keywords, folder, want=6, seen_urls=None):
     paths, urls = [], []
     seen_urls = seen_urls if seen_urls is not None else set()
@@ -1237,6 +1280,8 @@ def pixabay_images(keywords, folder, want=6, seen_urls=None):
                 timeout=30,
             )
             hits = r.json().get("hits", []) if r.status_code == 200 else []
+            # never stock photos of (unknown) people: they look like the person of the news but are not
+            hits = [h for h in hits if not any(w in str(h.get("tags", "")).lower() for w in PIXABAY_PEOPLE_TAGS)]
             for h in hits[:3]:
                 u = h.get("largeImageURL") or h.get("webformatURL")
                 if u and u not in urls and u not in seen_urls and u not in BLOCKED_IMAGES:
