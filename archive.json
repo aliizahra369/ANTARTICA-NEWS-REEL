@@ -4223,5 +4223,36 @@
     ],
     "script_en": "",
     "script_ar": ""
+  },
+  {
+    "time": "2026-12-17T20:15:41+00:00",
+    "kind": "reel",
+    "title": "إسدال الستار على مسيرة ميتش ماكونيل في مجلس الشيوخ",
+    "title_en": "Mitch McConnell portrait unveiled as veteran US senator leaves politics",
+    "stories_en": [
+      "Mitch McConnell portrait unveiled as veteran US senator leaves politics",
+      "French court drops corruption proceedings against sons of Ali Abdullah Saleh"
+    ],
+    "youtube_id": null,
+    "language": "ar",
+    "mode": "mix",
+    "model": "gemini-3.8-flash",
+    "sources": [
+      "BBC News",
+      "France 24 Arabic"
+    ],
+    "images": [
+      "Mitch McConnell close-up.JPG",
+      "Seal_of_the_United_States_Senate.svg",
+      "Senatefloor.jpg",
+      "Flickr - USCapitol - Thornton Capitol Winning Design.jpg",
+      "https://pixabay.com/get/g1bda8f97381dfc6344cfb416d4e82e706229df507582e3f987c4f679108da9fa2f1d0099426850b94cde7e0166c39999b81bb6a913337eb162d793c2de6bc029_1280.jpg",
+      "https://pixabay.com/get/g9dc94e74a5e073f48673647d8979c58e622ea1ab9c1ab687ca22f88c053cfd3ed7dcba699eedae7d93e784a4eb73558f67a13bfcd8dcc5ffbeaac7ec218c3113_1280.jpg",
+      "https://pixabay.com/get/g8cc0697dc11f919bf2ddaceff0a74eebeed4440443f147d5d206e09710ed4bff08c9101eddd0f12265610910f49bd33457992f4e62ce94080f063cef756e9c22_1280.jpg",
+      "https://pixabay.com/get/g56a317f6a3d25fb66fa2bb371bd269134d800a2d3d5ce33d6309faeb4044384e0148681a9da8373f50e337b8112341db1e6fc785058eb4e93ed23db01fe36c0d_1280.jpg",
+      "https://pixabay.com/get/g378faba3e8d36748a79169ebca258bcb04871d81a957d1e800d170e0a25963f43557427895b2a91b982f33144fd4dd7f53fd85da4f47185ecc81448784577422_1280.jpg"
+    ],
+    "script_en": "",
+    "script_ar": ""
   }
 ]
