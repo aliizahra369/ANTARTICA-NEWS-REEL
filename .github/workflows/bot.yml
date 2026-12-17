@@ -1,12 +1,14 @@
 name: News Bot
 
 on:
-  schedule:
-    # Times are UTC (Damascus = UTC+3, Berlin winter = UTC+1). You can change the HOURS freely.
-    # RULE: minute 17 = FULL run (YouTube + Facebook + Instagram Reel)  -> keep max. 6 per day (YouTube limit)
-    #       minute 47 = REEL ONLY (Instagram Reel + TikTok copy, no YouTube/Facebook)
-    - cron: "17 10,12,14,16,18,19 * * *"   # 6 full runs: 13:17 15:17 17:17 19:17 21:17 22:17 Damascus
-    - cron: "47 6,8,11,15 * * *"           # 4 Reel-only runs: 09:47 11:47 14:47 18:47 Damascus
+  # GitHub's own schedule is OFF: it skipped or delayed most runs (Dec 2026).
+  # The runs are started on time by cron-job.org (Europe/Berlin), which calls workflow_dispatch:
+  #   "News - Reel"  47 7,9,12,16 * * *        -> kind=reel  (Instagram Reel only)
+  #   "News - Full"  17 11,13,15,17,19,20 * * * -> kind=full  (YouTube + Facebook + Instagram)
+  # To switch GitHub's schedule on again, remove the # in front of the 3 lines below.
+  # schedule:
+  #   - cron: "17 10,12,14,16,18,19 * * *"
+  #   - cron: "47 6,8,11,15 * * *"
   workflow_dispatch:
     inputs:
       dry_run:
