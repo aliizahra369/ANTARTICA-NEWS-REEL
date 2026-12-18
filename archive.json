@@ -4254,5 +4254,38 @@
     ],
     "script_en": "",
     "script_ar": ""
+  },
+  {
+    "time": "2026-12-18T06:52:43+00:00",
+    "kind": "reel",
+    "title": "اتفاق مصري مع مجلس السلام لتدريب قوة شرطة غزة",
+    "title_en": "Board of Peace and Egypt sign deal for Gaza police force",
+    "stories_en": [
+      "Board of Peace and Egypt sign deal for Gaza police force",
+      "UK PM Burnham unveils plan to replace House of Lords"
+    ],
+    "youtube_id": null,
+    "language": "ar",
+    "mode": "mix",
+    "model": "gemini-3.6-flash",
+    "sources": [
+      "BBC",
+      "France 24"
+    ],
+    "images": [
+      "Gaza_Strip_in_Palestine.svg",
+      "Palestine refugees initially displaced to Beach camp in Gaza board boats to Lebanon or Egypt during the 1948 war..jpg",
+      "Cairo From Tower (cropped).jpg",
+      "DSC 0003~2~2.jpg",
+      "https://pixabay.com/get/g859e5dc00647ae927962397941fd754d1aeebe5cc68662a2eca782ffcbad9de8a581236f49e3025a4d559bd27a213349_1280.jpg",
+      "https://pixabay.com/get/g35b6491b8317f2ec4fdb5a0a8efa4aebfb04a11a69e25649d65d9fec1a7779a6802d4ee1c611e3958429080feeb418d7731d6473b5758e2db4844b7a07812922_1280.jpg",
+      "https://pixabay.com/get/g9752d1efcb99e80ffeb208a6878671b0a68cc072c6a45733b02c71dd4217dde90cf7f6c7eec316645940b444b604dc8eac732eb2f9eeea027e064026f4ab7487_1280.jpg",
+      "https://pixabay.com/get/g39281328c3592b52d1862be47e7987eb40aa179123d6be65c993122f7ea1558ccdf010dd1ef5448cbc2c53ba362a509bdc6429da5f4f450dc68fba99b378e643_1280.jpg",
+      "https://pixabay.com/get/g3b2e0cd3523d86399c68be041626175bde6823ee16e210953565e47845fe70f4deac3cbf2faca9807dc540782e7ef60b4116919c5d97a36e004c9f9142d4da61_1280.jpg",
+      "https://pixabay.com/get/g1f4a25bf6474c40416ea484b98b69593c163981516208ee0190628ccdbdacf5c0918ea69f7c3eb51cd1c3ee86b0e8a0c012bfbef639bdabe3e3ca4db523f44ab_1280.jpg",
+      "https://pixabay.com/get/gf47dceeab9c9e62200c8241461e03110488db9e22aed45d94d2f464424d2056d591df2164d7d3327d0cb3a8d813916efc483cf947a6b3bee71c9f602180cc9af_1280.jpg"
+    ],
+    "script_en": "",
+    "script_ar": ""
   }
 ]
