@@ -4287,5 +4287,39 @@
     ],
     "script_en": "",
     "script_ar": ""
+  },
+  {
+    "time": "2026-12-18T08:53:05+00:00",
+    "kind": "reel",
+    "title": "وزير خارجية إسرائيل الجديد يزور الإمارات ويدعو لإحياء منتدى النقب",
+    "title_en": "Israeli Foreign Minister Yair Lapid visits UAE",
+    "stories_en": [
+      "Israeli Foreign Minister Yair Lapid visits UAE",
+      "Ukraine strikes Russian bridge to Crimea"
+    ],
+    "youtube_id": null,
+    "language": "ar",
+    "mode": "mix",
+    "model": "gemini-3.8-flash",
+    "sources": [
+      "Deutsche Welle",
+      "BBC News"
+    ],
+    "images": [
+      "Yair Lapid (D1237-011).jpg",
+      "Over The Ocean third.jpg",
+      "Cántaro (26738115330).jpg",
+      "Ras Al Khaimah under attack, 1809 01.jpg",
+      "https://pixabay.com/get/g49f24987a103123635cb7b8f2caa2d4d88cf40699de4a9a58ca12830936384adf5b761377c3b91fb57c66c4dea79f041212c4e7662bd08f6fdb1c264526a48fe_1280.jpg",
+      "https://pixabay.com/get/g5ce7a90615577ba8b0561b389f7719135aa9ebeb3ee8eb76af6276084be9e5c3e413cef47e793676a60205ff56161769ef4ed99abc4dcbd84e9766a03937d6d7_1280.jpg",
+      "https://pixabay.com/get/g76febb74939f9ff4cb6a69551e4869d852d5a9885bb86bbe0771ef06cd296d3f2e8bce2f59d999e2c939218648f52edd8f9688e8d21b8c6f79f4b4dcf3cd73b8_1280.jpg",
+      "https://pixabay.com/get/g71453b9cb95cef45df7f56e6db60ed8fe8c1346fb46750e12d9b2b498d9c2c82a54429bcace035cc0f7ba9bb9166679157648e518ab344ce9e5d8859616e417d_1280.jpg",
+      "https://pixabay.com/get/g786a23474f9d7ac45009de5dcee90f1efcfac6f8c5e6ce0130aaec47f7a94842b792e9333ede3a791673e04ddb0f719d_1280.jpg",
+      "https://pixabay.com/get/g586c4387fe8ab308f3b50eaeed15efb55c7d15d23ac64161e559a103e9490c46b9498e96b8b1a2594c8d9945c9fb9a901b15dd54154304ba8cd7f3d591d6509b_1280.jpg",
+      "https://pixabay.com/get/g212a2df988c97cf196dc79c84779beec41cd79300ebfb064cab7ba2596c315d70fb5ba34511232f6fc7308f663cb7048_1280.jpg",
+      "https://pixabay.com/get/g2fdf13e25f2fec1ff83045fc0132c67ea557d2ad210497ea178a8e604d818bda08482c800bffbc903c027d1ebb1f57c6468b65306fa7fcba508630a8037b0df7_1280.jpg"
+    ],
+    "script_en": "",
+    "script_ar": ""
   }
 ]
