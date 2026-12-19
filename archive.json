@@ -4831,5 +4831,38 @@
     ],
     "script_en": "",
     "script_ar": ""
+  },
+  {
+    "time": "2026-12-19T08:53:52+00:00",
+    "kind": "reel",
+    "title": "تقرير استخباراتي يكشف تجسس فيكتور أوربان على المعارضة في المجر",
+    "title_en": "Intelligence Report Reveals Viktor Orban Wiretapped Rivals in Hungary",
+    "stories_en": [
+      "Intelligence Report Reveals Viktor Orban Wiretapped Rivals in Hungary",
+      "Israeli Army Closes West Bank Checkpoints and Raises Alert Level"
+    ],
+    "youtube_id": null,
+    "language": "ar",
+    "mode": "mix",
+    "model": "gemini-3.8-flash",
+    "sources": [
+      "DW",
+      "BBC Arabic",
+      "Sky News Arabia"
+    ],
+    "images": [
+      "Viktor Orbán 8 de Febrero (3x4 cropped).jpg",
+      "Viktor Orban.2024 (3x4 cropped).jpg",
+      "Péter Magyar at EC, May 2026.jpg",
+      "Választás 2024 (92).jpg",
+      "Pannonia térkép 2. század.jpg",
+      "https://pixabay.com/get/gbd7c8494f4de14e5e5c9c6f54913dec1d2c17e762e9b6221ddd760a7aec49768470625065a13eae9b743212fcada9fa4bf7a9221b08753c7294e2f82fadd67f5_1280.jpg",
+      "https://pixabay.com/get/g9e60f50c00517e980d5e3ad4e957f3fb7410488ca3b1e00883630f61b5a950bd4dc69ed27f790bb48e227ae17ded7f2795c091553e6b2bb91725106709bac04f_1280.jpg",
+      "https://pixabay.com/get/g197c3d355282da7584628613afeeb1c07958b74e00d91fc50d59a86dc438f2b0fdc3fffbc4be7c6cfba6910f20b1b468_1280.jpg",
+      "https://pixabay.com/get/g610649b510095641c737edfeaa925130d813a4fca048a79916fe4cb693c43b0713dea36acb127a20ba3bc3cd91e1efae11d68661b449db8709008f0ee4df60a7_1280.jpg",
+      "https://pixabay.com/get/gc8c2a919147640a43886b90a3b7119dc78d1e92e9b1486cd677fad9ff0e08adc1d7294d6e9ea28fba7b9c4aaebe20bfe1ffe0af3f535d47c8d55a8a3d9150613_1280.jpg"
+    ],
+    "script_en": "",
+    "script_ar": ""
   }
 ]
