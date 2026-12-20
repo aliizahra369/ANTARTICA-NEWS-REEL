@@ -5364,5 +5364,39 @@
     ],
     "script_en": "",
     "script_ar": ""
+  },
+  {
+    "time": "2026-12-20T08:52:33+00:00",
+    "kind": "reel",
+    "title": "حزب الله يصعد احتجاجاته في بيروت ويحشد أنصاره قرب مقر الحكومة",
+    "title_en": "Hezbollah Steps Up Protests in Beirut Near Prime Minister's Office",
+    "stories_en": [
+      "Hezbollah Steps Up Protests in Beirut Near Prime Minister's Office",
+      "US Suspects Russian Military Spies in Deadly Serbia Factory Blast"
+    ],
+    "youtube_id": null,
+    "language": "ar",
+    "mode": "mix",
+    "model": "gemini-3.8-flash",
+    "sources": [
+      "France 24",
+      "Sky News Arabia"
+    ],
+    "images": [
+      "Naim Kassim.jpg",
+      "Ruhollah Khomeini by Jamaran 1.jpg",
+      "Dec 10 2006 anti-government rally Beirut.jpg",
+      "GrandSerail.jpg",
+      "https://pixabay.com/get/g986e76ad12bc39ac0066622f77ad6e644dcf78d71e9125578dfae07d111d07cc2f4dd52179f9db7bf099ce7df19d6d1472f021eeed851361e05d347c96bc3753_1280.jpg",
+      "https://pixabay.com/get/gc72e3886d16504594436d0e2e82d98ebf646054030d744e3e62aa8e8f27e4365e532bc771e1bef2eee818a4211dcb21e19eefa16327784e6332683993732a5c9_1280.jpg",
+      "https://pixabay.com/get/g6c810ea4480bda6941f6263ed4e33d0fbe4e93a52aac1f0da905e07becf03360688cc9d153d892bb4d691143b9db6a7f8aea6323d5e367d7f472333338d87266_1280.jpg",
+      "https://pixabay.com/get/g1457166207f7727909ab3042ec701234b43dd4d9e003aa37f94b4e664829a32e331a16136341a835396a8232e47987a718b58b7520097039f1e7160d72f4118c_1280.jpg",
+      "https://pixabay.com/get/g13929ba8f5e3b0e1b782ae5caa6b256758a21d4713f8a9620e77f60cb28f5b05141f4b302c1558f4a5fa9452c5ee66b9aaf93a0903f8a25b385ac1e35420a5c3_1280.jpg",
+      "https://pixabay.com/get/g2f71abff063d881cc84334f46447076a9622fcd6e0fcf092b547850f1759e09cba15a31b4944a0c4005aff4e32eda93ec14bc77516ed97ab43b23c2ab17cf508_1280.jpg",
+      "https://pixabay.com/get/gb75cc65d4fda4a2c0904fd8e8ba8a51e03337206399b013921e2f7cbf96e819462ede4fde2bd42c65e495a35e84650271952e803130c79a8f819f42e923410a6_1280.jpg",
+      "https://pixabay.com/get/g49cfc5a3da49ffd11f0416f7a0e5fdc54d2fa8f4528bd54c9d2ddfff3d7b68b70e8a3627e226f1da454a674bbbd639c325c9e9508d19567d72266410c4a745a1_1280.jpg"
+    ],
+    "script_en": "",
+    "script_ar": ""
   }
 ]
