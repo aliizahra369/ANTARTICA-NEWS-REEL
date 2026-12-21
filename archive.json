@@ -1,18 +1,5 @@
 [
   {
-    "time": "2026-11-16T17:45:04+00:00",
-    "title": "السيناتور كريس فان هولين يتحدى تشاك شومر على قيادة مجلس الشيوخ",
-    "title_en": "US Senator Chris Van Hollen Challenges Chuck Schumer for Senate Majority Leader",
-    "youtube_id": "aHVsOXKAGL8",
-    "language": "ar",
-    "model": "gemini-3.5-flash-lite",
-    "sources": [
-      "NPR"
-    ],
-    "script_en": "United States Senator Chris Van Hollen has announced that he believes he can defeat Senator Chuck Schumer and is challenging him for the position of Senate majority leader, according to NPR. In reports from NPR, Senator Van Hollen outlined his case for the leadership challenge and explained what he would change about Senate Democratic leadership. The announcement comes as President Trump and his party face widespread backlash from voters in recent midterm elections, according to NPR. Further details on the upcoming internal party contest and the specific policy shifts proposed by Van Hollen were shared by NPR as the congressional landscape shifts following the midterms. According to NPR, Van Hollen's challenge sets the stage for a notable internal power struggle among Senate Democrats as they evaluate their path forward. Listeners can follow updates on this developing political story through continued coverage from NPR. This leadership challenge highlights ongoing discussions within the Democratic party regarding its future direction and leadership structure.",
-    "script_ar": "أعلن السيناتور الأمريكي كريس فان هولين أنه يعتقد بإمكانياته هزيمة السيناتور تشاك شومر وأنه يتحداه على منصب زعامة الأغلبية في مجلس الشيوخ، بحسب إذاعة إن بي آر. وفي تقارير بثتها إذاعة إن بي آر، عرض السيناتور فان هولين أسبابه لخوض تحدي القيادة وأوضح ما سيقوم بتغييره بشأن قيادة الحزب الديمقراطي في المجلس. ويأتي هذا الإعلان في وقت يواجه فيه الرئيس ترامب وحزبه ردود فعل عنيفة واسعة النطاق من الناخبين في انتخابات التجديد النصفي الأخيرة، بحسب إذاعة إن بي آر. وأفادت إذاعة إن بي آر بتفاصيل إضافية حول السباق الحزبي الداخلي القادم وتحولات السياسة المحددة التي اقترحها فان هولين مع تغير المشهد في الكونغرس في أعقاب انتخابات التجديد النصفي. ووفقاً لإذاعة إن بي آر، فإن تحدي فان هولين يمهد الطريق لصراع داخلي ملحوظ على السلطة بين الديمقراطيين في مجلس الشيوخ بينما يقيّمون طريقهم المستقبلي. ويمكن للمستمعين متابعة التحديثات حول هذه القصة السياسية المتطورة من خلال التغطية المستمرة من إذاعة إن بي آر. ويسلط تحدي القيادة هذا الضوء على النقاشات الجارية داخل الحزب الديمقراطي فيما يتعلق باتجاهه المستقبلي وهيكله القيادي."
-  },
-  {
     "time": "2026-11-16T18:12:06+00:00",
     "title": "ضربات قياسية بالمسيّرات تصيب جسر القرم وترقب لمحادثات السلام",
     "title_en": "Russia Reports Largest Ukrainian Drone Attack as Peace Talk Debates Mount",
@@ -6152,5 +6139,60 @@
     ],
     "script_en": "",
     "script_ar": ""
+  },
+  {
+    "time": "2026-12-21T16:26:40+00:00",
+    "kind": "full",
+    "title": "مبيعات أسلحة أمريكية، إنفاق دفاعي ياباني، ونقاش حظر الأبطال في ألمانيا",
+    "title_en": "Global bulletin covering developments in the US, China, Japan, Germany, and the UK.",
+    "stories_en": [
+      "Top Democrat outraged by US plan to ship arms to Israel",
+      "Japan approves major defence spending boost citing China challenge",
+      "German states back commission to assess possible ban on far-right AfD",
+      "UK man who raped wife in Pelicot-like case given life sentence",
+      "China detains 60 people in diseased pork scandal",
+      "French Foreign Minister briefly enters Gaza to deliver aid",
+      "Vance calls out hecklers as he's booed at conservative conference"
+    ],
+    "youtube_id": "9RqWDIe4uNA",
+    "language": "ar",
+    "mode": "world",
+    "model": "gemini-3.5-flash-lite",
+    "sources": [
+      "BBC News",
+      "France 24"
+    ],
+    "images": [
+      "United States Department of State 23rd Street.jpg",
+      "Secretary Blinken Delivers Remarks to the Media (50882627067).jpg",
+      "Flag_of_the_United_States_(DDD-F-416E_specifications).svg",
+      "Extreme Makeover, Mesa Verde Edition - panoramio.jpg",
+      "KF-21_Boramae_First_Production.jpg",
+      "https://pixabay.com/get/gcb4a53c51a44fa928001c4220b59b7ab41c144cd6a045e4e44232ea7b09f73c801b5635be903a2088a3f0bb9dcb60e1d283da67f8b36b5fd11a3aefa2b6916c1_1280.jpg",
+      "https://pixabay.com/get/gfd0d2bf37aeb41d2f97c29da48692aa291c64e4a2d68c32b7fff786ac674033cebdc10b5442d9dec4b74470b8449dfcd75a0e2258a313a776d35fc4ea9b84d5e_1280.jpg",
+      "https://pixabay.com/get/ga4f02be9e3fc205fa8da51b2b20663132e9e96f3f28bbb014553d2ea0fd98b505c2e32d6ba3e93a9e6374ebde9904f394ea707f443fd4d61389e461080c288ff_1280.jpg",
+      "https://pixabay.com/get/g87822693cf1ca4f6cdb8bf5d0d3e0102a65d6f6c4c85a2fb18b256ad0d46146e241deeb5a4b048080f3aa1756740c032dbcc754ff38a997c5e1ee09ffee2932a_1280.jpg",
+      "https://pixabay.com/get/g050e7987913a55a86efbd861f5fa4081f761d70367e1b57e19ca17ff158d4ba3fe888c4831a74b26e46b7512385417e84e81900c374ce3da9bb007198df3f22e_1280.jpg",
+      "https://pixabay.com/get/gb7b3e1f29c5626cf10462b93ac95ac60308d7c1e7c7e87d0ca93f1240493f0d00c4fe95008b365d7bd10a21284179ff83c27bddf0f1c9e2bbd0834a7e0d38bd4_1280.jpg",
+      "https://pixabay.com/get/g2052d77b5276cc5a0c709539bdbad4ba9d5a6dc43728089581553e4714d62972543c040a2742e0872205fd2aa07e6bfa51cacea71de17017db4039e50814d389_1280.jpg",
+      "https://pixabay.com/get/g0cbff9a2dd5fe8af5a1ee80986499ed5ad0c210808c5b30bdaee1d529f3f28dd72140bd60df86c3e4d20eb1d95f6206ef7c60ff854e5844a9204c44197ed2dff_1280.jpg",
+      "https://pixabay.com/get/gd02a53667e1deb5a2778c0519c34375854e09ccae594fabc82dfbe82467b523fedf21f90ff6c6bcf7d83fa856f1b9d13_1280.jpg",
+      "https://pixabay.com/get/gc4c5e814a75ff659145ce9a3da9ba84957d22e343f39d4cee20ea8be74278a6b5cf70cf36c3fe42a680094947fa97316cffa448702fd7f67ecef697e0d58f3a2_1280.jpg",
+      "https://pixabay.com/get/gd94a1b3ab0f6c3ce0fc84ece81cfff2af3c658583d8713f61b72d3c00b417825870f71fc026d626fed8ab3930396c1dc82d065ba413e8b6885b6bcf7883bfea1_1280.jpg",
+      "Flag_of_the_People's_Republic_of_China.svg",
+      "MET DP219959.jpg",
+      "26935-Harbin (29661238117).jpg",
+      "Central Street, Harbin 21.jpg",
+      "Seafood- FDA Lab 2881 (4494783228).jpg",
+      "https://pixabay.com/get/g36454324422427fc4eadb3c96409183eb7ab397c73b51683c3a93c3b33dc01433b62f91f672ce835a93f5d985965737ba48f10e4b44c23eb295eef9d64ef11f1_1280.jpg",
+      "https://pixabay.com/get/g5b625b7f4336f17c647f3c67a36db449ce0926bc5e1bfa2a98bd53c3ed9ffca581ab5663ec1c71d254f5ff0bc70899237ad791f784ec87d9994d6c8cae7dde36_1280.jpg",
+      "https://pixabay.com/get/g63e5858d4c8d17ace163471c5b7eb43762101257deb2b5246fd64c3385d4fd6cbe46015e0a80dc84403e87f6a6dc580b3951ceee615da17076b616b0820fc250_1280.jpg",
+      "https://pixabay.com/get/g43bb5fdfa644501fb1787b4711613d91760af398337e719d28be3c0c02131fe77756eb006bbab1751a71c7a97148ad19_1280.jpg",
+      "https://pixabay.com/get/g94e47ed15767d909e1772fa4d139180f8a5c8ec300feff0cf0a0664c837ee57db5ae7d9852be1b276ef72e6c674d11d72d04b5c19d3bdbf63ef890ac8aee0f4b_1280.jpg",
+      "https://pixabay.com/get/gcfd56a3b3829d6a6a22350f60f62e4c8e190cd054eb9f02a2c2fdc9b774895c047f68ec1ef8ff0ebb23e44fe7c171eb0345501189d9f186f60d4742bd5e548ab_1280.jpg",
+      "https://pixabay.com/get/g1156c3ce349be44dbda158ee18db3fd6fca78054e8d4dd333a1901d53183812ee72552a8466188fdc3904a35587a002a04a1cc96c28daf7f413009088917a3e4_1280.jpg"
+    ],
+    "script_en": "",
+    "script_ar": "ننتقل إلى الولايات المتحدة حيث أفادت BBC News بأن وزارة الخارجية الأمريكية أعلنت عن خطة لبيع أسلحة بقيمة مليارات الدولارات إلى عدد من الحلفاء، الأمر الذي أثار غضب ديمقراطي بارز. وقد جاءت هذه الخطوة في وقت تستمر فيه التطورات الدبلوماسية والعسكرية في التأثير على السياسة الخارجية الأمريكية في مناطق مختلفة من العالم. ويعتبر هذا القرار حيوياً لأنه يعكس حجم الدعم العسكري المستمر ويؤثر بشكل مباشر على التوازنات الإستراتيجية في الشرق الأوسط ومناطق أخرى.\n\nوفي اليابان، ذكرت BBC News أن الحكومة وافقت على تعزيز كبير في الإنفاق الدفاعي استجابة لشحنات وشعور قوي بالأزمة تجاه التحديات الإستراتيجية التي تفرضها الصين. وقد وصفت خطة الدفاع الصينية بأنها أكبر تحد إسترايتجي لطوكيو، مما دفع بكين بدورها إلى اتهام اليابان بتهديد السلام الإقليمي والاستقرار في المنطقة. ويحظى هذا التطور بأهمية بالغة لأنه يغير المشهد الأمني في شرق آسيا ويزيد من حدة التنافس العسكري والاقتصادي بين القوى الكبرى في القارة.\n\nأما في ألمانيا، فقد أشارت BBC News إلى أن اثنتين عشرة ولاية من أصل ست عشرة ولاية ألمانية قد دعمن خطوة لتشكيل لجنة تهدف إلى تقييم ما إذا كان حظر حزب AfD اليميني المتطرف ممكناً بموجب الدستور. وتأتي هذه الخطوة السياسية في وقت تواجه فيه الأحزاب التقليدية ضغوطاً متزايدة بسبب صعود التيارات اليمينية المتطرفة في البلاد. وتكتسب هذه القضية أهمية خاصة لأنها تمس أساسيات الديمقراطية الدستورية وتستطيع تغيير خارطة السياسة الداخلية في أكبر اقتصاد أوروبي.\n\nوفي المملكة المتحدة، أفادت قناة France 24 بأن القضاء البريطاني أصدر حكماً بالسجن المؤبد دون إطلاق سراح مبكر بحق رجل بريطاني أدانته المحكمة باغتصاب زوجته فاقدة الوعي ودعوة غرباء لعلاقات جنسية مسيئة. وقد استحضب هذا الملف أصداء قضية مشابهة شهدتها فرنسا سابقاً، مما سلط الضوء على قضية العنف الأسري والجرائم المرتبطة به. وتبرز أهمية هذا الحكم في تأكيد صرامة القضاء البريطاني في مواجهة الجرائم الجنسية وحماية الضحايا من الانتهاكات الخطيرة.\n\nوفي الصين، ذكرت BBC News أن السلطات الأمنية احتجزت ستين شخصاً على خلفية فضيحة تجارية تتعلق ببيع خنازير مريضة ونافقة لمخازن الذبح بأسعار مخفضة، وذلك بعد تحقيق صحفي محلي كشف تفاصيل القضية. وأثارت هذه الحادثة قلقاً واسع النطاق بشأن سلامة الغذاء ورقابة الأسواق في البلاد. وتكمن أهمية هذا الخبر في تأثيره المباشر على معايير الصحة العامة والرقابة الحكومية على قطاع الصناعات الغذائية في ثاني أكبر اقتصاد في العالم."
   }
 ]
