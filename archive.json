@@ -1,20 +1,5 @@
 [
   {
-    "time": "2026-11-16T17:18:17+00:00",
-    "title": "حلفاء إسرائيل يطالبون بفتح معابر غزة والمعارضة تسعى للإطاحة بنتنياهو",
-    "title_en": "Western Allies Demand Gaza Aid Clearance as Israeli Opposition Moves to Oust Netanyahu",
-    "youtube_id": "08ysM5ooci8",
-    "language": "ar",
-    "model": "gemini-3.6-flash",
-    "sources": [
-      "BBC News",
-      "Al Jazeera",
-      "The Guardian"
-    ],
-    "script_en": "International diplomatic demands and domestic political opposition are converging on Israeli Prime Minister Benjamin Netanyahu as key Western nations call for an immediate end to restrictions on humanitarian aid entering Gaza.\n\nA major coalition of Western nations consisting of the United Kingdom, Australia, Canada, and Italy has officially called on Israel to permit rapid humanitarian access into the Gaza Strip. In a joint declaration, officials from these four allied countries stated that Israeli authorities are holding back vital emergency supplies at the borders. Among the specific essential items reported to be held back by authorities are one hundred and fifty thousand tents intended to provide critical shelter.\n\nThe joint call from the United Kingdom, Australia, Canada, and Italy underscores mounting international concern over stalled relief shipments at border checkpoints. The four governments insist that Israeli authorities must allow these vital supplies, including the massive shipment of tents, to pass through the borders without further delay.\n\nAt the same time, internal political pressure against the Israeli government is mounting within Jerusalem. Israeli opposition leader Gadi Eisenkot appears to be actively pushing to oust Benjamin Netanyahu as Prime Minister. This political maneuver by Eisenkot marks a high-stakes effort within the domestic political arena to remove Netanyahu from leadership.\n\nOn the ground, military operations and security measures continue to generate live news coverage. Israeli forces demolished the homes of two Palestinian prisoners. The demolition operations took place while Al Jazeera reporter Nida Ibrahim was on the ground reporting, bringing real-time visual attention to the home destructions.\n\nThe humanitarian focus near the border has also drawn prominent international visitors from outside government circles. Seven-time Formula One world champion Lewis Hamilton visited Egypt's Rafah border crossing with the Gaza Strip. During his visit to the border region, the British racing driver toured the surrounding border facilities and inspected logistics warehouses managed by the Egyptian Red Crescent, while also meeting directly with organizations involved in sending humanitarian aid to the territory.\n\nThese combined developments highlight a moment of simultaneous external diplomatic demand and internal political conflict surrounding the Israeli administration. While the United Kingdom, Australia, Canada, and Italy press for rapid border access for essential humanitarian goods, opposition leader Gadi Eisenkot is focused on challenging Prime Minister Benjamin Netanyahu's control of the government.\n\nAs Western allies insist on immediate humanitarian access to Gaza and domestic rivals push to oust Prime Minister Benjamin Netanyahu, the Israeli government finds itself facing dual challenges on both the international stage and the domestic political front.",
-    "script_ar": "تتوافق الضغوط الدبلوماسية الدولية والمعارضة السياسية الداخلية ضد رئيس الوزراء الإسرائيلي بنيامين نتنياهو مع مطالبة دول غربية رئيسية بالسماح الفوري بدخول المساعدات الإنسانية إلى قطاع غزة.\n\nدعت مجموعة من الدول الغربية تضم المملكة المتحدة وأستراليا وكندا وإيطاليا رسمياً إسرائيل إلى السماح بدخول المساعدات الإنسانية بشكل سريع إلى قطاع غزة. وأفاد بيان مشترك من الدول الأربع بأن السلطات الإسرائيلية تحتجز إمدادات حيوية عند الحدود، مشيرة إلى أن من بين هذه المواد المحتجزة نحو مئة وخمسين ألف خيمة مخصصة لإيواء النازحين.\n\nوتؤكد هذه الدعوة المشتركة من المملكة المتحدة وأستراليا وكندا وإيطاليا على القلق الدولي المتزايد بشأن تأخر وصول مواد الإغاثة. وتطالب الحكومات الأربع السلطات الإسرائيلية بعدم عرقلة الشحنات الحيوية عند المعابر الحدودية والإسراع في إدخال الخيام والإمدادات الضرورية.\n\nوفي الوقت نفسه، تتصاعد الضغوط السياسية الداخلية على الحكومة الإسرائيلية، حيث يبدو أن زعيم المعارضة الإسرائيلي غادي آيزنكوت يدفع باتجاه إقالة بنيامين نتنياهو من منصبه كرئيس للوزراء. وتمثل هذه التحركات التي يقودها آيزنكوت محاولة سياسية بارزة للإطاحة بنتنياهو من قيادة الحكومة.\n\nوعلى الأرض، تواصلت الإجراءات الميدانية حيث قامت القوات الإسرائيلية بهدم منزلي أسيرين فلسطينيين. وجرت عمليات الهدم أثناء قيام مراسلة قناة الجزيرة نداء إبراهيم بالتغطية الإخبارية المباشرة من موقع الحدث.\n\nكما جذب الوضع الإنساني عند الحدود اهتمام شخصيات عالمية بارزة، حيث زار بطل العالم لسباقات فورمولا 1 سبع مرات لويس هاميلتون معبر رفح الحدودي من الجانب المصري مع قطاع غزة. وخلال زيارته للمنطقة الحدودية، قام السائق البريطاني بجولة في المستودعات اللوجستية التي تديرها جمعية الهلال الأحمر المصري، والتقى بممثلي المنظمات التابعة للهيئات الإنسانية التي تعمل على إرسال المساعدات إلى القطاع.\n\nوتعكس هذه التطورات المتزامنة حجم الضغوط الخارجية والداخلية المتزايدة على الإدارة الإسرائيلية، فبينما تضغط المملكة المتحدة وأستراليا وكندا وإيطاليا لفتح المعابر أمام المساعدات، يسعى زعيم المعارضة غادي آيزنكوت لتغيير القيادة السياسية في القدس.\n\nومع تصاعد المطالب الغربية بإدخال شحنات الخيام والمساعدات الإغاثية إلى غزة وتحرك المعارضة الداخلية للإطاحة ببنيامين نتنياهو، تواجه الحكومة الإسرائيلية تحديات متزايدة على الصعيدين الدولي والمحلي."
-  },
-  {
     "time": "2026-11-16T17:45:04+00:00",
     "title": "السيناتور كريس فان هولين يتحدى تشاك شومر على قيادة مجلس الشيوخ",
     "title_en": "US Senator Chris Van Hollen Challenges Chuck Schumer for Senate Majority Leader",
@@ -6133,5 +6118,39 @@
     ],
     "script_en": "",
     "script_ar": "ننتقل إلى لبنان حيث وصل الرئيس الفرنسي إيمانويل ماكرون، الاثنين، في زيارة تشمل تفقد الكتيبة الفرنسية العاملة ضمن قوة الأمم المتحدة المؤقتة في لبنان اليونيفيل، وإجراء مباحثات مع الرئيس اللبناني جوزاف عون، على وقع توتر سياسي متصاعد وتظاهرات حاشدة لأنصار حزب الله في العاصمة بيروت احتجاجا على الأوضاع السياسية وأزمة مرفأ بيروت. وأفادت وكالة فرانس برس ووكالة بي بي سي نيوز أن أكثر من مئة وخمسين ألف شخص شاركوا في الاحتجاجات الشعبية، وسط إجراءات أمنية مشددة واستمرار تداعيات المواجهة المستمرة بين القوى السياسية والدولة اللبنانية. وتكتسب هذه التطورات أهمية بالغة لأنها تلقي بظلال ثقيلة على الاستقرار الداخلي وتعكس حجم التحديات الأمنية والسياسية الهائلة التي تواجهها المؤسسات الرسمية في هذه المرحلة الحركة من تاريخ البلاد الحديث.\n\nننتقل إلى غزة حيث أجرى وزير الخارجية الفرنسي جان نويل بارو، الاثنين، زيارة لفترة وجيزة إلى قطاع غزة لإيصال مساعدات إنسانية، في أول خطوة من نوعها لمسؤول في هذا المنصب منذ اندلاع الحرب، حسبما أفادت وكالة فرانس برس وهيئة الإذاعة البريطانية بي بي سي. وقال الوزير الفرنسي إن هذه المرة الأولى منذ ثلاث سنوات التي يرفع فيها الحصار الذي فرضته حكومة إسرائيل، داعياً إلى عدم إغلاق القطاع مجدداً أمام المساعدات والصحافيين والدبلوماسيين، فيما تتواصل الغارات الإسرائيلية على القطاع. وتأتي هذه الخطوة الدبلوماسية في توقيت حساس للغاية وسط مساع إقليمية ودولية متواصلة لتخفيف حدة الأزمة الإنسانية الكارثية المستمرة في القطاع منذ فترة طويلة.\n\nننتقل إلى مضيق هرمز حيث أفادت هيئة عمليات التجارة البحرية البريطانية ووسائل إعلام رسمية بتعرض ناقلة نفط وسفينة لنقل البضائع السائبة لمقذوفين مجهولين أثناء عبورهما مضيق هرمز، ما أدى إلى اندلاع حرائق على متنيهما. وأكدت الهيئة إخماد الحريق على الناقلة، ودعت السفن التجارية إلى توخي الحذر الشديد أثناء عبور المنطقة الحيوية، بينما شهدت أسعار النفط العالمية ارتفاعاً ملحوظاً وسط مخاوف متزايدة بشأن اضطراب الإمدادات مع تصاعد الهجمات على السفن ومنشآت الطاقة في الشرق الأوسط. ويُعد هذا الحادث البحري تطوراً أمنياً خطيراً يهدد حرية الملاحة الدولية في أحد أهم الممرات المائية وأكثرها حساسية لتجارة الطاقة العالمية.\n\nننتقل إلى العراق حيث أجرى رئيس الوزراء العراقي علي الزيدي، الاثنين، تغييرات في عدد من المناصب العسكرية العليا بوزارة الدفاع، شملت تعيين قائد جديد للقوات البرية ومديراً جديداً للاستخبارات العسكرية، وفقاً لما ذكرته شبكة سكاي نيوز عربية. تأتي هذه التعيينات في وقت تواصل فيه الحكومة جهودها الحثيثة لبسط سلطة الدولة وتعزيز سيادة القانون ومواجهة التحديات الأمنية المستمرة في مختلف أنحاء البلاد. وتحظى هذه الخطوات العسكرية بأهمية بالغة لكونها ترتبط ارتباطاً وثيقاً بجهود الاستقرار الداخلي وضبط الأوضاع الأمنية في البلاد.\n\nننتقل إلى المغرب حيث أعلنت السلطات الإسرائيلية، الاثنين، تعيين مئير كوهين سفيراً لها لدى المملكة، ليكون أول سفير إسرائيلي رسمي في الرباط، وذلك بعد أسبوع واحد فقط من قيام المملكة بتعيين زينب بنتحيلة سفيرة لها لدى تل أبيب. وأفادت وكالة فرانس برس ووكالة فرانس برس بالعربية أن هذه الخطوة تأتي في إطار تفعيل اتفاقية تطبيع العلاقات الثنائية التي وُقعت في عام ألفين وعشرين، والتي تضمنت رفع مستوى التمثيل الدبلوماسي بين البلدين من مكتب اتصال إلى سفارة كاملة. وتكتسب هذه الخطوة الدبلوماسية أهمية إستراتيجية كبرى لتعزيز التعاون الثنائي المستمر وتوسيع أطر الشراكة السياسية والاقتصادية بين البلدين في المرحلة المقبلة.\n\nننتقل إلى الأردن حيث أفادت شبكة بي بي سي نيوز بأن السلطات القضائية نفذت أحكام إعدام بحق تسعة مدانين، بينهم ثلاثة متورطون في حادثة الهجوم الدموي على إحدى الكنائس، إلى جانب ستة آخرين أدينوا بجرائم إرهابية مختلفة. وتُعد هذه العملية أكبر عملية إعدام جماعي تنفذها المملكة الأردنية الهاشمية في غضون نحو عقد من الزمن، وسط متابعة إعلامية وقانونية واسعة النطاق من قبل المنظمات الحقوقية والجهات المحلية والدولية. وتكتسب هذه القضية أهمية قانونية وأمنية كبيرة نظراً لحساسيتها القصوى وتأثيرها المباشر على ملف الأمن القومي وسيادة القضاء الأردني في ردع الجرائم الجسيمة."
+  },
+  {
+    "time": "2026-12-21T15:52:43+00:00",
+    "kind": "reel",
+    "title": "صدام حفتر يتولى قيادة الجيش الوطني الليبي خلفا لوالده",
+    "title_en": "Saddam Haftar takes over from his father as head of eastern Libya's military",
+    "stories_en": [
+      "Saddam Haftar takes over from his father as head of eastern Libya's military",
+      "US soldier found guilty of wire fraud in $400,000 bet on Maduro's removal"
+    ],
+    "youtube_id": null,
+    "language": "ar",
+    "mode": "mix",
+    "model": "gemini-3.5-flash-lite",
+    "sources": [
+      "France 24",
+      "Sky News Arabia",
+      "BBC Arabic",
+      "BBC News"
+    ],
+    "images": [
+      "Επίσκεψη ΥΠΕΞ Ν. Δένδια στη Βεγγάζη - συνάντηση με Στρατάρχη Χαφτάρ - 52506020580.jpg",
+      "Ударный китайский БПЛА Wing Loong II - МАКС-2017 02.jpg",
+      "https://pixabay.com/get/g3ada4b0b3d463104a2ee9117439a2ed954b9ae7153c133e38726eb4deeed56dc9036043e683ae808fe19a4afe27112cc2c1ffa330816d5b50e5aa2947968507c_1280.jpg",
+      "https://pixabay.com/get/g92b495f68087914f95d028224763ae5b316729cd1c30279cb46845ffaddd9d902968965e67f93e5517ffbe262d02022488409b11ab2d51517530740f8f0cc37b_1280.jpg",
+      "https://pixabay.com/get/g057350ee460f2e978aae67dca8775768e339a76f8c74f821388b16b8b386190119e89b5303969a4ad87db7c458b16838ee7340b1b5c81127ea551d310d13c323_1280.jpg",
+      "https://pixabay.com/get/g16c2a0bdeab57bf4a562f97c0b01974e339fcf4ec762ccd7f2454738db3c8aa3ed5c5b5327d6abcfd66115072af9c9e0df40f010e0da53fcdfc7786060479b14_1280.jpg",
+      "https://pixabay.com/get/g401a69293d8ba2949d4fc2351f7b1c10d4225d680f40f4e1cfa29fb60eb12d42594c61e2858f91469e0ea7267766a8d26a9e7aaf01baa16c6d6b50c4790f5e38_1280.jpg",
+      "https://pixabay.com/get/gabf6273bec0cc62b385ee2b7943713201d055aa6b2997e958521fe9a8e16e64ec381e938a92cf41ceafed6dd0fa7ec8a86fb79a34afbae0eecf2aec14ad6bcea_1280.jpg",
+      "https://pixabay.com/get/gce4eabd72f5f816a82dc51848aea474ea4d28f23727d3fa16f998bb46c76c6403a2a5c2e1af37835aa0f08bef1763084db4e5333ddad2735fbeaacdf735d3a3e_1280.jpg",
+      "https://pixabay.com/get/ga37b9637ff7ecce6ce37f0704eccd46498bfc17f3291cc1f41624f8d90bd019bae104aa2841de3f948d5200afb7625194afa8fd9e3b444d9e4562bca8c11caa7_1280.jpg"
+    ],
+    "script_en": "",
+    "script_ar": ""
   }
 ]
