@@ -5903,5 +5903,37 @@
     ],
     "script_en": "",
     "script_ar": ""
+  },
+  {
+    "time": "2026-12-21T08:51:22+00:00",
+    "kind": "reel",
+    "title": "ماكرون يزور الجنود الفرنسيين في اليونيفيل بلبنان",
+    "title_en": "Macron expected to visit French UN peacekeepers in Lebanon",
+    "stories_en": [
+      "Macron expected to visit French UN peacekeepers in Lebanon",
+      "At least 15 migrants dead as dinghy hits rocks off Italian island"
+    ],
+    "youtube_id": null,
+    "language": "ar",
+    "mode": "mix",
+    "model": "gemini-3.5-flash-lite",
+    "sources": [
+      "France 24",
+      "BBC News"
+    ],
+    "images": [
+      "French Election- Celebrations at The Louvre, Paris (33707026433).jpg",
+      "Macron Draghi Quirinale 2021.jpg",
+      "Sisu XA-180.jpg",
+      "FMR Fiji.jpg",
+      "Byblos Libanon 2003.JPG",
+      "https://pixabay.com/get/gdc7a2b806038c2256b3836c02960c51b2f51a27574433aefd336d3a0e205ab93bca658b0f6c73c92e0f4a4aaea857ebd3506f3755d335055b29049439a7fc96f_1280.jpg",
+      "https://pixabay.com/get/g123ea51fb68731a328a41f2361e1077d4617a543d56fca1f5b91b44bc03e23dca822b88d43e27e9c57e31919b0e89af3e28c2431eac8a4454e183d572e5b777b_1280.jpg",
+      "https://pixabay.com/get/ga1b5249b4a05c1473e9acb9fd7b3275fb2aa7f557e0f2377b2e36e4d54b24754bdde5b0180598321953d11ee554bcbec77a2f4b421ffefdef9b5376625cfe35d_1280.jpg",
+      "https://pixabay.com/get/g81659d3cef09f3285871d80833bcb68f4c6bf9287c74d4760340ff3aa7e2bcda9f49f6c374cfdcffec53fdb779cc526d558ab9b39c671171847e4536ad744199_1280.jpg",
+      "https://pixabay.com/get/g58251e4f9993ed30717586c8c9d92e8d09917e878885cbff3765902882e3903989f8bd3d5e39dd33dcf109e68f1920eb8aab83337ed146de59dcf2fb4437906e_1280.jpg"
+    ],
+    "script_en": "",
+    "script_ar": ""
   }
 ]
