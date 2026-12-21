@@ -1,19 +1,5 @@
 [
   {
-    "time": "2026-11-16T17:07:04+00:00",
-    "title": "خمس دول أوروبية تعلن عن مركز لترحيل المهاجرين في رواندا",
-    "title_en": "Five EU Countries Announce Migrant Deportation Centre in Rwanda",
-    "youtube_id": "HwNV-oBYugw",
-    "language": "ar",
-    "model": "gemini-3.5-flash-lite",
-    "sources": [
-      "BBC News",
-      "The Guardian"
-    ],
-    "script_en": "Five European Union member states have announced plans to set up an offshore return hub in Rwanda for failed asylum seekers. According to reports from the BBC and The Guardian, Germany, Denmark, Austria, Greece, and the Netherlands have joined together to establish this pilot scheme. The initiative is aimed at people who have no legal right to stay in Europe. However, the policy has already drawn strong criticism, with opponents describing the plan as a grave moral failing. Furthermore, the newly announced scheme is widely expected to face legal challenges as the participating governments move forward with their deportation proposals. Proponents of the project argue that the return hub will help manage irregular migration flows, while human rights advocates and critics maintain their opposition to processing asylum claims outside of European territory. As the pilot scheme develops, the governments of Germany, Denmark, Austria, Greece, and the Netherlands will likely need to navigate various legal and logistical hurdles in both Europe and Rwanda to implement the policy. This coordinated effort marks a notable development in the European Union's ongoing discussions surrounding border management and asylum seeker policies. The debate over offshore processing continues to be a central topic among European nations seeking alternative approaches to handling migration and deportations. We will continue to follow this developing story as further details emerge regarding the implementation timeline and the specific legal challenges expected in the coming months.",
-    "script_ar": "أعلنت خمس دول أعضاء في الاتحاد الأوروبي عن خطط لإنشاء مركز إرجاع خارجي في رواندا للمطالبين باللجوء الذين رفضت طلباتهم. ووفقاً لتقارير إعلامية، انضمت ألمانيا والدنمارك والنمسا اليونان وهولندا معاً لإنشاء هذا المشروع التجريبي. تهدف المبادرة إلى التعامل مع الأشخاص الذين ليس لديهم حق قانوني في البقاء في أوروبا. ومع ذلك، واجهت السياسة انتقادات شديدة بالفعل، حيث وصف المعارضون الخطة بأنها فشل أخلاقي خطير. علاوة على ذلك، من المتوقع على نطاق واسع أن تواجه المخططات المعلنة حديثاً تحديات قانونية بينما تمضي الحكومات المشاركة قدماً في مقترحات الترحيل الخاصة بها. يجادل مؤيدو المشروع بأن مركز الإرجاع سيساعد في إدارة تدفقات الهجرة غير النظامية، بينما يواصل مدافعو حقوق الإنسان والمنتقدون معارضتهم لمعالجة طلبات اللجوء خارج الأراضي الأوروبية. ومع تطور المشروع التجريبي، سيتعين على حكومات ألمانيا والدنمارك والنمسا اليونان وهولندا على الأرجح التعامل مع عقبات قانونية ولوجستية مختلفة في كل من أوروبا ورواندا لتنفيذ السياسة. ويمثل هذا الجهد المنسق تطوراً ملحوظاً في المناقشات المستمرة للاتحاد الأوروبي حول إدارة الحدود وسياسات طالبي اللجوء. ولا يزال النقاش الدائر حول المعالجة الخارجية موضوعاً مركزياً بين الدول الأوروبية التي تبحث عن نهج بديلة للتعامل مع الهجرة والترحيل. سنواصل متابعة هذه القصة المتطورة مع ظهور مزيد من التفاصيل المتعلقة بجدول التنفيذ والتحديات القانونية المحددة المتوقعة في الأشهر المقبلة."
-  },
-  {
     "time": "2026-11-16T17:18:17+00:00",
     "title": "حلفاء إسرائيل يطالبون بفتح معابر غزة والمعارضة تسعى للإطاحة بنتنياهو",
     "title_en": "Western Allies Demand Gaza Aid Clearance as Israeli Opposition Moves to Oust Netanyahu",
@@ -6083,5 +6069,69 @@
     ],
     "script_en": "",
     "script_ar": "ننتقل إلى لبنان حيث أفادت مصادر إعلامية بحسب France 24 بأن الرئيس الفرنسي Emmanuel Macron يتوجه إلى لبنان لتفقد الجنود الفرنسيين العاملين ضمن قوة الأمم المتحدة المؤقتة في لبنان يونيفيل ومشاركتهم العشاء قبيل احتفالات عيد الميلاد. وتأتي هذه الزيارة التي لم تُؤكد رسمياً في ظل تصاعد التوتر وبعد تحركات إقليمية ودولية مكثفة في المنطقة. ويُعتبر هذا التحرك الدبلوماسي والعسكري بالغ الأهمية لمتابعة الاستقرار الميداني على الأرض والحد من أي تصعيد عسكري إضافي قد تهدد أمن واستقرار المنطقة برمتها في ظل الظروف الراهنة.\n\nوفي لبنان أيضاً، ذكرت BBC News أن أكثر من مئة وخمسين ألفاً من أنصار حزب الله شاركوا في تظاهرة حاشدة بوسط بيروت، بحسب وكالة فرانس برس نقلاً عن مصدر أمني. وتأتي هذه الاحتجاجات وسط أسوأ مواجهة مع الدولة اللبنانية منذ نحو عقدين من الزمن، في ظل توترات سياسية متصاعدة وحالة ترقب شديدة تسود الأوساط الرسمية والشعبية. وتكتسب هذه التطورات أهمية بالغة لكونها تعكس عمق الأزمات الداخلية المستمرة وتأثيرها المباشر على مستقبل الاستقرار السياسي والأمني في العاصمة اللبنانية.\n\nونبقى في لبنان، حيث أفادت France 24 بأن السلطات القضائية واللبنانية أوقفت أربعة مسؤولين كبار بينهم قائد الجيش السابق General Jean Kahwaji ومدير المخابرات السابق كميل ضاهر بأمر من المحقق العدلي طارق بيطار على خلفية انفجار مرفأ بيروت الذي وقع في الرابع من آب عام الفين وعشرين وأسفر عن مقتل أكثر من مئتين وعشرين شخصاً دون أن يتم معاقبة أي أحد حتى الآن. وتُعد هذه التوقيفات تطوراً قضائياً أساسياً يسعى لتحقيق العدالة ومحاسبة المسؤولين عن واحدة من أكبر الكوارث التي ضربت البلاد.\n\nوننتقل إلى الأراضي الفلسطينية، حيث ذكرت شبكة Al Jazeera أن وزير الخارجية الفرنسي Jean-Noël Barrot دخل قطاع غزة لفترة وجيزة لإيصال مساعدات إنسانية، في أول زيارة من نوعها لمسؤول بهذا المنصب منذ اندلاع الحرب، وذلك في أعقاب تشكيل حكومة جديدة في Israel. وطالب الوزير الفرنسي إسرائيل برفع الحصار وعدم إغلاق القطاع مجدداً أمام المساعدات والصحافيين والدبلوماسيين، منتقداً في الوقت ذاته خيارات الحكومة السابقة برئاسة Benjamin Netanyahu. وتكتسب هذه الزيارة رمزية إنسانية ودبلوماسية كبرى لتسليط الضوء على الأوضاع الإنسانية المتدهورة في القطاع.\n\nوفي الأردن، أوردت France 24 أن السلطات الأردنية نفذت حكم الإعدام شنقاً بحق تسعة أشخاص أُدينوا بجرائم إرهابية، من بينهم ثلاثة مسؤولين عن هجوم وقع في شهر تشرين الأول على كنيسة أرثوذكسية أودى بحياة عشرة أشخاص وإصابة خمسة وعشرين آخرين. وتُعد هذه العملية أكبر عملية إعدام جماعي تشهدها البلاد منذ نحو عقد من الزمن، وسط اهتمام إعلامي وحقوقي واسع النطاق. وتأتي هذه الخطوة القضائية الصارمة في إطار الجهود الرسمية لمواجهة التهديدات الأمنية وحماية الاستقرار الداخلي في المملكة.\n\nونختتم نشرتنا من الإمارات، حيث أفادت BBC News بمقتل اثني عشر شخصاً جراء اصطدام شاحنة بحافلة على طريق سريع في إمارة الشارقة. ويُعد هذا الحادث المروري هو الثالث من نوعه الذي ينتج عنه خسائر بشرية متعددة في دولة الإمارات العربية المتحدة خلال مدة لا تتجاوز ستة أسابيع. وتثير هذه الحوادث المتكررة قلقاً متزايداً بشأن السلامة المرورية على الطرق السريعة، مما يفرض ضرورة اتخاذ إجراءات صارمة لتعزيز تدابير الأمان وحماية أرواح المستخدمين."
+  },
+  {
+    "time": "2026-12-21T14:25:01+00:00",
+    "kind": "full",
+    "title": "ماكرون في بيروت، وزير الخارجية الفرنسي بغزة واستهداف سفن بمضيق هرمز",
+    "title_en": "Middle East News Bulletin on Regional Security and Diplomatic Developments",
+    "stories_en": [
+      "French President Macron arrives in Lebanon amid political tensions",
+      "French Foreign Minister Barrot briefly enters Gaza to deliver aid",
+      "Two ships targeted by unknown projectiles in the Strait of Hormuz",
+      "Iraq implements major changes in senior military leadership",
+      "Israel names first-ever ambassador to Morocco",
+      "Jordan carries out mass execution of nine men over terrorism and church shooting",
+      "French President Macron visits Lebanon amid political crisis",
+      "US State Department announces massive arms sale to four allies"
+    ],
+    "youtube_id": "wQ1O67blhH0",
+    "language": "ar",
+    "mode": "me",
+    "model": "gemini-3.5-flash-lite",
+    "sources": [
+      "Sky News Arabia",
+      "BBC News",
+      "France 24",
+      "BBC Arabic",
+      "France 24 Arabic"
+    ],
+    "images": [
+      "Panorama of Rawshe (8232500618).jpg",
+      "Canaanean Blade.jpg",
+      "https://pixabay.com/get/g778fee6f1e68ae6983a84c10d215789c1124a5e41c136328e96eb813734a48a633105fb55ad14d3c0cffd74feb39f7c0e06e617fb71862235903077af9812205_1280.jpg",
+      "https://pixabay.com/get/g9f9118cfb124c4497275d567ea5eef87cd73a89acacbd631690c5ff15f08925b670b80003117f70a865fecaa53bf7829d6f5e4b9e540828fd95f404325c5a0c3_1280.jpg",
+      "https://pixabay.com/get/g617bb5d56880eae46c4b316b23d1c30c3df38a0c2f98cab2fac0ee5a9e2c9bc07d15bf09e81bd13e91b643d343241e5217ae6ff88c19b54996c07b625930e4d7_1280.jpg",
+      "https://pixabay.com/get/g9bb69e97ab1dc8b36749e54cfb84777918346b8faef6e777bd531bacc3fd82858cd6a8fd3ddf5ccf353aeabca619f6749ec82328e36aecef2b7f51a7e1e1ce2b_1280.jpg",
+      "https://pixabay.com/get/gcd5ac578e6298fc99c4a52fe64b8071ab7dc8797df9e6d75fe3664ca267977cea09aedc944d8c52222cd6314ed84a7fdaad57b0048b21a1cb79d2091c5c01552_1280.jpg",
+      "https://pixabay.com/get/g8630122dce741c6a0a9e6fa60fd6a74b757517ab6b074f8b200cbae528012566068fe4c9245576e4ec863a5ef0e642ac3d369666f24d5d5fae65a88b1360c5ac_1280.jpg",
+      "https://pixabay.com/get/g796da5c968af0e73674f2fd2763b796b4e3ae65434755cfa9e25678fe6593631cd862e5f03efedd2dc27d2efc3187aed6783a95cc132a4369dc2407a568f92a9_1280.jpg",
+      "https://pixabay.com/get/gc1e5006ac3d554ac8f1ba87dde738b8b9743d83dfdbbe696f8afacf8a6551d235974154225af482c9d56b48ce01d15eac0efb58163bf8c1f2ff3cebca9bde914_1280.jpg",
+      "https://pixabay.com/get/g7a1d0fa1ed6f9e300172989e14da93b2aff5cf43be7a2b6bac3a52a6c813a3fed53e95976e92f883e45b96e7894615bd4be2d441636ebd5eca54503f67a69822_1280.jpg",
+      "https://pixabay.com/get/gdb530f1f17d92b5850d1a513c52557ceb4a8ec1e42435c7d9131c153a87f2b0b0d86efe51ab8b480a65196953c7b3bea3428ade3805c10daaf802baf5882f8c2_1280.jpg",
+      "https://pixabay.com/get/g76ae8e48e3d3356648e376fd113a4cb0b2a38691152c884d7fff901f8cbd8ad53ae20d60d29dd2d2631d27125df96684ee037aefe38c8be13e00c7403abf6eb5_1280.jpg",
+      "https://pixabay.com/get/gf7d0808cd88100fe5862f2157b2bc91a264ba5286a8958ad89d69819915051d9cc0b4f1419d050e5cc4f6cffcf6181878c6b9542e7b392afb5b600ff8deb9ad8_1280.jpg",
+      "https://pixabay.com/get/g9b5d720f5d301d8b88ad23f70648243bae808a57004079d91353edfcdadb8fcc890f7bfef7ab45375a413e3748184e41f5a6f637ffe8548e0ef4974331bb3ddf_1280.jpg",
+      "https://pixabay.com/get/g57c4f247c9f9d7002aad07884cfdd7c19b58b06bb5aeede42a435aaeeba17c73811ba71d322ca0f95eeb1127a7a8591a31e20b93afb09b95607034ae82993242_1280.jpg",
+      "https://pixabay.com/get/gd52e7f869f1747527189cf62016defb90e76c4a4568812fcfb3ed9c4fce27ea77c2b528684c71f9ef99896bcacb8f2d4da3fcc5e2470e47eb920a9d9ef68edef_1280.jpg",
+      "https://pixabay.com/get/g1acf246c7fcae5f697205ceaa5f15c58c3fd1ab89abf51ac81b0801f3458235e4bd13d4d86a935be146a5304103eac8c1c511ad94ecc10882158f94f2c5eba42_1280.jpg",
+      "https://pixabay.com/get/g6568eca616aecf269f2481e1b4d492e2dd098638ef263416a0eefdf2267914b58ca736df77bde30bc5288ebdb087b341b5da46a0ca3f1da27e5f15ed2201b294_1280.jpg",
+      "https://pixabay.com/get/ge690e7f6ca83617f6df7e935d5f1ece27be0a6a7174dcd1dbcb6f9b58b34c86f4218918e412e6ee932af517f2d693715587cd89052ad684650198b5ae046dea2_1280.jpg",
+      "https://pixabay.com/get/g026bf7b3a2c8679d2c9da113a7c594f408f6c4173c4fea41bf59f7db3599a466347b539e7c9c626ccd576e84d02cc037cfd280cb2362fd4a9f0d4e2f486417ee_1280.jpg",
+      "https://pixabay.com/get/g28e56ade6c508bbb6327dfbcc82fe280d42ce0c9cb92685fe34c8c9a9d4252a4b618ba879db16793d0c4c0d99ba40773e004bb584a9bd9fd152271772e1493bb_1280.jpg",
+      "https://pixabay.com/get/g43b3dc0bda08f133f4bc06aa09d57b58b197ba668ea6446ed36c62f49eedba6953d4c04c4d269b58e0d314923b8bb3133ced3e903eb09d0a81d271ff993e3dab_1280.jpg",
+      "https://pixabay.com/get/gedb6aba23812099d1a2818a14509a5cddf7d3066747505d9193a4f4b946d714b6497c8733cacb00b985031d0e7a3646119576ae36bbfc568f7e09171ddc64c0b_1280.jpg",
+      "https://pixabay.com/get/g2523a06c6d32d12a171a266e3560eb1b3a49afbc1fdd0ae7c601d5b3197f80b0874bfd2ab1b97438a982f94586f50440816e94ab5089aa00d5b73faae60a78c5_1280.jpg",
+      "https://pixabay.com/get/g10960cb8e8c7b78008cccd89402951980064bdd73031fae5b2d24b71fa66adc17a601e79ae0962ce1773d9385800cd12f93f17ac3bb799a53ea1e19b366cf51f_1280.jpg",
+      "https://pixabay.com/get/g148c9dedc591c43ac9b6f8ab8008e61b6e661bb7329c93f894e107ec86a2e2c68bc7afc0b9cf80341c722d1bc681abf6169bfc918cbaca5df58444fe52130109_1280.jpg",
+      "https://pixabay.com/get/gf0209e0a1cb10825d05079edc4eb75868e50a1eb323c2465c81d49533b1d409731a6500115ad484cb166e8475b2c86eb15fd9584cbf4c6eb4bfd2346739df0e5_1280.jpg",
+      "https://pixabay.com/get/ga78c5444bdee31c1e6cae0f1eaa3148035fd1dd0bfd0626e39614d5aa5fbb5b6935e4a0f9eed6ace42ad6aae6d9917f8beaabb3d6e2a3f2898ba88e71d907c30_1280.jpg",
+      "https://pixabay.com/get/gb6ba3ee72938fe6e8029828fdc583cd3b41a079c8c9810c385968a85a82c7dea79f641b49dab95362910b1ecd2c67ac66a2db0884b4a9703825ead13a118c372_1280.jpg",
+      "https://pixabay.com/get/g18f6d27b82f035baa38c87570dcb277166968206dd32c49ed937a729d05730668c17f6507b4e6b814cc9b48beb45506156a73f31a8b39b005c7e9bbf82a31613_1280.jpg",
+      "https://pixabay.com/get/g994cb45d62c28136bd134969683fc1fa57c5abf899bf32326d4963707790786945f4f5f47277f87bb54e98269006457a725201aa008159bf9a7ce3a7bd04c67c_1280.jpg",
+      "https://pixabay.com/get/g5f83368a8bf1b2320ba2bfcf89fc3f83868175c39ee599c2d5ca36ff1c238af702d6390049602263f1e418b03ef9abd1bdd0686a8ccb63ba1e4cc3cdc949f737_1280.jpg"
+    ],
+    "script_en": "",
+    "script_ar": "ننتقل إلى لبنان حيث وصل الرئيس الفرنسي إيمانويل ماكرون، الاثنين، في زيارة تشمل تفقد الكتيبة الفرنسية العاملة ضمن قوة الأمم المتحدة المؤقتة في لبنان اليونيفيل، وإجراء مباحثات مع الرئيس اللبناني جوزاف عون، على وقع توتر سياسي متصاعد وتظاهرات حاشدة لأنصار حزب الله في العاصمة بيروت احتجاجا على الأوضاع السياسية وأزمة مرفأ بيروت. وأفادت وكالة فرانس برس ووكالة بي بي سي نيوز أن أكثر من مئة وخمسين ألف شخص شاركوا في الاحتجاجات الشعبية، وسط إجراءات أمنية مشددة واستمرار تداعيات المواجهة المستمرة بين القوى السياسية والدولة اللبنانية. وتكتسب هذه التطورات أهمية بالغة لأنها تلقي بظلال ثقيلة على الاستقرار الداخلي وتعكس حجم التحديات الأمنية والسياسية الهائلة التي تواجهها المؤسسات الرسمية في هذه المرحلة الحركة من تاريخ البلاد الحديث.\n\nننتقل إلى غزة حيث أجرى وزير الخارجية الفرنسي جان نويل بارو، الاثنين، زيارة لفترة وجيزة إلى قطاع غزة لإيصال مساعدات إنسانية، في أول خطوة من نوعها لمسؤول في هذا المنصب منذ اندلاع الحرب، حسبما أفادت وكالة فرانس برس وهيئة الإذاعة البريطانية بي بي سي. وقال الوزير الفرنسي إن هذه المرة الأولى منذ ثلاث سنوات التي يرفع فيها الحصار الذي فرضته حكومة إسرائيل، داعياً إلى عدم إغلاق القطاع مجدداً أمام المساعدات والصحافيين والدبلوماسيين، فيما تتواصل الغارات الإسرائيلية على القطاع. وتأتي هذه الخطوة الدبلوماسية في توقيت حساس للغاية وسط مساع إقليمية ودولية متواصلة لتخفيف حدة الأزمة الإنسانية الكارثية المستمرة في القطاع منذ فترة طويلة.\n\nننتقل إلى مضيق هرمز حيث أفادت هيئة عمليات التجارة البحرية البريطانية ووسائل إعلام رسمية بتعرض ناقلة نفط وسفينة لنقل البضائع السائبة لمقذوفين مجهولين أثناء عبورهما مضيق هرمز، ما أدى إلى اندلاع حرائق على متنيهما. وأكدت الهيئة إخماد الحريق على الناقلة، ودعت السفن التجارية إلى توخي الحذر الشديد أثناء عبور المنطقة الحيوية، بينما شهدت أسعار النفط العالمية ارتفاعاً ملحوظاً وسط مخاوف متزايدة بشأن اضطراب الإمدادات مع تصاعد الهجمات على السفن ومنشآت الطاقة في الشرق الأوسط. ويُعد هذا الحادث البحري تطوراً أمنياً خطيراً يهدد حرية الملاحة الدولية في أحد أهم الممرات المائية وأكثرها حساسية لتجارة الطاقة العالمية.\n\nننتقل إلى العراق حيث أجرى رئيس الوزراء العراقي علي الزيدي، الاثنين، تغييرات في عدد من المناصب العسكرية العليا بوزارة الدفاع، شملت تعيين قائد جديد للقوات البرية ومديراً جديداً للاستخبارات العسكرية، وفقاً لما ذكرته شبكة سكاي نيوز عربية. تأتي هذه التعيينات في وقت تواصل فيه الحكومة جهودها الحثيثة لبسط سلطة الدولة وتعزيز سيادة القانون ومواجهة التحديات الأمنية المستمرة في مختلف أنحاء البلاد. وتحظى هذه الخطوات العسكرية بأهمية بالغة لكونها ترتبط ارتباطاً وثيقاً بجهود الاستقرار الداخلي وضبط الأوضاع الأمنية في البلاد.\n\nننتقل إلى المغرب حيث أعلنت السلطات الإسرائيلية، الاثنين، تعيين مئير كوهين سفيراً لها لدى المملكة، ليكون أول سفير إسرائيلي رسمي في الرباط، وذلك بعد أسبوع واحد فقط من قيام المملكة بتعيين زينب بنتحيلة سفيرة لها لدى تل أبيب. وأفادت وكالة فرانس برس ووكالة فرانس برس بالعربية أن هذه الخطوة تأتي في إطار تفعيل اتفاقية تطبيع العلاقات الثنائية التي وُقعت في عام ألفين وعشرين، والتي تضمنت رفع مستوى التمثيل الدبلوماسي بين البلدين من مكتب اتصال إلى سفارة كاملة. وتكتسب هذه الخطوة الدبلوماسية أهمية إستراتيجية كبرى لتعزيز التعاون الثنائي المستمر وتوسيع أطر الشراكة السياسية والاقتصادية بين البلدين في المرحلة المقبلة.\n\nننتقل إلى الأردن حيث أفادت شبكة بي بي سي نيوز بأن السلطات القضائية نفذت أحكام إعدام بحق تسعة مدانين، بينهم ثلاثة متورطون في حادثة الهجوم الدموي على إحدى الكنائس، إلى جانب ستة آخرين أدينوا بجرائم إرهابية مختلفة. وتُعد هذه العملية أكبر عملية إعدام جماعي تنفذها المملكة الأردنية الهاشمية في غضون نحو عقد من الزمن، وسط متابعة إعلامية وقانونية واسعة النطاق من قبل المنظمات الحقوقية والجهات المحلية والدولية. وتكتسب هذه القضية أهمية قانونية وأمنية كبيرة نظراً لحساسيتها القصوى وتأثيرها المباشر على ملف الأمن القومي وسيادة القضاء الأردني في ردع الجرائم الجسيمة."
   }
 ]
