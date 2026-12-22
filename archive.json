@@ -1,26 +1,5 @@
 [
   {
-    "time": "2026-11-17T19:20:44+00:00",
-    "title": "كندا تتجه للصين، تجارة الاتحاد الأوروبي وآسيان، قيود الرقائق الأمريكية، وانتخابات إسبانيا",
-    "title_en": "Global economic shifts and diplomatic tensions dominate today's political landscape across continents",
-    "stories_en": [
-      "Carney looks to China as Trump tariffs squeeze Canada's car industry",
-      "EU and ASEAN pursue deeper trade ties ahead of 2027",
-      "UK sanctions firms over Israeli West Bank settlements",
-      "Mongolian president resigns over corruption allegations"
-    ],
-    "youtube_id": "GJbfKoOyVmo",
-    "language": "ar",
-    "model": "gemini-3.5-flash-lite",
-    "sources": [
-      "BBC News",
-      "Channel News Asia",
-      "DW"
-    ],
-    "script_en": "",
-    "script_ar": "نبدأ جولتنا الإخبارية من الأمريكتين. ذكرت بي بي سي أن رئيس الوزراء الكندي اقترح أن استبدال صانعي السيارات الأمريكيين بنظراء صينيين في كندا قد يكون خياراً لمواجهة ضغوط الرسوم الجمركية التي يفرضها الرئيس الأمريكي دونالد ترامب، رغم أن بعض المحللين يشيرون إلى أن هذه الخطوة لن تكون سهلة التطبيق عملياً. وفي سياق متصل بسياسات التجارة الأمريكية، فرضت واشنطن قيوداً جديدة على صادرات رقائق الذكاء الاصطناعي، وهو ما سيؤثر بشكل كبير على وصول مراكز البيانات حول العالم إلى قوة الحوسبة المتقدمة التي تعتمد عليها الصين بشكل أساسي وفقاً لما أفادت به قناة نيوز آسيا. وتأتي هذه التطورات الاقتصادية المتسارعة في وقت تسعى فيه الدول الكبرى لإعادة رسم خارطة سلاسل الإمداد والتجارة الدولية وسط توترات متصاعدة.\n\nننتقل إلى أوروبا. أفادت شبكة دويتشه فيله بأن الاتحاد الأوروبي ورابطة دول جنوب شرق آسيا يسعيان نحو تعميق الروابط التجارية المشتركة، حيث تقترب عدة اتفاقيات من مراحلها النهائية لتجعل من عام ألفين وسبعة وعشرين محطة بارزة محتملة في هذا المسار. ورغم قرب استكمال هذه الاتفاقيات، فإن المهمة الأصعب تتمثل في ضمان استخدام الشركات لها فعلياً في ظل وجود حواجز غير رسمية تعرقل عملها. وفي شأن انتخابي أوروبي آخر، ذكرت بي بي سي أن الناخبين في إسبانيا سيتوجهون إلى صناديق الاقتراع في التاسع والعشرين من نوفمبر الجاري، وسط ترجيحات بفوز الأحزاب المحافظة واليمين المتطرف بعد حكم قاده الاشتراكيون طيلة ثمانية أعوام. وتكتسب هذه التطورات السياسية والاقتصادية أهمية بالغة لمستقبل الاستقرار والتجارة الإقليمية.\n\nننتقل إلى الشرق الأوسط. ذكرت بي بي سي أن المملكة المتحدة أقدمت على فرض عقوبات على عدد من الشركات بسبب المستوطنات الإسرائيلية في الضفة الغربية، في خطوة تمثل العقوبات الأولى منذ إعلان لندن عن نهج أكثر صرامة تجاه الأنشطة الإسرائيلية في الأراضي المحتلة. وتتزامن هذه الإجراءات الدبلوماسية مع تحذيرات أطلقها دبلوماسيون بريطانيون وحلفاؤهم، بما في ذلك أستراليا وكندا وإيطاليا، حيث دعوا السلطات الإسرائيلية إلى السماح بوصول المساعدات الإنسانية بشكل سريع إلى قطاع غزة، مشيرين إلى احتجاز إمدادات حيوية عند الحدود مثل مئة وخمسين ألف خيمة. وتعكس هذه التحركات الدولية قلقاً متزايداً حيال الأوضاع الإنسانية والسياسية المعقدة في المنطقة.\n\nنختتم جولتنا في آسيا. أعلنت قناة نيوز آسيا أن الرئيس المنغولي قدم استقالته إثر اتهامات وجهها حزب المعارضة الديمقراطي لقيادة حزب الشعب الحاكم بالتورط في الكسب غير المشروع والمحسوبية. وتأتي هذه الاستقالة في وقت تشهد فيه البلاد توترات سياسية داخلية متزايدة تتعلق بالشفافية ومكافحة الفساد في مؤسسات الحكم. وتعتبر هذه التطورات السياسية حاسمة لمستقبل الاستقرار المؤسسي في منغوليا وتأثيرها المحتمل على المشهد السياسي في المنطقة."
-  },
-  {
     "time": "2026-11-17T21:06:05+00:00",
     "title": "تحولات سياسية عالمية: قيود الرقائق الأمريكية، استقالة منغولي، وعقوبات جديدة",
     "title_en": "Global political developments spanning trade curbs, security challenges, and diplomatic summits",
@@ -6394,5 +6373,80 @@
     ],
     "script_en": "",
     "script_ar": ""
+  },
+  {
+    "time": "2026-12-22T12:31:35+00:00",
+    "kind": "full",
+    "title": "ترامب وآيزنكوت، مذكرات توقيف مرفأ بيروت، وضربة العراق",
+    "title_en": "Middle East News Bulletin on Diplomacy and Security Developments",
+    "stories_en": [
+      "Israeli Prime Minister Gadi Eisenkot meets Donald Trump in Florida",
+      "Beirut port blast judge issues new arrest warrants for former officials",
+      "Iran blames United States for drone strike in Iraq",
+      "United States approves potential defense deal for Saudi Arabia",
+      "Iran suffers third national shutdown amid severe gas shortages",
+      "Israeli strikes in Gaza kill seven people including a child",
+      "Gadi Eisenkot meets Donald Trump in Florida",
+      "US Congress passes AI chip export restrictions"
+    ],
+    "youtube_id": "-TwcI5wn7HU",
+    "language": "ar",
+    "mode": "me",
+    "model": "gemini-3.5-flash-lite",
+    "sources": [
+      "BBC News",
+      "France 24",
+      "DW Arabic",
+      "Sky News Arabia",
+      "BBC Arabic",
+      "France 24 Arabic",
+      "Al Jazeera"
+    ],
+    "images": [
+      "2018 Gaza border protest V.jpeg",
+      "DAZ 0246PS (53407829778).jpg",
+      "MaralagoLoC.jpg",
+      "Mar-a-Lago estate gate in Palm Beach, Forida (14606506904).jpg",
+      "https://pixabay.com/get/g34bfe0154f63ba49a6438402eeabf38b9078ac07cee482175618f0001828cb4904e03c2990f47f59b4a849155667c8228a14734832ce26e1ddf60d1af6ed2ebd_1280.jpg",
+      "https://pixabay.com/get/gfe1f039d57c76d156158b72e6a0d0185b37cfbac13552b2dca400b88535ccf101b2d256eec9ce7d023cd4be99ac5812ede718d5f27bfe359050f2eeaf8863385_1280.jpg",
+      "https://pixabay.com/get/g15bad5035e52d049c0d1fa376072412f4d27567d61ec7c96833b8d64497cd2477abf30c945fd940dbfdafc0581ea1a94361e8f6e411b17222fe3d8fc4aaba3d7_1280.jpg",
+      "https://pixabay.com/get/g03002095eae60ad20a459263703d89685a9091583125a8c084f9b209059a6fbed37744c45ea8d1d29a52c1e3021b8cad7b453fc27705405d8c3ea583c07d7fdd_1280.jpg",
+      "https://pixabay.com/get/g89cda9c1b1550a8b5aa6ff8be00ef74ae30ccd622f77a7a84ae8e4a4bcf912fea9b7d1b791d52186bd29e372cd53cfd01e37df7bee117632e64f17e37d997291_1280.jpg",
+      "https://pixabay.com/get/gfc0206dd3531c85115a145f1402bcb77dfaf4372e788f7edbf60828992f243b36ff896c205276e5bb55298a7227ec0926f3d69b14eb26a533800dae80a4158d0_1280.jpg",
+      "https://pixabay.com/get/gc5ccf64da16d67367335af7ecf1263f4af59dd26db56d1bf5ccce5e2ada0e218ff68b5a26fcf9e6c7ff011b3e68c4344d75edf16b5b14e73323617ac1a8ebc18_1280.jpg",
+      "https://pixabay.com/get/g1d1a8f536d20464e3245a71d5f5db0d88b24b5e9465d9ad221946a2fa96cb21724f4b02c9d71155a71001a2dc293a1b91bc5ce81d30a3322562887f126110130_1280.jpg",
+      "https://pixabay.com/get/gbf929453f92824ad1b90fe339e99068e3b5bf384abf2912189544e410166247237efc92f3d9cd0c199aa72715c4b97807c0e01dbc86582f5300733778e3d2f4d_1280.jpg",
+      "https://pixabay.com/get/gdafe36abb3677a41d5cf70594c2028856450f8b98254870bdcb0c35f8a73fefa2cc836bc0b00781b2ac1ac6c48ce99fae1cb33173dc37c230e5896bb3c2ddcf5_1280.jpg",
+      "https://pixabay.com/get/g372a307a3aeca522b9aca0ce7bc64a351fa43fadf24e7bfc41b73309efe7a2f55d2feeea04741cb8ba3c7dcaa64404ce81a001a51084a9dbb69456f75734b822_1280.jpg",
+      "https://pixabay.com/get/g9031422d2464361daa8cd876ded7e73d4003c8eb59d876078fbca03380b1442b435b523b93ee111e0509ded06f482f1a7dcfe6a93048575c1e1651ec2ce0762d_1280.jpg",
+      "https://pixabay.com/get/gd889b53896373311172c1242bff58c0eeb3be46da9ab5f3ecb80539899de19b591548d6e085d1c3297d2c9f958ec4aa0a97b0114665ee8d51d12c29ca61f2bb2_1280.jpg",
+      "https://pixabay.com/get/g9f42e9e9e93bcad884afecf28e091473c8907afe77ecd5833bbbc993c03a6010e1ff2ea0c84ace3667c32a4945d2ec35d2802775045e9586d89a8b25f9d2e7bb_1280.jpg",
+      "https://pixabay.com/get/gc3077af8425fab3e831f955dae3db37eef3451bb21f98fbd686a7a45f720e824d793cef85d966d40b277e8ac51653da2612279b73986926adbe024d14f44b5e4_1280.jpg",
+      "https://pixabay.com/get/g5d21f076e06def818f32b25bbac9b640891d5645ab50a0e7b2513bbb2788fddaf0f9e584964411ed06454fb0b7179d2ee8d55ed0c3bc2e75b6a075d5a531685b_1280.jpg",
+      "https://pixabay.com/get/gafd449c143850e2f7caab2f376be1905640da2d25a3871af0f753b7541aad337dbe9f4d8179d9b4d45d743eb20ecf8bf11aa049e4a60c61b32db28143c61a79d_1280.jpg",
+      "https://pixabay.com/get/g331af8bd21176de5cd86430738c714a1ba469f28b01471493a86422738261be4da3aa9c439e828482571d42802a1a93a_1280.jpg",
+      "https://pixabay.com/get/g3625b91cd31f7a26d543b913afad039669adf9937287069c323656ccc905d310d9226ab8285e3105fe966a2a44b5786a2f251d5663216c4811ed0dff91faf7df_1280.jpg",
+      "https://pixabay.com/get/ge087605f600ea614fbc443def3473f1330696a4a8a41d205c6e7a5a5ff6e8b4115bb386f0ecd63b6920efe32be285b1e1ed7b32e41626556da60b897e6664c91_1280.jpg",
+      "https://pixabay.com/get/g1e229bd77909cbdae8b3085d3380f6f28bb56a27469cde1506711d87061253c770c32e93309eb1d503c8307d01effc2629ae9ac5c7e253fe46621929a049f765_1280.jpg",
+      "https://pixabay.com/get/gd7e292f45058a136ff7ec352d63792a233a2dfb663b065955ab4a019e699ff1f2ec08d95fbb78c944a77fbb880dffd35cb7e3695017c3f3f3d3a8ff5066966ea_1280.jpg",
+      "https://pixabay.com/get/g808d6e14589f31f398e67710a5c197f2ea0db8528557ae67012a5228389b8250572cefc363393138f0e12210540eaa972041a1c1967bb19e34364cfc2e498289_1280.jpg",
+      "https://pixabay.com/get/gf4c5d87c9b94c49329dadc5504eb214366f287dc8129adf77004dedff4e391f2b981a4160df0a7694fae9062ec4a1669edb9fdc51656175bb7ce03ff0bd4234d_1280.jpg",
+      "https://pixabay.com/get/ge2de31c697fb46d29cdfa9cfc2c057556c8418b1c3a6690a910129ce578a0f53e2f945d619be8a89b6ca80f0e269a5b075f1e84f279d50a4f0b5e9d685026dd7_1280.jpg",
+      "https://pixabay.com/get/g1ff0ec745b912d396ed9a76c2905a5d06e4dab22e569361526bd3bde4ebd5a436ce9e519913fe80fcbc7a822218e4a67_1280.jpg",
+      "Gaza_Strip_in_Palestine.svg",
+      "Palestine refugees initially displaced to Beach camp in Gaza board boats to Lebanon or Egypt during the 1948 war..jpg",
+      "Badge_of_the_Israeli_Defense_Forces_2022_version.svg",
+      "NK804186.jpg",
+      "Flickr - Israel Defense Forces - Weapons Found in a Mosque During Cast Lead (2).jpg",
+      "https://pixabay.com/get/ga6609e61620239cba0f1b8def337145612adefa7ef0d156f46b4f1afbd96a9a751ad8835d248dda47a5c56970a32eae2c3ffc0e2d8ec9b5e1604692dbe6ddf17_1280.jpg",
+      "https://pixabay.com/get/gcdd7342c601abaf90ff479f39c654a4f5b26422bc15a566135e564b4482e8a8c331da7e9a5459b6dcfdf4e2d5da91a0e45ffbf67f738ca083832dc31036267f1_1280.jpg",
+      "https://pixabay.com/get/g567b150affbf4fda9e7a7584aca2955ab2165f661e226bc829339b2a53fd21b6ebf2195b2fdd2366a94c65e6490b289eed1c7bc07661c05001f2678e1c8e6a32_1280.jpg",
+      "https://pixabay.com/get/g6b5c1dd12b7417e236d2244615b99a57ccabe6f7e77d4f6e37cf618a89f494ec5ee70738a69d55362f544289fa717cdeb54dd4e0f899daf635d98efe65a132b7_1280.jpg",
+      "https://pixabay.com/get/g327321edb3be7ac64d8b8c276727436474c57902369c77f84e4ef5d4b9ca499d00a2a261d9f01c4bec92fbf0b313acbee28589832fc79e71e43077325676c207_1280.jpg",
+      "https://pixabay.com/get/g87bf3debc1aa640626736a4bef13f77c11cf66b34aa7627022dcbac272ebaab6aa02757135cdd23eb0fe4df8eba2411a15ecdd94283f9ea47420b2abd8e835a5_1280.jpg",
+      "https://pixabay.com/get/gb02a41ea446089ca56b3542a02f514d60b3263d781064c0accc23afaae397cb5a7332ef638d05287689a171a4f39484973253c95eb1faa8c53181d12eebf5f77_1280.jpg"
+    ],
+    "script_en": "",
+    "script_ar": "ننتقل إلى إسرائيل حيث يؤدي رئيس الوزراء الإسرائيلي غادي آيزنكوت أول زيارة له إلى الولايات المتحدة منذ توليه منصبه، حيث التقى بالرئيس دونالد ترامب في فلوريدا. ووفقاً لـ France 24، يسعى الجانبان لتعزيز العلاقات الثنائية وبحث القضايا الإقليمية، بينما صرح آيزنكوت قبل سفره بأن إيران ستكون الموضوع الرئيسي على جدول مباحثات الرجلين. تأتي هذه القمة لتحدد نبرة العلاقات المستقبلية بين البلدين الحليفين في ظل التوترات المتصاعدة بالمنطقة. ويُعتبر هذا اللقاء بالغ الأهمية لكونه يرسم ملامح التنسيق الاستراتيجي الجديد بين تل أبيب واشنطن.\n\nوفي لبنان، أفادت France 24 أن القضاء اللبناني أصدر مذكرات توقيف جديدة في قضية انفجار مرفأ بيروت عام 2020، شملت تسعة مسؤولين عسكريين وأمنيين سابقين بينهم قائد الجيش السابق جان قهوجي. وبحسب Sky News Arabia، هاجم الرئيس اللبناني السابق ميشال عون القرار الاتهامي معتبراً أنه غطى تسوية تقايض على دماء الضحايا، وذلك غداة إحالة ملفه إلى مجلس النواب. تأتي هذه التطورات القضائية وسط تفاقم الأزمات السياسية والأمنية في البلاد ومتابعة دولية مستمرة للتحقيقات. وتكتسب هذه القضية أهمية قصوى لكونها تمثل اختباراً رئيسياً لمدى قدرة القضاء اللبناني على تحقيق العدالة في كارثة أودت بحياة المئات.\n\nوفي العراق، ذكرت Al Jazeera أن طهران اتهمت الولايات المتحدة بالوقوف وراء هجوم بطائرة مسيرة في محافظة ذي قار أسفر عن مقتل ثلاثة مواطنين إيرانيين وقيادي في كتائب حزب الله العراقية ووصفته بالإرهابي. وحسب BBC Arabic، أمر رئيس الوزراء العراقي بفتح تحقيق فوري في الحادث وسط تقارير تؤكد مسؤولية واشنطن عن تنفيذه. تأتي هذه الحادثة لتزيد من تعقيد المشهد الأمني في المنطقة وسط توترات متصاعدة واحتجاجات دبلوماسية متبادلة. وتكتسب هذه التطورات حساسية بالغة نظراً لتداعياتها المحتملة على الاستقرار الأمني الداخلي في العراق وعلاقاته الخارجية.\n\nوفي السعودية، أفادت France 24 Arabic بأن الولايات المتحدة وافقت على صفقة محتملة لبيع المملكة معدات دفاعية وتكنولوجيا أقمار اصطناعية بقيمة اثني عشر مليار دولار، وتشمل تدريب الأفراد وخدمات دعم هندسي ولوجستي. ووفقاً لـ BBC Arabic، يأتي هذا الإعلان في وقت ينفذ فيه التحالف بقيادة السعودية غارات على مواقع لأنصار الله في تعز واعتراض مسيرتين. تسهم هذه الصفقة في تعزيز التعاون الدفاعي بين البلدين في ظل التحديات الأمنية المستمرة بالمنطقة. وتعتبر هذه الخطوة مؤشراً هاماً على عمق الشراكة الاستراتيجية والعسكرية القائمة بين الرياض واشنطن.\n\nوفي إيران، أشارت BBC News إلى أن البلاد استيقظت على وقع ثالث إغلاق وطني خلال شهر واحد فقط، وذلك نتيجة المعاناة من أحد أسوأ نقص في إمدادات الغاز في الذاكرة القريبة. وبحسب BBC Arabic, تأتي هذه الأزمة الضخمة جراء زيادة العقوبات الدولية وتداعيات حرب هذا العام مع الولايات المتحدة وإسرائيل. تلقي هذه الأزمات المتتالية بظلال ثقيلة على الحياة اليومية للمواطنين وتزيد من الضغوط الاقتصادية والاجتماعية على النظام. وتبرز أهمية هذا الحدث في كونه يعكس مدى هشاشة البنية التحتية الاقتصادية والطاقوية في البلاد تحت وطأة الضغوط الخارجية.\n\nوفي الأراضي الفلسطينية، ذكرت BBC News أن ضربات إسرائيلية في قطاع غزة أدت إلى مقتل سبعة أشخاص وفقاً لمسؤولي الصحة المحليين، من بينهم طفل كان يتحصن داخل مبنى تابع لمكتب أممي مغلق. وأعلن الجيش الإسرائيلي بدوره أنه كان يستهدف مقاتلي حماس في تلك الغارات التي جاءت بالتزامن مع تحركات رئيس الوزراء الإسرائيلي الدبلوماسية. تعكس هذه العمليات المستمرة استمرار العمليات العسكرية وتفاقم الوضع الإنساني المتدهور في القطاع. وتكتسب هذه التطورات أهمية بالغة نظراً لتأثيرها المباشر على المدنيين ومسار الجهود الدبلوماسية الإقليمية والدولية."
   }
 ]
