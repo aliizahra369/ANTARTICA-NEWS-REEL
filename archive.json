@@ -1,19 +1,5 @@
 [
   {
-    "time": "2026-11-17T15:05:27+00:00",
-    "title": "بريطانيا تفرض عقوبات على شركات إسرائيلية ومستوطنين بسبب الضفة الغربية",
-    "title_en": "UK Sanctions Eight Israeli Construction Firms and Settler Group Over West Bank Settlements",
-    "youtube_id": "47jrbWERxfs",
-    "language": "ar",
-    "model": "gemini-3.5-flash-lite",
-    "sources": [
-      "Al Jazeera",
-      "BBC News"
-    ],
-    "script_en": "Britain has imposed sanctions on eight Israeli construction firms and a settler group over West Bank settlements, as reported by Al Jazeera. According to the same outlet, the sanctions target organizations involved in West Bank settlement activities and a settler group accused of blocking Gaza aid. Al Jazeera notes that the British foreign secretary has called for protecting the two-state solution amid these measures. Meanwhile, BBC News reports that a seventy-two-year-old Palestinian woman was shot dead by Israeli settlers in the West Bank village of al-Duyuk al-Tahta. Palestinians say there was an attack by settlers in the area, while the Israeli military states that the settlers fired after being attacked according to BBC News. Furthermore, Al Jazeera and BBC News highlight ongoing tensions and measures surrounding the region as international scrutiny over West Bank developments continues to intensify.",
-    "script_ar": "فرضت بريطانيا عقوبات على ثماني شركات إسرائيلية للبناء ومجموعة مستوطنين على خلفية مستوطنات الضفة الغربية، بحسب ما أفادت قناة الجزيرة. ووفقاً للجزيرة نفسها، تستهدف العقوبات منظمات تورطت في أنشطة الاستيطان بالضفة الغربية ومجموعة مستوطنين اتهمت بعرقلة المساعدات الموجهة إلى غزة. وتشير الجزيرة إلى أن وزير الخارجية البريطاني دعا إلى حماية حل الدولتين في ظل هذه الإجراءات. وفي السياق ذاته، ذكرت بي بي سي أن امرأة فلسطينية تبلغ من العمر اثنتين وسبعين سنة رصاصة أسقطتها قتيلة على يد مستوطنين إسرائيليين في قرية الديوك التحتا بالضفة الغربية. ويقول الفلسطينيون إن هجوماً وقع من قبل المستوطنين في المنطقة، بينما تؤكد العسكرية الإسرائيلية أن المستوطنين أطلقوا النار بعد تعرضهم لهجوم، بحسب بي بي سي. علاوة على ذلك، تسلط الجزيرة وبي بي سي الضوء على التوترات والتدابير المستمرة في المنطقة مع استمرار تصاعد التدقيق الدولي بشأن تطورات الضفة الغربية."
-  },
-  {
     "time": "2026-11-17T16:30:14+00:00",
     "title": "إغلاق حدود إستونيا، تفشي الحصبة بآسيا والأمريكتين، استقالة رئيس منغوليا وتقدم الحوثيين",
     "title_en": "Estonia Closes Border, US Loses Measles Status, Mongolia President Resigns, Houthis Advance in Yemen",
@@ -6307,6 +6293,38 @@
       "https://pixabay.com/get/g75fb8239549415e6401f41c06d12ceeb96c1d5c853b9b0de638ee461721e6647f6ffca960e91519596fde5a1335b3fdb33a3181eadef442ffbe8f4a83682009e_1280.jpg",
       "https://pixabay.com/get/ge5dcc761bd158b27a2569b4eb5c995d3dadb68b50bff38f813804044bcd60bcaa48c8afbf69f3f8354666996c14192e86709e4ec2fb5335a8aef13b26a3c5662_1280.jpg",
       "https://pixabay.com/get/g7fa740e609ac190d1fd8b7461b0d95d81a0b1911dd398f13f62b1b6fb238b4de873f0654d9cc4c69b27b465f02d702d3b6d3e07ae946c6f0033844fbbf920df6_1280.jpg"
+    ],
+    "script_en": "",
+    "script_ar": ""
+  },
+  {
+    "time": "2026-12-22T08:51:34+00:00",
+    "kind": "reel",
+    "title": "رئيس الوزراء الإسرائيلي غادي آيزنكوت يلتقي دونالد ترامب في فلوريدا",
+    "title_en": "Israeli Prime Minister Gadi Eisenkot meets Donald Trump in Florida",
+    "stories_en": [
+      "Israeli Prime Minister Gadi Eisenkot meets Donald Trump in Florida",
+      "US Congress passes AI chip export restrictions following Nvidia scandal"
+    ],
+    "youtube_id": null,
+    "language": "ar",
+    "mode": "mix",
+    "model": "gemini-3.5-flash-lite",
+    "sources": [
+      "France 24 Arabic",
+      "BBC News"
+    ],
+    "images": [
+      "Gadi Eizenkot. I.jpg",
+      "Gadi-Eizenkot-at-Combat-Engineering-Memorial-2016.jpg",
+      "Mar-a-Lago,_Palm_Beach._FL,_US.jpg",
+      "Mar-a-Lago, Palm Beach. FL, US.jpg",
+      "https://pixabay.com/get/gd9436ebbc1721fd09bb9697df67c79a76f6b4444008c2ea999da397c7f8e17791f77f54ce27ce0c14098b50d668889199578a5988b6d2c5eaf7cac470b1788f6_1280.jpg",
+      "https://pixabay.com/get/gf39ae5cdd916a8b4adc9697795ff3b9b17fc6571143cf7ef84fc8f4fe1c0febd4f16a90ce046f68b29d409d28ea6d5c25e0a592ff32f20fef0a3025c296fb932_1280.jpg",
+      "https://pixabay.com/get/gc7fe4208db0be2e0d1c3227259f768ab773940757ec53e6ccb00afa773b44fb927dddafa3d46cb50ee14e47dd034e59839ebdde26656935342e54aa3a5d77fcb_1280.jpg",
+      "https://pixabay.com/get/gd1e0996eada2d15410ad08a864588da18489bb4477618a66d3aac0e6b7ed62d81aabd2598cddc44cf8185935a94d0a262cb289b8e6aa52bf7869bf4dae97f971_1280.jpg",
+      "https://pixabay.com/get/g3ea96c705fb6077b1cbbd281168eaf03e8161cad55b2862726e68ddeabd763631d0b7257049bf5207f8d03d84527ed99216c8a7240e6448c1a5b83ed7da44d78_1280.jpg",
+      "https://pixabay.com/get/g6e55d78700799debce0b80b57ae33c7f6a6975aff3e8d6715a36b4cc6f092c81a3d3266a8af8d9826ae8da8b5c5f1d4c9b1b1c5ab73f7978e5d2457450b5c8ae_1280.jpg"
     ],
     "script_en": "",
     "script_ar": ""
