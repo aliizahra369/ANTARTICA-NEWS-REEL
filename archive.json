@@ -1,29 +1,5 @@
 [
   {
-    "time": "2026-11-18T17:50:51+00:00",
-    "title": "ترشيح جيفريز لرئاسة النواب الأمريكي، خطة أوروبية للمهاجرين برواندا، ومخاوف نووية بكوريا",
-    "title_en": "Jeffries Nominated as US House Speaker, EU Plans Rwanda Migration Hubs, IAEA North Korea Warning, and Gaza Ceasefire Operation",
-    "stories_en": [
-      "Democrats nominate Hakeem Jeffries for US House Speaker",
-      "Five EU nations announce plans for offshore migration hubs in Rwanda",
-      "IAEA chief warns North Korea uranium enrichment extension externally complete",
-      "Israeli military launches operation in central Gaza despite ceasefire"
-    ],
-    "youtube_id": "wZ0PzirXtHg",
-    "language": "ar",
-    "model": "gemini-3.5-flash",
-    "sources": [
-      "BBC News",
-      "The Guardian",
-      "Euronews",
-      "South China Morning Post",
-      "Al Jazeera",
-      "DW"
-    ],
-    "script_en": "",
-    "script_ar": "نتابع في هذه النشرة أبرز المستجدات السياسية والأمنية من واشنطن وعواصم أوروبية وصولاً إلى شبه الجزيرة الكورية والشرق الأوسط. نبدأ من الولايات المتحدة، حيث اختار الديمقراطيون حكيم جيفريز رسمياً ليكون مرشحهم لرئاسة مجلس النواب الأمريكي، وفق ما أفادت به شبكة بي بي سي وصحيفة الغارديان. وحصل النائب عن ولاية نيويورك، البالغ من العمر ستة وخمسين عاماً، على مئتين وواحد وخمسين صوتاً مقابل أحد عشر صوتاً معارضاً في تصويت مغلق للحزب، وذلك عقب الفوز الذي حققه الديمقراطيون في انتخابات التجديد النصفي. وتضع هذه الخطوة جيفريز على مسار ليكون أول مسؤول أسود يقود المجلس عندما يتولى الديمقراطيون السيطرة عليه في يناير المقبل. وعلى الرغم من حسم الترشيح، يواجه جيفريز ضغوطاً من النواب التقدميين المطالبين بالتزامات واضحة بشأن قضايا الرعاية الصحية والهجرة. وتكمن أهمية هذا القرار في أنه يحدد ملامح القيادة التشريعية القادمة ويضع جيفريز كأبرز منافس سياسي لسياسات الإدارة في الكونغرس.\n\nننتقل إلى أوروبا، حيث أعلنت خمس دول أعضاء في الاتحاد الأوروبي عن خطط مشتركة لإنشاء مركز خارجي لإعادة المهاجرين في رواندا، وفق ما ذكرته صحيفة الغارديان وقناة الجزيرة. وتشمل هذه الدول ألمانيا والنمسا وهولندا والدنمارك واليونان، وتستهدف الخطة ترحيل الأشخاص الذين ليس لديهم حق قانوني في البقاء داخل الأراضي الأوروبية إلى هذا المركز الإفريقي. وتأتي هذه المبادرة في ظل تصاعد الضغوط السياسية بشأن ملف الهجرة في القارة الأوروبية، غير أنها تواجه انتقادات حادة من منظمات حقوقية وصفت السياسة بأنها إخفاق أخلاقي كبير. كما يرجح أن تواجه الخطة تحديات قانونية معقدة قبل تطبيقها. وتكتسب هذه التطورات أهمية استثنائية لكونها تؤشر إلى اتجاه التكتل الأوروبي نحو تشديد إجراءات اللجوء ونقل ملفات الترحيل خارج حدود القارة.\n\nوفي آسيا، صرح مدير الوكالة الدولية للطاقة الذرية رافائيل غروسي بأن أعمال التوسعة الجارية في منشأة تخصيب اليورانيوم بكوريا الشمالية أصبحت مكتملة من الخارج منذ الشهر الماضي، بحسب ما أفادت به شبكة دويتشه فيله وصحيفة ساوث تشاينا مورنينغ بوست. وأكد غروسي أن هذا التوسع المستمر في البرنامج النووي لكوريا الشمالية يمثل مصدر قلق جدي وكبير للمجتمع الدولي، مشيراً إلى أن مفتشي الوكالة الدولية لا يزالون محرومين من الوصول المباشر إلى المنشآت الكورية الشمالية. وتأتي هذه التصريحات لترصد التطور الميداني المتواصل في القدرات النووية لبيونغ يانغ على الرغم من الضغوط والعقوبات المفروضة عليها. وتتمثل أهمية هذه التطورات في أنها تؤكد تعاظم المخاطر النووية في شبه الجزيرة الكورية وغياب آليات التفتيش والرقابة الدولية الفعالة.\n\nوفي الشرق الأوسط، أطلق الجيش الإسرائيلي عملية عسكرية جديدة في وسط قطاع غزة، وفق ما نقلته شبكة يورونيوز الإخبارية يوم الأربعاء. وأوضح الجيش الإسرائيلي في بيانه أنه يستهدف ما وصفه ببنى تحتية عسكرية تابعة لحركة حماس بالقرب من مخيمين للاجئين في المنطقة الوسطى للقطاع. في المقابل، اتهمت حركة حماس الجانب الإسرائيلي بانتهاك صريح لاتفاق الهدنة والتهدئة القائم بين الطرفين منذ أكتوبر عام 2025. وتأتي هذه التحركات العسكرية الجديدة لتثير المخاوف لدى السكان والمنظمات الدولية من تصاعد التوتر الميداني وتدهور الأوضاع الإنسانية والمعيشية من جديد داخل المناطق المستهدفة. وتكمن أهمية هذا التطور في أنه يهدد بشكل مباشر بانهيار اتفاق التهدئة القائم وعودة المواجهات الميدانية واسعة النطاق في قطاع غزة وتجدد المعارك."
-  },
-  {
     "time": "2026-11-18T18:10:25+00:00",
     "title": "أحداث العالم: قانون جديد بإيطاليا وتحولات النواب الأمريكي وشراكة كبرى بين الصين وإندونيسيا",
     "title_en": "Italy passes anti-Semitism bill, Democrats win 48 California House seats, Indonesia and China sign $71.8B deal, and Israel's Knesset elects new speaker",
@@ -6514,5 +6490,63 @@
     ],
     "script_en": "",
     "script_ar": ""
+  },
+  {
+    "time": "2026-12-22T16:22:51+00:00",
+    "kind": "full",
+    "title": "آيزنكوت يلتقي ترامب، أمريكا تقيد رقائق الذكاء الاصطناعي، وكندا تحدث إرشاداتها.",
+    "title_en": "Global news bulletin covering tensions in the Middle East, US trade policies, European security, and international diplomacy.",
+    "stories_en": [
+      "Israeli Prime Minister Gadi Eisenkot meets Donald Trump in Florida",
+      "China and EU criticise US move to restrict AI chip exports",
+      "Canada asks citizens to keep cash on hand amid cyber-attack concerns",
+      "Russia and Ukraine step up attacks on bridges ahead of Christmas ceasefire",
+      "Gadi Eisenkot meets Donald Trump in Florida",
+      "China and EU criticise US AI chip export restrictions"
+    ],
+    "youtube_id": "q4-5Fr6cYAo",
+    "language": "ar",
+    "mode": "world",
+    "model": "gemini-3.5-flash-lite",
+    "sources": [
+      "France 24",
+      "BBC News",
+      "DW Arabic"
+    ],
+    "images": [
+      "Benjamin Netanyahu, February 2023 (3x4 close cropped).jpg",
+      "Flickr - Government Press Office (GPO) - P.M. Netanyahu at Memorial Service for Yoni.jpg",
+      "https://pixabay.com/get/g6b5ccd95cd481cf161de5d1d950b2b0eaf4a5b2f131587b0f015cae83be6b7cd45dccc9506152ca78c1c5f40fa43708769b617aec35ed011a309cc2bbd4973bf_1280.jpg",
+      "https://pixabay.com/get/g4d978e3f5d705fd88f2db4501a828964afd2da152d92dd5e1c9bf55e8c419d8f0cb6b6171fd2c26cda244b6ecd1959d5b6d2f55d0b981b5abed13014e32b3382_1280.jpg",
+      "https://pixabay.com/get/g402c0edd78bb9c7673041ed354fbe30e336a8ba1949aa864b7054a753804132f315505f0f2bb4fa6b22f67164fecc668357953a5f3eb86beb9605f940da23c54_1280.jpg",
+      "https://pixabay.com/get/gc86e4bfc388fc25cfc640d8bcb6e4de12998b31420f04696eee1c219cf2fd488f8999b0ae44fdd28e4512a36a24f4f75bf20c1d7854da2e61d6c83c5c96c1027_1280.jpg",
+      "https://pixabay.com/get/ga06990dea551bcf5ee2d088931fcf0940de3fcfab811d75846bdacd3e5588c6ff0a08ba314c80c1dccd8f46ff52ee0dea039c63d55af2820e6d0a2a97b93530d_1280.jpg",
+      "https://pixabay.com/get/g7541fb6957d10d21b72a3b2a34694c9932a0be433de687036723ba3f83486ce912614f1c83b0afb588a8d55dd212cc232e6db82e95653151a47087deb99858b1_1280.jpg",
+      "https://pixabay.com/get/g794098a128773540b525972e2f842a1c6c1ba08ea2c6294e015887856e6b86b8b20d74153bb80c866ef12c4cbf886ce96e1933a8ffdb8e77790a951a55633fba_1280.jpg",
+      "https://pixabay.com/get/gc175de535bb90b5b7dd16d3de49b3622ce79ce34f185276752b59444918f869930e43ed96b30c1bee69c2e86a7e69d5335b843ceb5eb37d6aa82d401bc040f53_1280.jpg",
+      "https://pixabay.com/get/ge707ebc8768d5d6bb14d4548d3ab8a66170cb95d5a4b9dd3474eea23dfcea01cfce7c9bcdc855b201cc3dcfc5fae0919beab3ad61ba5afbfd36a292b11ed6f9a_1280.jpg",
+      "https://pixabay.com/get/gfff58c2e2ead9860aefb8ff8e8a4dd21771ce26c2b576c514391bd7acbc6152ab726b32537c06c72d070f79f87da5ceef8def1b43fe81c46c10f2a9cba77c7e4_1280.jpg",
+      "https://pixabay.com/get/gbc216bc1c405822d9cf888f6a463c5d30f76db5367b85071f3fecbc15de0cda58659d6383c9ee08cdc7ac597ee0635d48fa0ef4c09dcec8a82477514c390fcab_1280.png",
+      "https://pixabay.com/get/ga2b3819155e83c7a44fe1ea7abcc2e835a3d59dfcbba44beb206fe290788c19fc39b7bc83198bf136b47993ffc3389b7c85a6f5214b8fea6a691ed85b3991e7e_1280.jpg",
+      "https://pixabay.com/get/gf16ff71d265718a89485b1b7a464c28ab7b523eba0cb1194411ae6a7b404f5e564be40b8051add53bac8cbc58af11e36cd6d618291d963001578234d17b86ac0_1280.jpg",
+      "https://pixabay.com/get/g082153248723fd9c5274788346f6313b98659f19bd7f67f6a96e9543d48a358592cfd64db3857a57d2e0057a3032694d5281aebd51c6352da0b1cbe47e7b525b_1280.jpg",
+      "https://pixabay.com/get/gb8f20e7a07d7dce3815f24417ad36536d6b301b29b888c8d558eff3ceff0a04ca764cbf505760c0f7f928c91bfa2ae440d8f7993cf509ea5acc27983426c9ce2_1280.jpg",
+      "https://pixabay.com/get/g888e1f5b2f788030632c624605dfe6c1d0477ac7dbc5494860d418e69ed987fdca2413940112aa0045d980f7e1af7f13895acf437e5116d7f9690e6ca44eccec_1280.jpg",
+      "https://pixabay.com/get/gd633a5d52078959331fbe134549690095720ede7c17a5902b67c9f7b5810f81eb09325283a7b5f8cfca518d54460600e48abd9c89623fce8b806a59c82a847b4_1280.jpg",
+      "https://pixabay.com/get/g99d164451136f0025252b968e1d3123a17a9dc77d60df8201a66e503992bb7e5fdfa3ee37b693d98e3f5c69761a64f22df29819f61de98ae639eccffaa17f3e8_1280.jpg",
+      "https://pixabay.com/get/gb33737257b076d8df6e6411b08f6739cabebee2db2b054d1f0bb24b95e9c9185e3bd27f6bd2fbe9a0fd6a25d1220ca786ca9de262a9d79f4a0ac9bd3d18da127_1280.jpg",
+      "https://pixabay.com/get/ga3a3d5a0cfbca5becc5a741d492f398a13c1436cb637d9f28a79b26071e2591def818ce8a33f6e338712115ca56281cfc9d122853dd63a0dc84415d51f6e4940_1280.jpg",
+      "https://pixabay.com/get/g045f5915561b5423792e599a45523678caf58dfe518f7b885a6bb7d778a0ce07f8902ce529dc77144f999f7a52175e8e5442ec91cba185dfee5af863b53c52be_1280.jpg",
+      "https://pixabay.com/get/g242c3d8c513bb76f0e5207369af21e6e12df544fd7ab23ac2065e3ac9e7c943508e49e89bbc3f0f5fbe42ded64cfb1176e9463e464087a2c91c9184948572c0a_1280.jpg",
+      "https://pixabay.com/get/g6f8cc3f4a11092815fb60660cd200dc62c85e8bf3e5570dcd71f804b242304628005321c079c1aa4f1494d36bb43defa56e4854b2acfa16bd25e4f7bb483e9a8_1280.jpg",
+      "https://pixabay.com/get/g5f4a36c5efcf40f87aec626ff6401c0a49611a15817db50ea2e872f461e78825f17756867583232ae70b383dc16390e4a332ea127da272d78045e4dd0bddaa8e_1280.jpg",
+      "MINISTRY_OF_COMMERCE,P.R.CHINA_badge.svg",
+      "Ministry of Commerce of China (20210527180200).jpg",
+      "Flag_of_Europe.svg",
+      "1951 CECA ECSC.jpg",
+      "https://pixabay.com/get/g71ddd5db7f68f444926f95be84c8ccf6d06fcbc096be820a5133ce706301e56d1da0943e65a610d517b85c4f1c4f03d29dc9c4448a25532870d899df7ee3fc25_1280.jpg"
+    ],
+    "script_en": "",
+    "script_ar": "ننتقل إلى الشرق الأوسط حيث وصل رئيس الوزراء الإسرائيلي غادي آيزنكوت إلى الولايات المتحدة في أول زيارة رسمية له منذ توليه منصبه للقاء الرئيس الأمريكي دونالد ترامب في فلوريدا. وذكرت وكالة France 24 أن المباحثات ستركز بشكل أساسي على الملف الإيراني وتطورات الأوضاع في غزة وسوريا ولبنان، في مسعى لإعادة ضبط العلاقات الثنائية بعد فترة رئيس الوزراء السابق بنيامين نتنياهو. وتأتي هذه القمة السياسية في وقت تشهد فيه المنطقة توترات أمنية متزايدة وتحركات دبلوماسية مكثفة لتقييم خطط التهدئة وسبل التعاون الاستراتيجي بين البلدين.\n\nونتوجه إلى الأمريكيتين حيث أثار إقرار قوانين أمريكية جديدة لتقييد تصدير رقائق الذكاء الاصطناعي انتقادات واسعة من الصين والاتحاد الأوروبي. وبحسب ما أفادت به BBC News، فقد حذرت وزارة التجارة في بكين من أنها ستتخذ إجراءات مضادة إذا مضت الولايات المتحدة قدماً في تطبيق هذه القيود الجديدة. وتسلط هذه التطورات الضوء على تصاعد المنافسة التكنولوجية العالمية والقيود التنظيمية المتزايدة المفروضة على صناعة التقنيات المتقدمة وأشباه الموصلات بين القوى الكبرى.\n\nوفي الأخبار الاقتصادية والسيبرانية في الأمريكيتين، أصدرت السلطات الكندية إرشادات جديدة للجاهزية لمواجهة الهجمات السيبرانية المحتملة تدعو المواطنين إلى الاحتفاظ بمبالغ نقدية في متناول اليد. ووفقاً لـ BBC News، فقد أثارت هذه التوجيهات نقاشات واسعة حول أفضل السبل للاستعداد لمثل هذه المخاطر والتهديدات الرقمية المحتملة. وتأتي هذه الخطوة في ظل تنامي المخاوف الأمنية المتعلقة بالبنية التحتية الرقمية والأنظمة التقنية الحيوية.\n\nونبقى في الشأن الأوروبي حيث كثفت كل من روسيا وأوكرانيا هجماتهما على الجسور عشية إعلان أول وقف لإطلاق النار بمناسبة عيد الميلاد. وأفادت BBC News أن هذه الضربات المتصاعدة تتزامن مع إعلان كييف عن نجاحها في إطلاق صاروخ باليستي جديد محلي الصنع. وتأتي هذه التطورات الميدانية في وقت تستمر فيه العمليات العسكرية المتبادلة وتتوالى التحديات الأمنية والسياسية المرتبطة بالنزاع المستمر."
   }
 ]
