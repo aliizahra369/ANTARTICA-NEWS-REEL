@@ -1,30 +1,5 @@
 [
   {
-    "time": "2026-11-19T16:51:01+00:00",
-    "title": "قمة شينزين التاريخية: حكم بالإبادة الجماعية واتفاقيات أمنية جديدة",
-    "title_en": "Global powers meet in Shenzhen as international courts issue historic rulings on genocide and human rights.",
-    "stories_en": [
-      "Historic trilateral summit in Shenzhen",
-      "European Commission reports AI cyberattack",
-      "Storm hits California as Democrats reorganize",
-      "Migrant boat sinks off Senegal coast"
-    ],
-    "youtube_id": "3kjeaX-IYE4",
-    "language": "ar",
-    "model": "gemini-3.1-flash-lite",
-    "sources": [
-      "South China Morning Post",
-      "Euronews",
-      "NPR",
-      "DW",
-      "France 24",
-      "The Guardian",
-      "BBC News"
-    ],
-    "script_en": "",
-    "script_ar": "ننتقل إلى آسيا حيث شهدت مدينة شينزين الصينية انعقاد قمة تاريخية جمعت قادة الولايات المتحدة والصين وروسيا في أول لقاء ثلاثي من نوعه. ووفقاً لما ذكرته ساوث تشاينا مورنينغ بوست، ناقش الرئيس دونالد ترامب ونظيراه شي جين بينغ وفلاديمير بوتين قضايا أمنية عالمية شملت الأسلحة النووية وإمدادات الطاقة والحرب في أوكرانيا. ورغم الأهمية الدبلوماسية لهذا الحدث، أشارت يورونيوز إلى أن المباحثات لم تسفر عن خطط للاجتماع بشكل دوري أو قرارات ملزمة، حيث تباينت وجهات النظر حول قضايا حساسة لم يرغب الأطراف في الخوض في تفاصيلها. وتأتي هذه القمة في وقت تواجه فيه الصين تحديات تتعلق بقيود تصدير الرقائق الإلكترونية الأمريكية وتداعيات فضيحة تجسس شركة إنفيديا. وتكمن أهمية هذا الاجتماع في كونه يمثل سابقة دبلوماسية تجمع القوى النووية الثلاث الكبرى لمحاولة إدارة التوترات الدولية المتصاعدة في ظل تحالفات عالمية متغيرة.\n\nننتقل إلى أوروبا حيث أعلن متحدث باسم المفوضية الأوروبية أن المؤسسة تعرضت لحملة هجمات سيبرانية اعتمدت على أدوات الذكاء الاصطناعي. وبحسب دويتشه فيله، تعد هذه المرة الأولى التي يعلن فيها التكتل الأوروبي رسمياً عن رصد هجوم سيبراني قائم على تقنيات الذكاء الاصطناعي. وفي سياق منفصل، تشهد برلين اجتماعاً لقادة دول أوروبية يضم ألمانيا وفرنسا وبريطانيا وبولندا وإيطاليا، بهدف إظهار الدعم لأوكرانيا. وقد صرح وزير الخارجية الألماني بأن هذا الاجتماع يوجه رسالة واضحة إلى موسكو بضرورة أخذ مفاوضات السلام بجدية، محذراً في الوقت ذاته من احتمالية فشل تلك المساعي. وتبرز هذه الأحداث تزايد المخاطر الرقمية التي تواجه المؤسسات السيادية في القارة العجوز، بالتزامن مع استمرار الجهود الدبلوماسية والعسكرية الأوروبية الرامية إلى احتواء تداعيات الصراع المستمر في أوكرانيا وتأمين استقرار المنطقة في ظل التهديدات الأمنية المتزايدة.\n\nننتقل إلى الأمريكتين حيث تستعد جنوب كاليفورنيا لاستقبال عاصفة شتوية قوية بعد أن سجلت سان فرانسيسكو معدلات أمطار قياسية، مما أدى إلى إلغاء رحلات جوية وفيضانات في الطرق وانقطاع الكهرباء عن عشرات الآلاف. وفي المشهد السياسي، ذكرت الغارديان أن الحزب الديمقراطي لا يزال يعاني من انقسامات داخلية رغم فوزه الكبير في انتخابات التجديد النصفي، حيث شهد مؤتمر للحزب في دنفر نقاشات حادة حول المسار المستقبلي. كما تم ترشيح حكيم جيفريز لمنصب رئيس مجلس النواب في الكونغرس القادم. وتأتي هذه التطورات في وقت تواجه فيه إدارة ترامب تحديات قانونية وبيئية، بما في ذلك تقارير عن إلغاء مئات التدابير لحماية الصحة العامة من المواد المسرطنة. وتعد هذه الأحداث مؤشراً على التحديات المناخية والسياسية التي تواجه الولايات المتحدة في مرحلة ما بعد الانتخابات وتأثيرها على السياسات الداخلية.\n\nننتقل إلى أفريقيا حيث أفادت تقارير بي بي سي عن فقدان عشرات الأشخاص إثر غرق قارب كان يقل مهاجرين قبالة سواحل السنغال. وتشير المعلومات الأولية إلى أن القارب كان يحمل ما بين خمسين ومئة شخص، حيث تمكنت فرق الإنقاذ من انتشال أربع جثث حتى الآن. وفي سياق آخر، تواجه غانا انتقادات شعبية واسعة بسبب شراء طائرة رئاسية جديدة بتكلفة ستين مليون دولار، وهو ما اعتبره الكثيرون عبئاً إضافياً في ظل تدهور الأوضاع المعيشية وارتفاع تكاليف الحياة. كما تستمر معاناة الناجين من انهيارات أرضية في أوغندا الذين يطالبون الأمم المتحدة بالعدالة، رافضين خطط إعادة التوطين التي يرون أنها لا تضمن حقوقهم في الأرض أو سلامتهم. وتؤكد هذه الحوادث المتفرقة استمرار التحديات الإنسانية والاقتصادية والاجتماعية التي تضغط على القارة الأفريقية وتؤثر على استقرار مجتمعاتها."
-  },
-  {
     "time": "2026-11-19T17:21:04+00:00",
     "title": "تحديثات عالمية: محادثات بريطانيا والاتحاد الأوروبي وعمليات إسرائيل وصفقة تنمين كينيا",
     "title_en": "Global diplomatic and military developments unfold across Europe, the Middle East, and Africa",
@@ -6704,5 +6679,75 @@
     ],
     "script_en": "",
     "script_ar": ""
+  },
+  {
+    "time": "2026-12-23T12:25:49+00:00",
+    "kind": "full",
+    "title": "تطورات الشرق الأوسط: سوريا، احتجاجات لبنان، والتطورات الأمنية",
+    "title_en": "Middle East News Bulletin on Syria, Saudi Arabia, and regional security",
+    "stories_en": [
+      "Trump suggests potential Israeli territorial withdrawal from Syria",
+      "Houthi and Yemen government trade blame after strike kills 17",
+      "Hezbollah supporters block roads in escalated anti-government protests in Beirut",
+      "Iran blames US for deadly drone strike in Iraq",
+      "Israeli strikes in Gaza kill seven people including a child",
+      "Turkish prosecutor demands 377-year prison sentence for Ekrem Imamoglu",
+      "Trump says no immediate plan for further military action in Iran",
+      "Russian strikes kill at least 10 in Ukraine on eve of Christmas ceasefire"
+    ],
+    "youtube_id": "CkvsRSwST_I",
+    "language": "ar",
+    "mode": "me",
+    "model": "gemini-3.5-flash-lite",
+    "sources": [
+      "DW Arabic",
+      "BBC News",
+      "France 24 Arabic",
+      "France 24",
+      "BBC Arabic",
+      "Al Jazeera",
+      "Euronews Arabic",
+      "Sky News Arabia"
+    ],
+    "images": [
+      "Flag_of_Syria_(2025-).svg",
+      "Tell Halaf Raubvogel Seitenansicht.jpg",
+      "https://pixabay.com/get/gab22cfb88cda3cff9bbe987cd9de9ecd4c1d8c6bf4261e6c5b13cdf80e52a8d1a2abfdfbaf31a4fb389ed2d2f11e7021b01c3360fe61a55d4067e191aa3cbe37_1280.jpg",
+      "https://pixabay.com/get/gb55d7b232442e265b84201aab1315b337c2d542522daa3677eaa1e8f961b7a28d96da31d70e3dcb5a7ab69dd735e6333914a84b43b5e164c1cdd9ac067ae1fdf_1280.png",
+      "https://pixabay.com/get/gf1a9356cc5a114922cc8d209f36ceefef943aab34cd5d32944f7160cc44fbba23b49c9a51936d8456456f250ec2ee5ae47f6b08b7be06188a59e8a229b0f3a60_1280.jpg",
+      "https://pixabay.com/get/g42fe5884096b24ab9b092a8106885c3a3fe5118ad2ce54afdb26eac28bf0e2063a253a8007e4dc24cd937b6aeeef1a75_1280.jpg",
+      "https://pixabay.com/get/g98101216e0956cd67c23c5d6c839e5a42d2b8dbdf476b80f4e33bd05b0f86cadc96a8fd260f60f36389dd12bc7cc1b204ec34a392493f739257d6e45dae3724a_1280.jpg",
+      "https://pixabay.com/get/gdd6551494d217e5467f3e603aa40b09a3fdaca195b14b6662da8830c7c6bdb42b16643f2ac8f9eccb65dca29c6eb260984a9f0a757f27bcd47f79c86ed740816_1280.jpg",
+      "https://pixabay.com/get/gfe0e3cbd12d5371fc0263015e856b46ba9827bd94d231e0c26499a6131e9b6d79486fa6b6417c81862fcaffacfd4786eced75a5eccb8129add7ffb0075e964e0_1280.jpg",
+      "https://pixabay.com/get/g274f2fee30ada87fc3f4427f18ec7191642497f4cf926759dae41ddcd80a5114e25c1c6ba8613c6f8359d38ccac5e5348982d780bdfd293a24f96c987dcc10aa_1280.jpg",
+      "https://pixabay.com/get/gccd532fe8d41a1cf73a167ac503a4f001106150545605f55cb0f7bcb34ce8023a5e919f7dfc065f75a282e323cd34731c03d91048481a081b041e00ba2fcddd5_1280.jpg",
+      "https://pixabay.com/get/g3ee18575c605ada99b44f478172e74aee27bdfab13eaf295841bc2d77ab89bc7eb66140e8f03fe03173a257349e142fb34fdb55ef73cbbe396e1b25cd08694cb_1280.jpg",
+      "https://pixabay.com/get/g2b06079bac1a4540865874ab5d92ed6b8697a5f39acb5eefa7dd4b4b81949d79ced3dc1e70e87d73630077f972dac4af6d5c3056700a464f6984436c03944b02_1280.jpg",
+      "https://pixabay.com/get/g3b571ef465c6d64e16b03a0f64e07d1ea73fc74abbe88d86d1bfc822cf401ca447bb79cb5e12c26434af26359eb58a43c16d6038b0e6b86af42c543d1a2b96f0_1280.jpg",
+      "https://pixabay.com/get/g66233c08114fa68b3de3292f6128844ad227addb84343a1fa8de2153af2b86d9fe52401a7e522509cd0763dd573636d19cbd59f34bc6de38f687b567ec9cb5e6_1280.jpg",
+      "https://pixabay.com/get/gaf9f6eca384a4709fb241c5444ed6c8988aaa7f83d966b4204aaff847d822c1b2af65ae7bec6a22ae4821690f857b364ed3009646943985ed328886332cdd296_1280.jpg",
+      "https://pixabay.com/get/g1aa809d8eecd150b37bbea7e64777143ac4095906b081a4741ec1c5b5588361f9db1bbb08262be0f097ef0d8f5594a33_1280.jpg",
+      "https://pixabay.com/get/g8a76e24234960271785378f6defb4d5d6ee70c594b21327b54a75e3f1743bad6962b269d216afdd1e103234463e0c152373e7b3827dffe257e4ab51da8638e90_1280.jpg",
+      "https://pixabay.com/get/gc6684d317c8010c5946b707ed6ee2baf86209ee13ea888768d9ca07bfe26638f29d1e4eec49d266bd8fdc8839c81cddfc6d059bccd4e535429c66d9f0201eb3c_1280.jpg",
+      "https://pixabay.com/get/gf9561d27c60aed91e500f09cbe38cc52371e4206ddace62e27240b650bf830a58b0547267a8f2bdf59c96464cda109ba911b0decdebc9fc42999932cf792598b_1280.jpg",
+      "https://pixabay.com/get/g684d6121f5f472b5d4fd79b5330f2bc0701e2426b439df3506d5e0de8845cdf755ad76228d10a2c00a7ba803067e6f791fcc7f41175618e2511258d6b148b150_1280.jpg",
+      "https://pixabay.com/get/g476701ba618a6f058cc096c76c1fe6f36cd626fd90151762f5a80ca4966977a1fe1b81962d0b91d4cd7ef46b2a9dca212f094351e83e323bd5d1cbe30102daf4_1280.jpg",
+      "https://pixabay.com/get/gb2847e20e72a1e116ef5b9b86966e938b25044e71f6c96f657c0a1da3260c7c72848bbdfa128fc0789b433eeea39292af66f8f8ffcd11c66237bd104db4611af_1280.jpg",
+      "https://pixabay.com/get/g9da42b6c462eadcd7b3562b1b20198e91469e884bca1c26c6897159472795eeaa7d1536166e867282026bc82eda601072753f4c6bc040200d66f4acdeec3ac24_1280.jpg",
+      "https://pixabay.com/get/ga5e9a115a48d6087a8a93a85930e6cb48f824b155c7ae1696486a71f28329f38dd32f972f3de0fb1e30ea0fcc9bd6f1417e311115d5e24e723de616c3c7e4ac2_1280.jpg",
+      "https://pixabay.com/get/g253195c2b50fa744f7b2efa731cc2b4d243e8e3d9329fa3c6734ac9945411c49cf1a44109585ecacd99c1f5b012c691f9351ca7a11ca9bb5cb8b2e957a8e73c1_1280.jpg",
+      "https://pixabay.com/get/g71be5a8096b6f5782a4e23755cf7a2c2e82369f6e277e984772a952e0d82a2026b3fdf736606d9bb06ca2671edd94d89ca11ec181378413003d387f090b30d54_1280.jpg",
+      "https://pixabay.com/get/gfa906577b03c374518be3917ae892bce5e01ff853d7468c0dd0622f76f94f52bba5d0ee5e2aa7d81ace4fba4f75e9817116b23c2bb8c449b49a3e9898e3b347f_1280.jpg",
+      "https://pixabay.com/get/g678263c909546f523371b73803fbd6fc915327cade9a9aea332ed65a81bfca629e67890010b64aa9c64a69d2e33ff26a7b3a72fe96a6be7b8a41a56dc88da125_1280.jpg",
+      "https://pixabay.com/get/g4ff8201fcb150198c18034ee38ffac5589507504cd36f4b5c48768d39aa73f217604e6052608765f4541e8a85eb578e9b0c76dc39dd91379060ff62df6432a91_1280.jpg",
+      "https://pixabay.com/get/gf8c8eff98f369f9753a3458a3e6152afd8534d97e0ab8820c3cec7ae9604c9f305e41936c9a78982cbff71bbf7fcfe44bdb05de10e069490cafc06bad422fb38_1280.jpg",
+      "https://pixabay.com/get/gf981f5b541ec41eb64bb88bd333ede1886025d4704f286b7052b290923ce7505bc7a3aa9f09c13ebbd12e027194521d0e3a11e1155fddcbab96b25dde51cc446_1280.jpg",
+      "https://pixabay.com/get/g12ce3cd1c0b29c895688dea8ed5a275ab28ec046c400e08922edb5b07f10451280c01e293921f23a22232dfb813a596ecbd3aa0c8ebb2f12e7feb5e597cd90dc_1280.jpg",
+      "https://pixabay.com/get/g4b93e93660e64acf56e3c6801275291b822a2c6ecd0f7a2912eaf888082d9d4891b8ee12823b79b1b698975c35551bfb433594c98088160f543beaaca716acb6_1280.jpg",
+      "https://pixabay.com/get/gcb170f0acfa838ecde99d4fd9ec85eaf524c5d6f92c65d7d471948e573e1ce4b0feea1d93dcbd9c7f155c22ab3d5e5aa6a8ba04136dbad4a8a85ccb470cb8e0d_1280.jpg",
+      "https://pixabay.com/get/g5617e587aab14dead6200f8ac707659efd1554b92e5508ecb1ace2ad54fd9b124a9341725b67ad75df7cdc7ccf8883039c072cb62933c387564cf1454c882c10_1280.jpg"
+    ],
+    "script_en": "",
+    "script_ar": "ننتقل إلى الشأن السوري حيث صرح الرئيس Donald Trump بأن سوريا عاملت إسرائيل بطريقة جيدة جدا، معربا عن اعتقاده بأن إسرائيل ستعيد أراضي لسوريا. وقد جاءت هذه التصريحات بحسب ما أفادت به DW Arabic في سياق تقارير تسلط الضوء على التحركات الدبلوماسية والمواقف الدولية المتعلقة بالتسويات الإقليمية المحتملة في المنطقة. وتكتسب هذه التطورات أهمية بالغة نظرا لتأثيرها المباشر على خريطة الاستقرار الإقليمي والعلاقات السياسية المعقدة بين دول الجوار والفاعلين الدوليين.\n\nننتقل إلى الشأن السعودي واليمني حيث أفادت BBC News بأن الحوثيين والحكومة اليمنية تبادلا الاتهامات بشأن غارة جوية أسفرت عن مقتل سبعة عشر شخصا. وقد ادعى الحوثيون أن طائرات سعودية قصفت مخيما للسينيين، بينما أكدت الحكومة أن صاروخا بالستيا حوثيا هو ما ضرب المنطقة القريبة من العاصمة. وتكمن أهمية هذا الحدث في انعكاساته المستمرة على الأوضاع الإنسانية والأمنية الميدانية في اليمن وتأثيرها على أمن الحدود الإقليمية.\n\nننتقل إلى الشأن اللبناني حيث ذكرت France 24 أن أنصار حزب الله أغلقوا طرقا رئيسية في العاصمة بيروت وأحياء أخرى بحواجز مشتعلة، في تصعيد للاحتجاجات ضد الحكومة اللبنانية. يأتي هذا التحرك وسط مساعي الحكومة لإحالة قضايا وملفات أمنية تتعلق بالتسليح والتحقيق، مما أدى إلى توترات ميدانية ملحوظة في الشارع اللبناني. ويحظى هذا التطور بأهمية بالغة نظرا لتأثيره المباشر على الاستقرار الداخلي والوضع السياسي المتأزم في البلاد.\n\nننتقل إلى الشأن العراقي حيث نقلت BBC News وFrance 24 Arabic اتهام إيران للولايات المتحدة بالوقوف وراء هجوم بطائرة مسيرة في جنوب العراق أدى إلى مقتل ثلاثة إيرانيين وعراقي. وقد توعد الحرس الثوري الإيراني برد حاسم وقاس إثر هذا الحادث الذي يهدد بمزيد من التوتر العسكري والدبلوماسي في المنطقة. وتكمن أهمية هذا التطور في احتمالية تصعيد المواجهة بين الفاعلين الإقليميين والدوليين على الأراضي العراقية.\n\nننتقل إلى الشأن الفلسطيني حيث أفادت Al Jazeera وBBC News بأن غارات إسرائيلية جديدة على قطاع غزة أدت إلى مقتل سبعة أشخاص، من بينهم طفل كان يلوذ بمكتب تابع للأمم المتحدة. وأكد الجيش الإسرائيلي أن عملياته كانت تستهدف مقاتلي حماس في تلك المواقع وسط استمرار العمليات العسكرية. ويعد هذا الخبر مهما لتسليط الضوء على الخسائر المستمرة والوضع الإنساني المتدهور في القطاع في ظل التصعيد العسكري.\n\nننتقل إلى الشأن التركي حيث طالبت النيابة العامة التركية بحكم بالسجن يصل إلى سبع وثلاثين وثلاثمائة عام بحق رئيس بلدية إسطنبول Ekrem Imamoglu. وتأتي هذه المطالب القضائية وسط توترات سياسية مستمرة وملاحقات قانونية تحظى بمتابعة واسعة داخل تركيا وخارجها. وتكتسب هذه القضية أهميتها من تأثيرها المحتمل على المشهد السياسي المحلي ومستقبل القيادات المعارضة البارزة في البلاد."
   }
 ]
