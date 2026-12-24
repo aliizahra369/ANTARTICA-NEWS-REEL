@@ -1,26 +1,5 @@
 [
   {
-    "time": "2026-11-21T12:55:19+00:00",
-    "title": "ترامب يهدد بحظر مراكز الذكاء الاصطناعي الخارجي، واشتعال سفينة بالبلطيق وتوتر بغزة",
-    "title_en": "Trump AI Ban Threat, Baltic Cargo Ship Fire, APEC Shenzhen Summit & Gaza Incursion",
-    "stories_en": [
-      "Russian Cargo Ship Catches Fire After Drone Strike in Gulf of Finland",
-      "Trump Threatens Ban on US Companies Building Overseas AI Data Centres",
-      "China Showcases Shenzhen Miracle as Regional Model at APEC Summit",
-      "Israeli Military Completes Gaza Operation Beyond Yellow Line as Hamas Denounces Incursion"
-    ],
-    "youtube_id": "84wQwx2oqjM",
-    "language": "ar",
-    "model": "gemini-3.5-flash",
-    "sources": [
-      "France 24",
-      "BBC News",
-      "South China Morning Post"
-    ],
-    "script_en": "",
-    "script_ar": "نتابع اليوم تطورات متسارعة تجمع بين التصعيد البحري في أوروبا والسياسات الاقتصادية والتكنولوجية في أمريكا وآسيا والشرق الأوسط. نبدأ من أوروبا، حيث أفادت السلطات الفنلندية بأن سفينة شحن روسية اندلعت فيها النيران إثر هجوم بطائرة مسيرة في المياه الدولية بخليج فنلندا يوم السبت. ووفق ما نقلته شبكة فرانس ٢٤، قامت هلسنكي بفرض قيود مؤقتة في المنطقة وأبلغت حلف شمال الأطلسي الناتو بالحادث، في ظل تصاعد حدة التوتر العسكري والأمني في منطقة بحر البلطيق. وتأتي هذه الحادثة الاستثنائية لتعكس مخاطر اتساع رقعة المواجهات واستهداف خطوط الملاحة البحرية والتجارية الدولية خارج نطاق النزاعات المباشرة. وتكمن أهمية هذه التطورات في أنها قد تدفع حلف الناتو إلى تعزيز وجوده العسكري والدفاعي في البلطيق لمنع انهيار استقرار حركة الملاحة والتجارة بالمنطقة.\n\nننتقل إلى القارة الأمريكية، حيث هدد الرئيس الأمريكي دونالد ترامب بحظر بناء مراكز بيانات الذكاء الاصطناعي التابعة للشركات الأمريكية خارج الولايات المتحدة. وبحسب هيئة الإذاعة البريطانية بي بي سي، لم يقدم ترامب تفاصيل واضحة حول الآلية التفصيلية لهذا القرار المقترح، مؤكدا أن أعضاء من فريقه الرئاسي يسمعون بهذه الخطة لأول مرة. وتأتي هذه التصريحات المفاجئة في وقت تسعى فيه الشركات التكنولوجية الكبرى إلى توسيع بنيتها التحتية الرقمية ومراكز طاقتها في مناطق مختلفة من العالم لتلبية الطلب العالمي الفائق على تقنيات الذكاء الاصطناعي. وتكمن أهمية هذا التهديد في أنه يسلط الضوء على توجه واشنطن نحو حماية التقنيات السيادية، مما قد يربك استراتيجيات الاستثمار الدولي لشركات التكنولوجيا الأمريكية العملاقة ويمتد تأثيره للأسواق العالمية.\n\nوفي قارة آسيا، سلطت قمة منظمة التعاون الاقتصادي لآسيا والبحر الهادئ آبيك في مدينة شينجن الضوء على الدور القيادي المتنامي للصين في التنمية الإقليمية. ونقلت صحيفة ساوث تشاينا مورنينغ بوست عن وكالة الأنباء الصينية شينخوا أن النجاح المتسارع لمدينة شينجن يمثل نموذجا حيا لما أسمته المعجزة الاقتصادية لآسيا والبحر الهادئ تحت التوجيه والقيادة الصينية. واستعرضت بكين خلال الفعالية التطور التكنولوجي والاقتصادي المذهل للمدينة لتعزيز الشراكات التجارية والتكامل الاقتصادي بين دول المنطقة. وتأتي هذه التحركات في ظل التنافس الجيوسياسي المحموم بين القوى الدولية الكبرى على النفوذ الاقتصادي والتكنولوجي في آسيا. وتكمن أهمية هذه التطورات في مساعي بكين المستمرة لترسيخ مركزها المحوري كرائد اقتصادي يقود صياغة المستقبل الاقتصادي والتنموي في المنطقة لسنوات طويلة قادمة.\n\nوأخيرا من الشرق الأوسط، أعلن الجيش الإسرائيلي عن استكمال عملية عسكرية برية داخل قطاع غزة تجاوزت الخط الأصفر المحدد، موضحا أن الهدف الأساسي منها كان تفكيك نفق تصفه تل أبيب بإرهابي. وبحسب ما أوردته شبكة بي بي سي، دانت حركة حماس هذا التوغل العسكري الإسرائيلي بشدة، واعتبرته انتهاكا صارخا ومباشرا لاتفاق وقف إطلاق النار القائم بالقطاع. وتأتي هذه التحركات الميدانية الحساسة في ظل حالة من التوتر الشديد والهشاشة الأمنية التي تسيطر على المنطقة وتزيد المخاوف من التصعيد المتجدد. وتكمن أهمية هذه الحادثة في أنها تزيد من احتمالات انهيار الهدنة المعمول بها، مما يهدد بإعادة اشتعال المواجهات العسكرية على نطاق واسع ويضع الرقابة الدولية والجهود الدبلوماسية أمام اختبار ميداني وسياسي حرج للغاية."
-  },
-  {
     "time": "2026-11-21T14:11:03+00:00",
     "title": "اتفاق عسكري بين أمريكا وفنزويلا، صاروخ روسي يضرب بولندا وحكم تاريخي ضد ميانمار",
     "title_en": "US-Venezuela Military Deal, Russian Missile in Poland, ICJ Myanmar Genocide Verdict & US-Iran Tensions",
@@ -7112,5 +7091,68 @@
     ],
     "script_en": "",
     "script_ar": ""
+  },
+  {
+    "time": "2026-12-24T16:26:57+00:00",
+    "kind": "full",
+    "title": "ترامب يمدد الهدنة التجارية، سبيس إكس تقيد الأقمار، وتطورات أمنية بالشرق الأوسط",
+    "title_en": "Global bulletin covering superpower trade, space satellite restrictions, and Middle Eastern security developments.",
+    "stories_en": [
+      "US-China trade truce extended by six months",
+      "SpaceX restricts satellite speeds in Ukraine over drone warfare",
+      "No immediate plan for further military action in Iran, says Trump",
+      "Hezbollah supporters disrupt Beirut airport access as protests intensify",
+      "UK renews calls for release of Jimmy Lai following hospital reports",
+      "Trump meets Israeli Prime Minister and discusses Iran",
+      "US-China trade truce extended by six months"
+    ],
+    "youtube_id": "wBzR0QnPyLo",
+    "language": "ar",
+    "mode": "world",
+    "model": "gemini-3.5-flash-lite",
+    "sources": [
+      "BBC News",
+      "BBC Arabic"
+    ],
+    "images": [
+      "Trump Taj Mahal, 2007.jpg",
+      "Donald Trump star Hollywood Walk of Fame.JPG",
+      "Declaration of Independence (1819), by John Trumbull.jpg",
+      "Raising the Flag on Iwo Jima, larger - edit1.jpg",
+      "Flag_of_the_People's_Republic_of_China.svg",
+      "https://pixabay.com/get/g675eead3f0ae909fa47928785194bc3701c84756890dafedc724cc8c049d136cbf443254c0eb981496496e1a1148724c410de3bb48866146e86920f4fb4a3466_1280.jpg",
+      "https://pixabay.com/get/g2937655570cc25903d6aac106e8c5adb5912dd0338eabe62321ad37ffdfd7e3861f7d9a6adac5dee2c636e4f3b128284d70a5fef1c27e07508161d4716429a97_1280.jpg",
+      "https://pixabay.com/get/g95eb102b1b64c9d84ddeb5a164c8432f4fe0b380e357ae34a8214a3f8cc215de2055737884aa06d263493a302538ca61_1280.jpg",
+      "https://pixabay.com/get/g63392f92f4271702669f26aa3abf4183683e8c3c6d7ed6f28441883f1f169e6a664060b9d70d76896e02594d05da8f889152cfd6ce3103f83af2655210a2b35f_1280.jpg",
+      "https://pixabay.com/get/ga64c5d801d9e43b8831b04c59a807fd4ce5c011152fb4ca51e1d254706a25e64fdfa7237ac3c5a167062c47a2e25ebe6eefe216949aa3203f5a8b8b4b15c312b_1280.jpg",
+      "https://pixabay.com/get/g568bdcad4afafbd9f3b900badbc9c6c8f38ea8dc4af6b9216f520d9f9f30080987dcc577f1245993c15df4121dd2f1e16cfcbd7d42c6a7cdba6439f776d3c1b8_1280.jpg",
+      "https://pixabay.com/get/g9c0c9202b38e323264d2a740ad0adfab0ed15b43133e465f8cadca75aac7fa5198b26830885c75de670baa0cd789be2baca11879abc76ae88db3686ad9a72a99_1280.jpg",
+      "https://pixabay.com/get/g14e18b0e534aad7a38429cf66e8d960448bc95d8ccb4c7ecb5cb9b492b6fbacba31f9d32efd6e15eef4c600a1e76960b0d5bde5899a29d49dbef3302168b6364_1280.jpg",
+      "https://pixabay.com/get/g0454f0c582b2737659620e1c9dac0159a50ff7df4b1f25932cf82aaf1ce3d832a359fe48682a5fbe8af6645e420d59de0402c9add67e9fb86b7e9b18a20efe0a_1280.jpg",
+      "https://pixabay.com/get/g8bfcdf414b5ebbc05f6e0554362188149dd626db50d281bfca14c0598b991a3f033f4ebb9467bc4ac443ed654d400d369713726bd98c999f116e41c9ddf8a553_1280.jpg",
+      "https://pixabay.com/get/g4c031fe00d522afb42eca567bad8084b6c43dd1093f37024de247197341ce52a60d56bfeff539a4c5f8f10b2c8b9f747835e2e8fcd38b70195c215a382170ec6_1280.jpg",
+      "https://pixabay.com/get/gb5d63c2e9d5434a6f1b5343285b8a2bb89a5dc15435d26f138a3d2404f8896935a3000c785546177982c2a136f33763c0d107f5a0fde593defe1a620b1b90cf2_1280.jpg",
+      "https://pixabay.com/get/g202e41afdf25da124124ff100f4f72fdd369724076f19bb6dcd48f8d5bbdc2f1c7abbc0f1ef1f3c3e6ade1d67be73c325790f7ba51fcff56bb4fd8f5b2b03d8d_1280.jpg",
+      "https://pixabay.com/get/gb5bddd7774c7162619f07c45b7a8a200c2d5e32f9205d36968c36e002b29dece572bc19d2ec5aa6ba096cb0635d9e4ab342ae4d32056241f85ac3fb624eea49d_1280.jpg",
+      "https://pixabay.com/get/g2bf879861da25719caf10f0df122f70f2cca59a67d9a0d1bd9945ae3ce72d4b0703d0c6a5cf5599e85d8b2c2b806acf0ee335996de6616288235a5e09a5a8872_1280.jpg",
+      "https://pixabay.com/get/g754af11bf1e4373cb040a10f93c39312ae5f9b3b9bce0e9bdcfa643032f27f50a9cf8fcb73a9bb92e1c322b7f8a9b427a7a70d999ac5aa747c2438b1a57235ec_1280.jpg",
+      "https://pixabay.com/get/g1cbd99ad6f6e8f6a07b3df8be496c5eeee0688403cf2f3c37cbd408f2906004d42115e1ec331b1b9450ac94b88697427003ec6035db48a232e9aa551d78bf287_1280.jpg",
+      "https://pixabay.com/get/g5ad1cc7e4275fc533a6176afb2474e153b6d804412cbfde0adee96c8459e9d62c9331d112e43de8e13dd463e4292d07842eaf5d775271ca2f5ab8d7afa4be860_1280.jpg",
+      "https://pixabay.com/get/g7cc12b945ba550da99e8440dc392f08335aec2ef79c83500e5b0683280180da5be9a5de4ab5313fcd1134ad4bd851034d30f80b9bf491e8c62565c718944e945_1280.jpg",
+      "https://pixabay.com/get/g30cc11a1bb5cb759f435c675cea02fc3259a75e52e8e770ff6728e81b0823ae12143815f6e30757fe5d6622b3408f7b9ba20016c972a1ea487189de0cc203c0e_1280.jpg",
+      "https://pixabay.com/get/g4c7e1358d023456bc6e4a371d9b60b87b234c10ab1a900b9b502c6e84acbd11844b135e92e7beb6b64ceeeb15ffee1e3fbbaec191917e14ab988a0428b8b13d4_1280.jpg",
+      "https://pixabay.com/get/ga82702fd9930f07ac24c2010f3ba12fb64adc6debb06967fec17ceaa3c12918048aaad7fd6c6ebc20da19d855be1cff187cf35d16fdc091dcf8708fdc535ba44_1280.jpg",
+      "https://pixabay.com/get/g1a4c0eb5939e6061ab60d01c0f17256e58814c48c80acb3e62570d9688dd69e82022d47294b1f1f2e0708476f769a6fd004fbfac89c2af460d253d7c4af597c3_1280.jpg",
+      "https://pixabay.com/get/g9077c2b330d9768b8f28d09d629969cc41988af481fe1e76995da79526c08c35aa6593742a8ab0f1663a5e79e4bf863562a9e8247252a73dd0d96b83f2e2585f_1280.jpg",
+      "https://pixabay.com/get/gfd534b179badf66e7259c5cab6054add24133079f5ff97e8f27ffa01f1562faa49843a7fe5c4354329c031aa04e45f80c3b225a627e35c441cbda8fc759ed8f7_1280.jpg",
+      "https://pixabay.com/get/g8a6ba708515191108342fc1d4c38949585e23c4c1bebb0b6e7b2cd6b1c1300f11a345c73fcef34059ca7a6a839784f3dda8b68792c7c31e402cf8dfda773ed23_1280.jpg",
+      "Map_of_countries_by_GDP_(PPP)_per_capita_in_2024.svg",
+      "MercadodeSanJuandeDios.jpg",
+      "Earle, Liberty to Trade as Buttressed by National Law, 1909 Title.jpg",
+      "https://pixabay.com/get/gf6e41ce14be34a42831e323e83b7b52830250531483a7a83fc58f6836886e10fa686d14227cb3ae46505f5ebe37a0c803bd9b9ae71b76c47fa267549f18ec568_1280.jpg",
+      "https://pixabay.com/get/g8951de95eb292be40d4a877f794e39f3ec77f32bfbae66484cc3f94003b46fbc5855e31cff7b05c9e9a7f07efd06e682c7f0f5399a6cc9dea448d33708d88d39_1280.jpg"
+    ],
+    "script_en": "",
+    "script_ar": "ننتقل إلى الولايات المتحدة حيث أعلنت شبكة BBC News أن الهدنة التجارية بين واشنطن وبكين قد تم تمديدها لمدة ستة أشهر. يأتي هذا القرار في وقت يدرس فيه الرئيس الأميركي Donald Trump فرض قيود أشد صارمة على قطاع الرقائق الإلكترونية، وهي خطوة قوبلت بانتقادات حادة من قبل بكين. وفي السياق ذاته، حذر خبراء صناعيون من أن قيود الولايات المتحدة الجديدة على مبيعات الرقائق للصين ستكون صعبة التطبيق عملياً بسبب الثغرات الحالية وتحديات الجمارك. يذكر أن هذه التطورات تأتي بينما تستمر المنافسة التكنولوجية والاقتصادية بين القوتين العظميين في التأثير على الأسواق العالمية. ونختتم بالقول إن تمديد الهدنة التجارية يكتسب أهمية بالغة لتجنب تصعيد اقتصادي إضافي بين أكبر اقتصادين في العالم خلال المرحلة المقبلة.\n\nننتقل إلى أوروبا حيث أفادت شبكة BBC News بأن شركة SpaceX أقدمت على تقييد سرعات الأقمار الصناعية في أوكرانيا. وفي بيان رسمي، بررت الشركة هذا القرار بالادعاء بأن أوكرانيا انخرطت في نشاط واسع النطاق وغير مصرح به للطائرات بدون طيار. من جهة أخرى، دعت أوراسيا وأوكرانيا، بدعم من دول أوروبية عديدة من بينها المملكة المتحدة وفرنسا، إلى تمديد وقف إطلاق نار مؤقت لمدة ثمانية وأربعين ساعة ليدوم لفترة أطول تصل حتى شهر يناير القادم. في المقابل، رفض الكلمنلين هذه الدعوات لتمديد الهدنة. ونخلص إلى أن هذه التطورات التقنية والميدانية تعكس التعقيدات المستمرة التي تواجهها البنية التحتية والجهود الدبلوماسية في النزاع الأوكراني المستمر.\n\nننتقل إلى الشرق الأوسط حيث ذكرت شبكة BBC News أنه لا توجد خطط فورية لشن أعمال عسكرية إضافية في إيران، بحسب تصريحات الرئيس الأميركي Donald Trump. جاء ذلك عقب لقائه الأول مع رئيس الوزراء الإسرائيلي الجديد Gadi Eisenkot، والذي وصف فيه الرئيس الأميركي بأنه أفضل صديق لإسرائيل. يأتي هذا اللقاء وسط توترات إقليمية مستمرة وملفات أمنية معقدة تشمل عدة أطراف في المنطقة، بينما تواصل الدبلوماسية محاولة احتواء التصعيد. ونشير في الختام إلى أن هذا الموقف الأميركي يعد مؤشراً هاماً على مسار التهدئة أو التصعيد المرتقب في الملف الإيراني وتفاعلاته الإقليمية الواسعة.\n\nننتقل إلى لبنان حيث أفادت شبكة BBC News بأن أنصار حزب الله قاموا بتعطيل الوصول إلى مطار بيروت الدولي نتيجة لاحتجاجات متصاعدة. وأوضحت المصادر أن المتظاهرين قاموا بقطع الطرق المؤدية للمطار، وذلك تزامناً مع تصاعد التظاهرات المناهضة لنزع سلاح حزب الله. ووفقاً لتقارير إعلامية متطابقة، فقد قرر الحزب تعليق تحركاته الشعبية مؤقتاً خلال عيدي الميلاد على أن تستأنف لاحقاً. ونختتم بالقول إن هذه الاحتجاجات تعمق الأزمة السياسية والأمنية الداخلية في لبنان وتؤثر بشكل مباشر على حركة النقل والنشاط الاقتصادي في العاصمة.\n\nننتقل إلى آسيا حيث ذكرت شبكة BBC News أن المملكة المتحدة جددت مطالباتها بالإفراج عن الناشر الديمقراطي Jimmy Lai. جاء هذا الموقف البريطاني الجديد على خلفية تقارير تفيد بأن حالته الصحية تشهد تدهوراً ملحوظاً خلال السنوات التي قضاها خلف القضبان. وقد دعت عائلة Jimmy Lai مراراً وتكراراً السلطات المعنية لتوضيح وضعه الصحي وتوفير الرعاية اللازمة له. ونشير في النهاية إلى أن هذه القضية تظل نقطة توتر دبلوماسي مستمرة بين لندن وأطراف أخرى بشأن حقوق الإنسان والحريات الأساسية."
   }
 ]
