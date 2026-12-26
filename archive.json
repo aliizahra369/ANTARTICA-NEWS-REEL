@@ -1,26 +1,5 @@
 [
   {
-    "time": "2026-11-23T21:53:02+00:00",
-    "title": "ترامب يتدخل في إنفيديا، جمود مسار انضمام مقدونيا، ومحادثات نيبال والهند",
-    "title_en": "North Macedonia EU Stalls, Trump Restores Nvidia CEO, Nepal-India Summit & Kenya-DRC Relations",
-    "stories_en": [
-      "North Macedonia's EU accession remains stalled despite broader enlargement momentum",
-      "Trump claims credit for convincing Nvidia board to reinstate CEO Jensen Huang",
-      "Nepal's new Prime Minister Balendra Shah meets Indian counterpart on first foreign visit",
-      "Kenya and Democratic Republic of Congo agree to restore ties following regional tensions"
-    ],
-    "youtube_id": "TjZhdmTTeLw",
-    "language": "ar",
-    "model": "gemini-3.6-flash",
-    "sources": [
-      "DW",
-      "BBC News",
-      "Al Jazeera"
-    ],
-    "script_en": "",
-    "script_ar": "نستهل نشرتنا اليوم بإلقاء الضوء على أبرز التطورات السياسية والاقتصادية حول العالم. نبدأ من أوروبا، حيث تشهد جهود انضمام مقدونيا الشمالية إلى الاتحاد الأوروبي حالة من الجمود المستمر منذ حصولها على صفة مرشح عام ألفين وخمسة. ووفق ما أفادت به شبكة دويتشه فيله، فإن مسار التوسع في الاتحاد الأوروبي استعاد زفيراً جديداً مع اقتراب دول مثل الجبل الأسود وألبانيا من العضوية، غير أن مقدونيا الشمالية ما تزال عالقة بسبب نزاع سياسي معقد مع جارتها بلغاريا. يأتي هذا التعثر بعد واحد وعشرين عاماً من المفاوضات الانتظارية دون تحقيق تقدم ملموس في ملف الانضمام. وتكتسب هذه القضية أهميتها لأن استمرار هذا الجمود يهدد الاستقرار السياسي في منطقة البلقان ويعرقل استراتيجية التوسع الأوروبي في شرق القارة.\n\nننتقل إلى الأمريكتين، حيث أعلن الرئيس الأمريكي دونالد ترامب أنه أقنع مجلس إدارة شركة إنفيديا بإعادة جينسن هوانغ إلى منصبه كرئيس تنفيذي للشركة. وبحسب تقارير نشرتها شبكة بي بي سي وشبكة الجزيرة، جاء هذا القرار بعد أحد عشر يوماً فقط من استقالة هوانغ على خلفية فضيحة تجسس مشتبه بها أثارت جدلاً واسعاً في القطاع التكنولوجي. وأكد ترامب أنه تدخل شخصياً وتحدث مع أعضاء مجلس الإدارة لإعادته، مشيراً إلى الدور المحوري الذي لعبه هوانغ في تحويل إنفيديا إلى ركيزة أساسية في مجال الذكاء الاصطناعي العالمي. وتكمن أهمية هذا الحدث في أنه يعكس ثقل التدخل السياسي في قرارات كبرى شركات التكنولوجيا المؤثرة على الاقتصاد العالمي.\n\nوفي آسيا، يبدأ رئيس الوزراء النيبالي الجديد باليندرا شاه زيارته الخارجية الأولى إلى الهند لقاء نظيره الهندي، في خطوة تهدف إلى تعزيز العلاقات الثنائية. وتذكر هيئة بي بي سي وشبكة دويتشه فيله أن المحادثات بين الجانبين تركز على ملفات التجارة والتطوير والربط الإقليمي بين البلدين، مع تجنب الخوض في النزاعات الحدودية والإقليمية الحساسة. وتعتبر الهند الشريك التجاري الأكبر لنيبال وجارتها الرئيسية، مما يجعل هذه الزيارة محطة هامة للزعيم النيبالي الجديد الشاب. وتستمد هذه الزيارة أهميتها من كونها تحدد اتجاه السياسة الخارجية لنيبال وتوازن علاقاتها الإقليمية في جنوب آسيا خلال المرحلة المقبلة.\n\nونختم من أفريقيا، حيث اتفقت كينيا وجمهورية الكونغو الديمقراطية على إعادة علاقاتهما الدبلوماسية بعد فترة من التوتر الشديد الناجم عن الصراعات الإقليمية. ونقلت شبكة بي بي سي أن قادة البلدين التزموا رسمياً باحترام سيادة الدول وعدم التدخل في الشؤون الداخلية لبعضهم البعض، وذلك خلال مباحثات ثنائية هدفت إلى إنهاء الخلافات السابقة. وتأتي هذه الخطوة في إطار المساعي الأفريقية لتهدئة الأوضاع الأمنية ودعم الاستقرار في منطقة شرق ووسط القارة. وتكمن أهمية هذا التطور في تعزيز التعاون الأمني والإقليمي وتجنب تصاعد النزاعات المسلحة التي تهدد الاستقرار الاقتصادي والإنساني في المنطقة."
-  },
-  {
     "time": "2026-11-24T12:19:16+00:00",
     "title": "أخبار عالمية: التحقيق مع زعيم شنغهاي، قرار إبادة ميانمار، وحظر تصدير الكوبالت",
     "title_en": "Global political developments including diplomatic tensions, international sanctions, and leadership investigations across regions",
@@ -7559,6 +7538,38 @@
       "https://pixabay.com/get/gbb7c75b51f11201771185a48546e56812d7b5deda24e80c862305869c5fa71f50397b486c8a80bef5d25be9a21d9d07ce2c05b997a247ee712aa6a392b8039b3_1280.jpg",
       "https://pixabay.com/get/g1bfe3fcba81a45e0eacb56a518d5853496d8ab102347f7b41335b568e233ad6d36a83924956b414f9751a5d643dbb7a39efa8e5ed8746b3950a4e1f58b3b94cb_1280.jpg",
       "https://pixabay.com/get/gff3e8607bcd6f3fa53b92f4ac7898d2763373901ff4aaca1a3794fd18c0a8ad839cf97d6cc3aed47514aca4b5ae1c058afa5c163f225f4efa86682428175b972_1280.jpg"
+    ],
+    "script_en": "",
+    "script_ar": ""
+  },
+  {
+    "time": "2026-12-26T08:55:25+00:00",
+    "kind": "reel",
+    "title": "وفد عراقي رفيع يصل إلى طهران لإجراء مباحثات أمنية",
+    "title_en": "High-level Iraqi delegation arrives in Tehran for official security talks",
+    "stories_en": [
+      "High-level Iraqi delegation arrives in Tehran for official security talks",
+      "Demand for cash jumps in Canada following cyber-attack warning"
+    ],
+    "youtube_id": null,
+    "language": "ar",
+    "mode": "mix",
+    "model": "gemini-3.6-flash",
+    "sources": [
+      "Sky News Arabia",
+      "BBC News"
+    ],
+    "images": [
+      "North of Tehran Skyline view.jpg",
+      "برج میلاد و کوه دماوند از آزادراه تهران کرج - panoramio.jpg",
+      "https://pixabay.com/get/g02e94527054453221e52a12ef09288248636f512714250b45d2e313e53275b1fdd30870ac4f7ed6b77c8004d4fb470f42fb89aee5b18d17e5cd2eb9030e1c6ae_1280.jpg",
+      "https://pixabay.com/get/g53507f2a463dedd7ce9fd86970d4315ab22c7f6faa1518decfeca23f116bf273cc9d58c7923ffa7f28bb63991c39f46174547b36a62a2ce84c0883e3c227dbb1_1280.jpg",
+      "https://pixabay.com/get/g23eaaba193bc6a3eeb804837c8f371d878dc400da80cae9ec4a87e6d17947df6149b021aa8623b3a1fb778527e3dc49f7b1d08abc88e4822694136367e88cd53_1280.jpg",
+      "https://pixabay.com/get/g8262b2e136e0719abe25236c64d8c51a3be0ac94452e2e770e5bd872c66fa39059643075d82bc28fb8b0a35ed16f6a3e29dbb8162353932f7cd6f82fc6b0f369_1280.jpg",
+      "https://pixabay.com/get/g4a6fd5f0af1f232c5fc352789ae1541c72517fe8e88564c50932804df2ca21626c254d0d13a7fb056080f04b5dc6433469ba5160a9eea09d7a357cff2a18021a_1280.jpg",
+      "https://pixabay.com/get/gc7f819cb3bdf254e42ffce9403c46dde9cc76b10d92515c6f4c03fc972f45cec6d7abe4f95a8d6ec675192efdbaac1d3c049ce4a7f4d8d7d8649b7bdf8b95ab4_1280.jpg",
+      "https://pixabay.com/get/gca98d7698571b4ac483277baad3df0de3e340a5b1fadc7d265901c24930d1c9a4e16b7fa1670a25a4b2efd15760368819bbf70041781caff810fccac8e50e204_1280.jpg",
+      "https://pixabay.com/get/g8cc0a2a6f29739c1643b85a664239c750f374dafb8a097b33c5a0bc72a85164039c13b0156f6df091ec1786930aa7f191ade6c9d0cbfca34b092ae0c9b86625d_1280.jpg"
     ],
     "script_en": "",
     "script_ar": ""
