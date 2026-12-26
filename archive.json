@@ -1,26 +1,5 @@
 [
   {
-    "time": "2026-11-24T12:19:16+00:00",
-    "title": "أخبار عالمية: التحقيق مع زعيم شنغهاي، قرار إبادة ميانمار، وحظر تصدير الكوبالت",
-    "title_en": "Global political developments including diplomatic tensions, international sanctions, and leadership investigations across regions",
-    "stories_en": [
-      "Shanghai Communist Party chief Chen Jining faces corruption probe",
-      "Singapore and UK respond to ICJ ruling that Myanmar carried out genocide against Rohingya",
-      "Chinese cobalt firms race to beat DR Congo's export ban on key battery material",
-      "US to blacklist Asian AI firm Megaspeed after Nvidia scandal"
-    ],
-    "youtube_id": "0GO4asiWEmc",
-    "language": "ar",
-    "model": "gemini-3.5-flash-lite",
-    "sources": [
-      "South China Morning Post",
-      "Channel News Asia",
-      "BBC News"
-    ],
-    "script_en": "",
-    "script_ar": "نبدأ جولتنا الإخبارية من آسيا، حيث أفادت قناة ساوث تشاينا مورنينغ بوست وقناة نيوز آسيا بأن رئيس الحزب الشيوعي في شنغهاي تشين جينينغ يخضع للتحقيق بسبب شبهات انتهاكات خطيرة للانضباط والقوانين. وأكدت وسائل الإعلام الرسمية أن تشين، وهو أيضاً عضو في المكتب السياسي القوي، تجري التحقيقات معه من قبل اللجنة المركزية. ويأتي هذا التحقيق في إطار حملة مستمرة تستهدف المسؤولين الكبار بتهم الفساد وسوء الاستغلل الإداري في البلاد. وتعد هذه الخطوة تطوراً بارزاً داخل القيادة السياسية الصينية العليا، مما يعكس مدى صرامة الإجراءات المتبعة ضد المسؤولين رفيعي المستوى.\n\nننتقل إلى آسيا أيضاً، حيث ذكرت قناة نيوز آسيا وهيئة الإذاعة البريطانية بي بي سي أن وزارة الخارجية السنغافورية أعلنت استعدادها للعمل مع الشركاء الإقليميين والدوليين لدعم المجتمعات المتضررة والمشردة. وجاء ذلك في أعقاب فرض المملكة المتحدة عقوبات على قادة العسكريين البارزين في ميانمار بالتنسيق مع عدة دول أخرى. وقد اعترفت هذه الدول رسمياً بحكم محكمة العدل الدولية الذي ثبت أن ميانمار قد ارتكبت إبادة جماعية بحق أقلية الروهينغا. وتكتسب هذه القرارات الدبلوماسية أهمية بالغة لأنها تزيد من الضغوط الدولية على القيادة العسكرية في ميانمار وتدعم الجهود الرامية لضمان المساءلة.\n\nنحو القارة الأفريقية، حيث أشارت صحيفة ساوث تشاينا مورنينغ بوست إلى أن جمهورية الكونغو الديمقراطية، التي تمتلك أكبر احتياطيات من الكوبالت في العالم، تعتزم تعليق صادرات هذا المعدن الحيوي للبطاريات اعتباراً من الثلاثين من نوفمبر حتى إشعار آخر. وأوضحت التقارير أن هذا القرار دفع الشركات الصينية التي تمتلك أصولاً وتشغيلات في البلاد إلى تسريع شحناتها في الأيام المقبلة قبل بدء سريان الحظر. ويُظهر هذا التحرك الاقتصادي مدى تأثير القرارات التنظيمية المفاجئة على سلاسل الإمداد العالمية للمعادن الأساسية المستخدمة في صناعة التكنولوجيا الحديثة.\n\nنختتم جولتنا من الأميركتين، حيث أفادت هيئة الإذاعة البريطانية بي بي سي أن الحكومة الأمريكية قررت إدراج شركة ميغاسبيد الآسيوية للذكاء الاصطناعي في القائمة السوداء. ووجهت واشنطن اتهامات للشركة بقيامها بتوجيه رقائق الذكاء الاصطناعي نحو الصين، وذلك في أعقاب قضية مرتبطة بفضيحة إدارية واستقالة وتنحي مؤقت لمدير شركة إنفيديا التنفيذي جنسن هوانغ. وتأتي هذه العقوبات التجارية والتقنية في إاتار الصراع المستمر بين القوى الكبرى حول أمن تكنولوجيا الذكاء الاصطناعي وضوابط سلاسل التوريد. وتبرز هذه العقوبات مدى الصرامة التي تتبعها الإدارة الأمريكية في مراقبة حركة التكنولوجيا المتقدمة وتصديرها للخارج."
-  },
-  {
     "time": "2026-11-24T18:13:23+00:00",
     "title": "دفاع الناتو الفضي، حظر إنفيديا، عودة رئيسة وزراء بنغلاديش السابقة وضربة غزة",
     "title_en": "Global political developments spanning European defense, American tech policy, Asian leadership shifts, and Middle Eastern security.",
@@ -7573,5 +7552,80 @@
     ],
     "script_en": "",
     "script_ar": ""
+  },
+  {
+    "time": "2026-12-26T10:26:06+00:00",
+    "kind": "full",
+    "title": "إيران واحتجاز المواطنين البريطانيين، وإعدام مدير سجن صيدنايا",
+    "title_en": "Iran Detention Claims, Saydnaya Death Sentence, and Regional Escalations",
+    "stories_en": [
+      "UK Foreign Office Declares Detention of British Couple in Iran Arbitrary",
+      "Ex-Saydnaya Prison Chief Sentenced to Death Over Torture",
+      "Saudi Airstrike Targets Fuel Ship at Yemen's Ras Isa Port",
+      "Ethiopia Demands Sudanese Army Stop Supporting Opposing Armed Groups",
+      "Grotto of Nativity in Bethlehem Begins First Restoration in 600 Years",
+      "Kataib Hezbollah Claims Attack Targeting Kuwait in Retaliation",
+      "Kim Jong Un Opens New Ski Resort Near Border With China",
+      "Death Sentence Issued for Former Saydnaya Prison Commander"
+    ],
+    "youtube_id": "Ap9NkrNeQz8",
+    "language": "ar",
+    "mode": "me",
+    "model": "gemini-3.6-flash",
+    "sources": [
+      "BBC News",
+      "France 24",
+      "Sky News Arabia"
+    ],
+    "images": [
+      "Iran_United_Kingdom_Locator.svg",
+      "Flag_of_Iran_(official).svg",
+      "Choqa Zanbil Darafsh 1 (36).JPG",
+      "https://pixabay.com/get/g8a8bbd04507051aa02dcaad3b4262222d6c47769e3fa3cede2fe4299b6bb75c6f74c36fbd25655480b982ef65b398b1945fecc53f3eff53696f4ed51f7043a21_1280.jpg",
+      "https://pixabay.com/get/g4008b351c906d8b3aa7c5427102ec87fe6a1c8e3aefa3c689e2fa95d3bdab2197dd4fbab2c038df157f4258f124f35894d5976c3bbf5fcbf8c1e839156004aee_1280.jpg",
+      "https://pixabay.com/get/g12bfd6f5a7aa986afbd081ac7751edfcdf172d8e36888f8ab7973b6223303d29428c66f709f76bb167ced9040757976279a1133194718edabaf2f540caedf18b_1280.jpg",
+      "Damascus_Azem_Palace_reception_hall_(qa'a)_5104.jpg",
+      "الجامع الاموي-2.jpg",
+      "Aktionstag anlässlich des 100. Internationalen Frauentages - Amnesty International.jpg",
+      "Cologne Germany Cologne-Gay-Pride-2014 Parade-12.jpg",
+      "https://pixabay.com/get/gbab03f6b2006a5c53b78103e7871e25e03aa50f7da681dcb2acb2393fb97b7a3861837c1e36f65de6e4e98b546d0400414d9579e54039bd89a09c35daab50ab4_1280.jpg",
+      "https://pixabay.com/get/ga1eb8996ea95b8e209b16fef6dee7132304120eed93e3dbd124da629690abb72853418ce89572932ddd33e1a9fc80d8b8fbc5d5710f1fcc811dd8f525a9bdd87_1280.jpg",
+      "https://pixabay.com/get/g57ff0011e360ba03b389ba16504abfb1f5e1abcadd6559adc01b1c6dd1b3b2e4b313d7203f73ca802768f89a47821180ade5993dc1bb77eef5aaa9ce85749819_1280.jpg",
+      "https://pixabay.com/get/g8818e657aba3de2a6f9c639ceeadcd99ef2891b8f8843062e98b90d67326d90f8494b346cfa3fb4655650dbf25e9b60801191711f5e8117222bdb73336cbc37d_1280.jpg",
+      "https://pixabay.com/get/g8bef58b97e1c45a405fd4b6f39742cadcabbefaa654977f5dd13e21449748ecf5a83a5e3a47790fc10f06006510595a4f35ef43ee5a2865b0bae1eae286369f9_1280.jpg",
+      "https://pixabay.com/get/g220eb1ce444a278d5238331557012508e375be3d5d5e560eacb572674c79bc212d10f37ab14677c97d4e379cea73f9de98cafc657f0b115ac667e7e997cf2a70_1280.jpg",
+      "https://pixabay.com/get/gbcb6f3ee264f085222c63a093c8ab0b5e4a8f43df26f836c102f641881bd01db6e4392f7e31a79428d06824378fd847e50f36214e1cc2c135e2ca75994d94c60_1280.jpg",
+      "https://pixabay.com/get/g7baedf18fdd69c13839eb7e5de91a5a8f79a1105049ff6169254ecfa7161eace63e26b8b276da8ae0ab2d064159ddbff697d648f130084ae870faf4c7b81daa0_1280.jpg",
+      "https://pixabay.com/get/gd2bd7f9e19680b20f4cf587fc84b67d67ca73a0df6c3d2c8e998dba9b7d0ba4ff6e6eef39fb9ade67b3384d7c2ae57510374b69d268a7044f301df966727f306_1280.jpg",
+      "https://pixabay.com/get/ge6a89b14aef6e2d3e6e14ba52d996dd049872cea03e23f1757bd3b64dc8c3222e041aa3b0b448db048b970a4efc19447302f05141ecbdfabcfd659e3455d2f62_1280.jpg",
+      "https://pixabay.com/get/g0c7d4098570e41510a739a4a20402d566321eaf63ac80d3bde6146676570fb70e8c1fb92fc6723200351f84c9adc833df3c338c6e3125b160fa857d52b6dc058_1280.jpg",
+      "https://pixabay.com/get/g4988b98663446b3ba54a9249a7d8dda538802eaee19ea35e1c853e4587864a005187fb20b78169f1677f1a9951ba42953c3c605d97f50f931af153c2d24a0d5e_1280.jpg",
+      "https://pixabay.com/get/g80e6ef39318201121d5bac49c17898a55eb53aecc2d99aac3f6e70735ea8789bc2e49ff3561a24ea43540fe00f10147bf0b3c8a3f03f70fd18075e2b7e636a3a_1280.jpg",
+      "https://pixabay.com/get/g6adcb72ed49593160c8b1510a3d074035e48e6565d1a03cf7e2a638b837f48372c70da96966fbd9d7ecf8179ed0c572f1bb19f16e421f50d180249a6f827c8b5_1280.jpg",
+      "https://pixabay.com/get/gc05266d0b4eb82485088125582bfe524f0de7c4bed3371362969a71dc17a5c12132e26163a983990e69c20dd481107d512a5a50b4cc4a4c52fad34f7dea1a96d_1280.jpg",
+      "https://pixabay.com/get/gbd7b0476fab9dd8f5835400f21857cddd933b9ba84bd8ff9f6a08885f76f62966f8b2a379dc3c83f9997fbf60c673482dfbeb0e3f2a0bd66c06ddf006a73efae_1280.jpg",
+      "https://pixabay.com/get/g6c2caa4b8866f70ca6b4f0c32c296e6c04edab8a51fcc229415bcfdb1de477db386b4404441f62c4411b0c6e75462ce86e9fb80c064f99a032df9854047db893_1280.jpg",
+      "https://pixabay.com/get/gb07db46055c0ac6648ac33f439d42467c42867bde1db59d08901d527dbabe21f935e6104f3ae27a9736370fa744a7ad762b2e3d35cda86b0dcc195f35085c7f6_1280.jpg",
+      "https://pixabay.com/get/g00eaedb14c430072171555544be1ebc2c02f318f5740486d48b0d5c2894a58d2adf2dbd1ff31af73cc4eefacc02a37bc195674b469fd76b8e561cbdec9a87c8d_1280.jpg",
+      "https://pixabay.com/get/gefa523d078617498b2a5f72acb8ff46d59acdad23a3bb4487ea765dd1cdf2367188e4592e28c072ecaa1ff519f674a0291ed9a82e317c051b5f961ac79c5b61d_1280.jpg",
+      "https://pixabay.com/get/g63cdc1ee51ccf30a3a57139c5e86697a1db89ac9b439cdc2b5dd2ac0ab2317da6ebd7988e5bd36881d474d34a93f7554dc1f3dfd1795436985fe87eaee786b49_1280.jpg",
+      "https://pixabay.com/get/ge41daa399b29f8549a1419824cbafef9eae384b13514ade22bcf685b34b7ed19b99b3fae913b622e9f022e907b474d21a2a6326e9540d9b537849e05d0bc4ddb_1280.jpg",
+      "https://pixabay.com/get/g55b933bb3dd6d3ebee7de7b412806ec99a169e4b6ac3158cee566b1d611b6123ca6eb16ec3c226c82dd48a243183a3ba085e6d24aa0daf0105380af9052a4c50_1280.jpg",
+      "https://pixabay.com/get/g4462d258b5e6cac043bd08b7bcff1d51bac630688f11099cd206d5b192b93dc1777361edbae27b02bd4f0ce6a153f8961069fdd9bce4420dc30e69cb040f1803_1280.jpg",
+      "https://pixabay.com/get/gb212268ba2e5ee88d95fe11e3af5779409e9cad65c6c08c0027905b7d5cda94d4810cb3f84b41a4c66125e7ac0cb3ee0ec8019ca1a457ecd5580344d7a779be6_1280.jpg",
+      "https://pixabay.com/get/g81c1fcaaa9a36243c4565a8739df2220bea82f8b428ade4870faa455b74b06e4130bd8a24ea9a03bc8ad637238c8260ae6126e368b09f1e634a9ac315a601272_1280.jpg",
+      "https://pixabay.com/get/g40412ad8ab9714fa4048d63fb0e109082c87ada6f6bdae93725e208ac1a532f1ab28ebb6381dd78e9b76c038cf139b08da16e98731cbd067242fb49d187ce1ec_1280.jpg",
+      "https://pixabay.com/get/g9e91d18047b5e2d82817e44971073401242a4143fddeb5bc9ca00424224f859931fbb54dff515877203e5960c5518317af9a4710d9f474383f79335903aa41f5_1280.jpg",
+      "https://pixabay.com/get/g9e9af86e40a45521c119cdcc69e1d32d04ef0795eedf95da05b09723c95e6f0eb3ba6cadb85b443eb79b64ef6f76f43efab91aec2c2336584353a41c38ae6aef_1280.jpg",
+      "https://pixabay.com/get/g781f8d0e312f915481fd6d9da3b632eb4590939c46bd9f2184488afd9c7c61d4dfcde2710bd61aea486241ca60b931e1d017c5437ac8e51d9aa169760c146956_1280.jpg",
+      "https://pixabay.com/get/g23183224ce67ea76b878ddc54ccfb9168de9c2a54f58625689efc162847d845e38e8eef71d2dc50c0bfbb26ed78c892d333c05c05fd22e4dbc7188239346e4b8_1280.jpg",
+      "https://pixabay.com/get/g4ee3cd7cc083381e31bcf254b735b423535d9eb941a549e161177468e89e990a250122fe4cffe3eb880d28e7d76702fcbe0f05a9d624eda0ded65d8123a00b9c_1280.jpg",
+      "https://pixabay.com/get/ga68dcc4961f484de1b35d5624584df1c887c60046944ee6614e64e499d3dfe733214181cecedf5d4aa57d8101b1c37fbbb25aea10ccad5e5a252451a55a97e82_1280.jpg",
+      "https://pixabay.com/get/g4ceb74a851dec24c7c0ae14d23e992967176d020d150545cbb991f9e7c2ab9b87c86bce4aa27279cb2e44224f9c962b8f6ad1f0278775b896f0937cddbbea56d_1280.jpg",
+      "https://pixabay.com/get/gbbf0542a96aebd4ab4ae49316319a61bfc4ef3cb6f9a240128f548e9676814c50d348f32761042ddb08571cebed437fa11e4ac215154669497e54db9e49ea83b_1280.jpg",
+      "https://pixabay.com/get/gf5682cde0cd7d52f621f85ba712394e3eba51183bbd6fc4e1068fc6c636effcede5121a001bc0f47f5d05089f8ddf87e2795ab9a4aa6f6c6281121111925fe32_1280.jpg"
+    ],
+    "script_en": "",
+    "script_ar": "تشهد المنطقة الشرق أوسطية تحركات سياسية وأمنية متسارعة تتراوح بين التوترات الإقليمية والمحاكمات التاريخية. نبدأ من إيران، حيث أعلنت وزارة الخارجية البريطانية، وفق ما أوردته BBC News، أن احتجاز السلطات الإيرانية للزوجين البريطانيين Lindsay Foreman وCraig Foreman يعد احتجازاً تعسفياً. وتعود تفاصيل القضية إلى يناير 2025، عندما تم توقيف الزوجين المنحدرين من منطقة East Sussex في إنجلترا أثناء وجودهما داخل الأراضي الإيرانية. وتطالب المملكة المتحدة بالإفراج الفوري عنهما، مشيرة إلى عدم وجود أي مبررات قانونية لاستمرار استهدافهما واحتجازهما من قبل طهران. ويأتي هذا الإعلان الرسمي ليزيد من حجم الضغوط الدبلوماسية المتبادلة بين لندن وطهران وسط ظروف إقليمية معقدة. وتكتسب هذه القضية أهمية بالغة لأنها تسلط الضوء على الملفات العالقة وأزمة المحتجزين الأجانب وتأثيرها المباشر على العلاقات الدبلوماسية بين إيران والدول الغربية.\n\nننتقل إلى سوريا، حيث أصدرت المحكمة حكماً بالإعدام بحق رئيس الشرطة العسكرية السوري السابق أكرم عبد الله، على خلفية تورطه في جرائم التعذيب داخل سجن صيدنايا، بحسب ما أفادت به قناة BBC News. وكان أكرم عبد الله قد تولى إدارة هذا السجن الشهير لمدة ثلاثة أعوام كاملة، وهو المعتقل الذي وصفته منظمة Amnesty International سابقاً بأنه مسلخ بشري بسبب الانتهاكات الواسعة والتعذيب الممنهج الذي شهدته أروقته. وتأتي هذه الأحكام القضائية الصارمة في إطار جهود محاسبة المسئولين عن الانتهاكات الجسيمة لحقوق الإنسان في الفترات الماضية، واستجابة للمطالبات الشعبية والدولية لتحقيق العدالة لمعتقلي الضحايا وذويهم. وتكمن أهمية هذا القرار القضائي في كونه يمثل خطوة مفصلية نحو إنهاء حالة الإفلات من العقاب ومحاسبة قيادات الأجهزة الأمنية المتورطة في انتهاكات حقوق الإنسان.\n\nوفي اليمن، أفادت مصادر عسكرية، وفق ما نقلته شبكة France 24، بأن غارة جوية نفذها التحالف الذي تقوده السعودية استهدفت سفينة كانت تحاول إفراغ حمولتها من الوقود في ميناء رأس عيسى اليمني دون الحصول على إذن مسبق. وأوضحت المصادر أن هذا الاستهداف جاء في ظل استمرار المواجهات والعمليات العسكرية المحتدمة بين قوات التحالف وجماعة الحوثيين. ولم تتوفر حتى الآن معلومات مؤكدة بشأن وقوع إصابات أو خسائر بشرية جراء هذه الضربة، التي رفعت مستوى التوتر في خطوط الملاحة والموانئ اليمنية بشكل ملحوظ خلال الساعات الأخيرة. وتكتسب هذه التطورات أهمية رئيسية نظراً لأن استهداف الناقلات والموانئ يهدد الإمدادات النفطية والحرية الملاحية ويصعد المواجهة العسكرية في البحر الأحمر والممرات البحرية اليمنية.\n\nنتحول إلى السودان، حيث طالبت الحكومة الإثيوبية الجيش السوداني بوقف ما وصفته بدعم الجماعات المسلحة التي تنشط ضد أديس أبابا وطردها من الأراضي السودانية، وذلك وفق ما ذكرته قناة Sky News Arabia. كما أكدت إثيوبيا التزامها التام بعدم استخدام أراضيها من قِبل أي طرف من أطراف النزاع السوداني، مشددة على ضرورة الالتزام المتبادل باحترام السيادة الوطنية وحرمة الحدود، ومجددة دعوتها لإقرار وقف فوري لإطلاق النار. وتأتي هذه المطالبات في وقت تحذر فيه الخرطوم، بحسب BBC News، من احتشاد قوات الدعم السريع على الجانب الإثيوبي لفتح جبهة جديدة بالشرق. وتتجلى أهمية هذه التطورات الحدودية في مخاطر توسع رقعة الصراع السوداني وتحوله إلى مواجهة إقليمية تشمل الدول المجاورة وتمس أمن المنطقة بأكملها.\n\nوفي الضفة الغربية، انطلقت أعمال ترميم وصيانة شاملة في مغارة مهد المسيح بمدينة بيت لحم، في أول مشروع تجديد وتأهيل من نوعه يشهده الموقع منذ أكثر من 600 عام، وفق ما أوردته قناة BBC News. ويعد هذا الموقع الديني والتاريخي من أقدس الأماكن لدى الكنيسة المسيحية حول العالم. ومن المتوقع أن تستمر الأعمال الهندسيّة والفنيّة المعقدة لحماية البنية التحتية للمغارة التاريخية حتى منتصف عام 2027، بهدف ترميم المعالم الأثرية والمحافظة على التراث المعماري والديني الذي يقصده الزوار والحجاج سنوياً من مختلف القارات. وتكمن أهمية هذا الحدث في الحفاظ على التراث الديني والتاريخي العالمي في فلسطين، وتعزيز القيمة السياحية والثقافية لمدينة بيت لحم رغم التحديات الإقليمية.\n\nوفي العراق، أعلنت كتائب حزب الله العراقية تبنيها رسمياً للهجوم الذي استهدف الأراضي الكويتية، مشيرة إلى أن العملية جاءت كـ رد مباشر على ضربة جوية سابقة، بحسب ما أفادت به شبكة France 24. وتعود الضربة إلى هجوم بطائرة مسيرة وقع جنوبي العراق وأسفر عن مقتل قيادي بارز في الكتائب إضافة إلى ثلاثة إيرانيين، وهو الهجوم الذي اتهمت فيه طهران القوات الأمريكية بالوقوف خلفه وتوعدت بالرد عليه. وقد أثار هذا التبني الرسمي حالة من الاستنفار الأمني والقلق السياسي بشأن احتمالات توسع دائرة المواجهات بين الفصائل المسلحة والدول المجاورة في المنطقة. وتكمن أهمية هذا التصعيد في كونه ينذر بدخول الكويت المباشر في دائرة استهداف الفصائل المسلحة العراقية، مما يهدد الاستقرار والأمن الإقليمي في الخليج."
   }
 ]
