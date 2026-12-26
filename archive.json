@@ -1,25 +1,5 @@
 [
   {
-    "time": "2026-11-25T15:32:37+00:00",
-    "title": "تعريفات أمريكية، تحول جزر سليمان، وانتخابات إسبانيا",
-    "title_en": "Global political developments include new US trade tariffs, Solomon Islands security shift, and a political leadership struggle in Spain.",
-    "stories_en": [
-      "US announces new trade tariffs targeting subsidies",
-      "Divided Spain faces upcoming election with far-right possibility",
-      "Solomon Islands ends security pact with China",
-      "Five Mexicans arrested in Nigeria over industrial meth lab"
-    ],
-    "youtube_id": "EDgUtrnSdpM",
-    "language": "ar",
-    "model": "gemini-3.5-flash-lite",
-    "sources": [
-      "Al Jazeera",
-      "BBC News"
-    ],
-    "script_en": "",
-    "script_ar": "نبدأ جولتنا الإخبارية من الأمريكتين. ذكرت شبكة الجزيرة أن الولايات المتحدة تخطط لفرض رسوم جمركية تستهدف أربع عشرة دولة تتهمها باستخدام الإعانات لمساعدة صناعاتها على زيادة الإنتاج. ويأتي هذا التحرك في وقت تواجه فيه شركات كبرى قضايا ومحاكمات تجارية دولية. تفيد التقارير بأن هذه الإجراءات الاقتصادية قد تؤثر بشكل كبير على التجارة العالمية وتفتح باباً لمزيد من التوترات التجارية بين القوى الكبرى، وهو ما يجعل هذه السياسات محط اهتمام المتابعين للأسواق العالمية.\n\nننتقل إلى أوروبا. أفادت هيئة الإذاعة البريطانية بي بي سي أن الرؤى السياسية المتضاربة تعكس حالة الانقسام في إسبانيا عشية الانتخابات المقررة يوم الأحد القادم. قد تشهد هذه الانتخابات دخول حزب يمين متطرف إلى الحكومة الإسبانية للمرة الأولى، مما قد يغير المشهد السياسي في البلاد بشكل ملحوظ. وتكتسب هذه الانتخابات أهمية كبرى نظراً لتأثيرها المباشر على التوجهات السياسية والاستقرار الحكومي داخل الاتحاد الأوروبي بأكمله في المرحلة المقبلة.\n\nننتقل إلى آسيا. ذكرت هيئة الإذاعة البريطانية بي بي سي أن جزر سليمان أنهت اتفاقيتها الأمنية المثيرة للجدل مع الصين لصالح معاهدة أسترالية جديدة. وأوضح الزعيم ماثيو وייל أن بلاده لن تكون بعد الآن نقطة عدم استقرار إقليمي. ويعد هذا التحول الاستراتيجي خطوة هامة تؤثر على موازين القوى والنفوذ الدبلوماسي في منطقة آسيا والمحيط الهادئ، مما يغير خارطة التحالفات الأمنية الإقليمية.\n\nننتقل إلى أفريقيا. ذكرت هيئة الإذاعة البريطانية بي بي سي أن السلطات في نيجيريا اعتقلت خمسة مكسيكيين على خلفية اكتشاف مختبر ضخم لإنتاج المخدرات بقيمة مئتين وسبعة وعشرين مليون دولار. وتعد هذه العملية هي رابع مختبر صناعي من نوعه يُكشف عنه وله صلات محتملة بعртаل المخدرات المكسيكية في الأشهر الأخيرة. يمثل هذا التطور تحدياً أمنياً كبيراً ودليلاً على اتساع نطاق شبكات الجريمة العابرة للالقارات، مما يستدعي تعاوناً أمنياً دولياً مشدداً."
-  },
-  {
     "time": "2026-11-25T16:37:03+00:00",
     "title": "أوكرانيا تطالب بـ115 مليار يورو، مغادرة غارسيا للولايات المتحدة ورامافوزا يكسب القضاء",
     "title_en": "Ukraine seeks €115B aid, Ábrego García leaves US, Bangladesh hikes wages, Ramaphosa wins court battle",
@@ -7765,5 +7745,73 @@
     ],
     "script_en": "",
     "script_ar": ""
+  },
+  {
+    "time": "2026-12-26T16:27:35+00:00",
+    "kind": "full",
+    "title": "ترامب وشي جين بينغ والتوترات التجارية وإخفاقات الجيش الياباني",
+    "title_en": "Global bulletin covering US-China trade tensions, Japanese military failures, SpaceX restrictions in Ukraine, South Korean legal settlements, and North Korean tourism drives",
+    "stories_en": [
+      "US-China trade truce extended by six months amid chip restrictions",
+      "Japan's defence minister admits failures over soldier's death",
+      "SpaceX restricts satellite speeds in Ukraine over drone warfare",
+      "South Korea's divorce of the century closes with $700m settlement",
+      "North Korea's Kim opens ski resort in tourism drive",
+      "Hezbollah supporters block Beirut airport access amid protests",
+      "US storm continues to disrupt holiday travel"
+    ],
+    "youtube_id": "JltSLut9TmE",
+    "language": "ar",
+    "mode": "world",
+    "model": "gemini-3.5-flash-lite",
+    "sources": [
+      "BBC News",
+      "DW"
+    ],
+    "images": [
+      "Declaration of Independence (1819), by John Trumbull.jpg",
+      "Raising the Flag on Iwo Jima, larger - edit1.jpg",
+      "Flag_of_the_People's_Republic_of_China.svg",
+      "清明上河图.jpg",
+      "https://pixabay.com/get/g10957108404b3ac9d2fc619253d9226bfb7c5b27dc2790a34bea39efebf4131110eb9e4bb5fc2a6048a8fee5db03da289ff75bdc7ff69801b0d919ad530a94ac_1280.jpg",
+      "https://pixabay.com/get/ga93962475f8c04eaaefbdb87d51289b905d298a743042f8de2fec7d7bc6a724aba68c84e3fbd8a5a95f0734aca620d30212b88c648b9b1469c2a64111cf0fb97_1280.jpg",
+      "https://pixabay.com/get/gea9021cd83c08d458d30df5dd11ff8b902c27f1748c90464bc859efdedc84f7716e5cbd530a4c17b2115584971b319a749ac3d83ebd68fe3b367d01b75991220_1280.jpg",
+      "https://pixabay.com/get/g52bae3d59dadeb11c07ad8b6114fa734ecc3e21f35976c7d11454efc18732af8fc4c04046577e154d959dbb228a56b564128c3ec38ff0d1538b3a19a4315cf27_1280.jpg",
+      "https://pixabay.com/get/g87ced4bb09447ac4951038e33dd9fbbb7f26c80d5246f9eff2921c9cc364c78eb9074ce59ee85d1c4247fe38a2b8d1b02b078dd211fcd54cb3cd71e3ba251739_1280.jpg",
+      "https://pixabay.com/get/gb2db0dc1682c3dbb10cd492575c0c62c5d0547eaf3e0c77a2ef60a06671653a3f470f561bac0d05f7f52febeaa6704914422d3e9ea3702b51005877e6529debd_1280.jpg",
+      "https://pixabay.com/get/ge91b7f9386fe27bac273fd085780a4590cda81261fe8d1989db4c2ad21b5e92d0b2fda17b608af33faa7c471f8b385c46b7ad4ea93b81923dc024d81eeb5f4bf_1280.jpg",
+      "https://pixabay.com/get/g33cccfd42c9660fc12146f8a57fb16e59060a7c23bbcb393ed232ab894c0ec04f2d89a1a932f6358def5d0a2d254c721f0cf1647fa45af8f9094599e25fd0f08_1280.jpg",
+      "Elon Musk, Tesla Factory, Fremont (CA, USA) (8765031426).jpg",
+      "Elon Musk Accelerates the Boring (45716125474).jpg",
+      "KSC-20200523-PH-KLS03 0011.jpg",
+      "Starship full stack.jpg",
+      "https://pixabay.com/get/g3b1c0110784e89b6bfcc61625cb8cea189f678d6e832778b0a9beb69a93fab723090ecc8b9989f8dec1e7c08133cf0e2e70534992a667d0029fc03d8ce288e08_1280.jpg",
+      "https://pixabay.com/get/ga7f7db930f7bc042b781c0e6ae99516bab00c8b2476a4301ccfdc7a09c88dfe869e630894f3451429b20257f005430a6_1280.jpg",
+      "https://pixabay.com/get/gfdf96bc9514df7d37c393d282d974ed1a9f3888db8d1b8302f9931c6b3c55326a9f404e40bf9744318606a48aded6729e13a353936afa1f75cc1a6a197265f79_1280.jpg",
+      "https://pixabay.com/get/gd3008d04885ed72ff60a318cd15ffebb8b6eabbe13efb028a7720efa42d89c5380c475b4f83c60dbdc19b218f7a3cf524ff65a7ce6c408eae8ab4b3e086b4db1_1280.jpg",
+      "https://pixabay.com/get/gaa237cb3ddec0186d3b3d2010c38958940a217788acf3f4e1e3b8c0be8fca60277c6547726a5a6a44b9492e46dffcc93cd6dcdecc3980b6346022a95a440c982_1280.jpg",
+      "https://pixabay.com/get/gd5fe6ec535acb3789164eb781139b70b7a01e7df37034b767507c80ac9b9ee0a9503e7353037af482a6753679a5ef14c9b79ed25b969b8fb6d45aff29ee40fb2_1280.jpg",
+      "https://pixabay.com/get/gf757889fdd7d687b50b3837dfca6a484427d98be623aaf6ca13fc985fdbb489e01db10f035dbdb1e233fc27d1627b8080dd41bd2a24da3acdeadbcc303c2dbdc_1280.jpg",
+      "https://pixabay.com/get/g3036acf976f676bd827c2473e503afbf13add18c1bee8ffa540b5550843f9e50f956811b18cf6a54d4cce1d69847cb95d9f7580413fbc70244af00990d155558_1280.jpg",
+      "https://pixabay.com/get/g673c4eccbe86f92f0ff6f24046c84e8a43daf82b7b6dba5d67805c22e4a50df3d6e7804eb2d6d246c050e11c3bff45b14e89165471dfbf276b831deb5bdacfda_1280.jpg",
+      "https://pixabay.com/get/g20223edc74b29f37dd7c1c29be13ff4db7833fed18f963500d9ec3af57f5b5f7335220c92e93404feb3ddd49ea546ce66eaf5066f62f889f1ae22a166c9c0993_1280.jpg",
+      "https://pixabay.com/get/g3d0143a28f060b1f0ff5e76d66b8fd2579238158bebfc48bdeb05d71c15524d8a5d5b5143958c89c6675023fc2b1126c2b14dfa363aa1bfea54ac99867042bd1_1280.jpg",
+      "https://pixabay.com/get/gfd9e8b657b7e8a0f59726c6fa4c0cf483ecb4aa18919dcc206ad196bdbe4207bd61f5ea8e1047337b122a68e14741c710c2f5525d674d578198c69ef75782150_1280.jpg",
+      "https://pixabay.com/get/g6de6004364923ca15ca19a046a3de9bd458cbda534cbc31aec72c873859f67a5654b0cc21df81886fa6fabbf90c7839d99ee329df7efe78c51909590200e7b1f_1280.jpg",
+      "https://pixabay.com/get/g0ee30d370001d70bc366b403861423288bf659573f074b8d484e277e7eae6d2a876d00364afee7ecc1596c1d3a19b8b55c848cce076f11edb18fae84bdcc13d4_1280.jpg",
+      "https://pixabay.com/get/gc0e06ecc53540bee70da8e5df88c09cc59b4d80ccbc537a24f202cc0933f14c95f1ff1e3be7c622d4d5afb6a83631713aaacd77d9cc7b1b60971cea28476ee7d_1280.jpg",
+      "https://pixabay.com/get/g761ce2958d1d04f20a85e773d116d32d5aeb77a667cbaa4632a96219faf93ea439e1bd09aeae10a7ded41ff36cce6e91f65dc1d8e48bbff0478dffc86db3d1a6_1280.jpg",
+      "https://pixabay.com/get/g21867d0298479c67b3c7621c3a89c6b83c7edaf4978fd16c5f93401b15f80fc55db72a6d08db8ff0fe6089613d778a92945d694b38175ab657d4851b2ea22364_1280.jpg",
+      "https://pixabay.com/get/gb54fae84d7df189396031ecc5ce56af89cda278b6e770516d344a3cb93b9d3076c8ce9888b833f2b88f6c1553408df4e2c2fa23843bdba98ee7ad7554803b64c_1280.jpg",
+      "https://pixabay.com/get/gb1293adc619f31e9bf81bf71aa12165f4924792d292b12d31e2c4804634efb8e8b3bdf751ec6477da7e6be6de60c328f2363f0e2485789b000bd848487fe511e_1280.jpg",
+      "https://pixabay.com/get/g12553ec3d9030b7096b361156c6252e6177ccc9de55577d6870cfda4bd4a3c089b0f26dc9da636474735015cb8137320ac33eb002a9a527db0dc6eb9bbd7d22c_1280.jpg",
+      "https://pixabay.com/get/gbd877c8e2910cb0f886c59d4a4859a256ef06a030a85ab87d87897f31be9642992238b9df37835905452d0c425a6441db877df4f8fadf0e8add421a8d57846a8_1280.jpg",
+      "https://pixabay.com/get/g6dada46cd2ee5cc90c882f0f67c583da9b057a50efba223b906e1425ece7eb40f865b0c956f6984b67f4038e23864fef817741f8c0333c705a8d36f48577b802_1280.jpg",
+      "https://pixabay.com/get/gc55912dc28f9b92d53098cc917649f1cca01ecd9d31f0d0d220e41e9e475a61d3f9408a89cbc4039336e2f6a0f193079d0d14853a4ca76007a07f9f9c2917ecd_1280.jpg",
+      "https://pixabay.com/get/g357fc49aa0600a8fa702438050022c2e0b1787317b123ac41ee878a6f337307892a8a83b40cbf3e100bd64cd222739333580178a47356d8d7c5274158d3e6751_1280.jpg",
+      "https://pixabay.com/get/g91f8639949a0011a1b1ad4d0dfed003b6189ced3d5aad2c3ca28435b60b0c6d0bb35d4a5cc102e64f2552b98055a7768bdb89f5c73c8ac7e4e26cffd395f6e8a_1280.jpg"
+    ],
+    "script_en": "",
+    "script_ar": "ننتقل إلى الولايات المتحدة حيث أعلنت شبكة BBC News عن تمديد الهدنة التجارية بين الولايات المتحدة والصين لمدة ستة أشهر إضافية وسط دراسة الرئيس الأمريكي Donald Trump فرض قيود جديدة وأشد ضرامة على قطاع الرقائق الإلكترونية. هذا وقد حذرت بكين من أن القوانين الأمريكية المتعلقة بالرقائق قد تؤدي إلى فوضى اقتصادية عالمية واسعة النطاق، بينما أقر Donald Trump بأن التشريعات قد تتسبب في حرب تجارية واسعة النطاق وأسوأ من ذلك بكثير. وتأتي هذه التطورات في ظل منافسة تجارية وتقنية مستمرة بين القوتين العظميين تؤثر بشكل مباشر على الأسواق والأسعار العالمية. ويحظى هذا الملف بمتابعة دولية واسعة نظراً لتداعياته المباشرة على الاستقرار الاقتصادي وسلاسل الإمداد العالمية في شتى القطاعات الحساسة.\n\nننتقل إلى اليابان حيث أفادت شبكة BBC News بأن وزير الدفاع اعترف بوجود إخفاقات رسمية على خلفية قضية مقتل جندي شاب تعرض للضرب حتى الموت خلال إحدى جلسات التدريب العسكرية. وقد أثارت هذه الحادثة المأساوية صدمة واسعة النطاق في الشارع الياباني وأعادت فتح النقاش حول معايير الانضباط والرقابة داخل المؤسسة العسكرية. وأكدت السلطات المعنية أنها تتعامل بجدية بالغة مع هذه التجاوزات لضمان عدم تكرار مثل هذه الحوادث المفجعة التي تمس بسمعة القوات المسلحة. وتعتبر هذه القضية بمثابة اختبار حقيقي للقيادة السياسية والعسكرية في اليابان في كيفية التعامل بشفافية وحزم مع الأخطاء الداخلية والمحافظة على ثقة المواطنين.\n\nننتقل إلى أوكرانيا حيث نقلت شبكة BBC News أن شركة SpaceX أقدمت على تقييد سرعات الأقمار الصناعية في البلاد بهدف السيطرة على نشاط حرب الطائرات بدون طيار. وقالت الشركة في بيان رسمي إن قرارها جاء مبرراً نظراً لانخراط الجانب الأيوراني في أنشطة واسعة النطاق وغير مصرح بها تتعلق باستخدام الطائرات بدون طيار عبر شبكتها. وتلعب تكنولوجيا الاتصالات الفضائية دوراً محورياً في النزاعات الحديثة، مما يجعل شركات التقنية الكبرى طرفاً مؤثراً في إدارة وتوجيه العمليات الميدانية واللوجستية. وتأتي هذه الخطوة لتسلط الضوء من جديد على التداخل المعقد بين التكنولوجيا المدنية والاستخدامات العسكرية في مناطق النزاعات الدولية الكبرى.\n\nننتقل إلى كوريا الجنوبية حيث ذكرت شبكة BBC News أن المحكمة أكدت رسمياً تسوية مالية ضخمة بقيمة سبعمائة مليون دولار لتطويق ما أطلق عليه طلاق القرن. وقد أنهى هذا الحكم القضائي نزاعاً قانونياً استمر طيلة تسعة أعوام بين رئيس مجموعة SK Group وزوجته السابقة وسط اهتمام إعلامي وشعبي واسع. وتعد هذه القضية واحدة من أبرز القضايا المرتبطة بالعائلات المالكة للشركات الكبرى والعائلات الثرية في البلاد لما تحمله من تداعيات مالية وإدارية هائلة. ويمثل إسدال الستار على هذا الملف الطويل نهاية لواحدة من أكثر المعارك القانونية تعقيداً في تاريخ قطاع الأعمال الكوري الجنوبي الحديث.\n\nننتقل إلى كوريا الشمالية حيث أفادت قناة Deutsche Welle بأن الزعيم Kim Jong Un افتتح منتجعاً تزلجياً جديداً في إطار مساعي الدفع بقطاع السياحة لجذب السياح من الصين وروسيا. وتأتي هذه الخطوة في ظل العقوبات الدولية الشديدة المفروضة على بيونغ يانغ، حيث تسعى للحصول على عملات صعبة بشدة وتعزيز العلاقات الثنائية مع بكين وموسكو. وتحاول كوريا الشمالية تنويع مصادر دخلها الاقتصادي عبر تطوير البنية التحتية السياحية الموجهة لحلفائها الإقليميين الرئيسيين للالتفاف على العزلة المفروضة عليها. وتؤكد هذه المشاريع رغبة القيادة الكورية الشمالية في ترسيخ التحالفات السياسية والاقتصادية مع القوى الكبرى المجاورة عبر بوابات التعاون السياحي."
   }
 ]
