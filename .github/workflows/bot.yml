@@ -3,8 +3,10 @@ name: News Bot
 on:
   # GitHub's own schedule is OFF: it skipped or delayed most runs (Dec 2026).
   # The runs are started on time by cron-job.org (Europe/Berlin), which calls workflow_dispatch:
-  #   "News - Reel"  47 7,9,12,16 * * *        -> kind=reel  (Instagram Reel only)
-  #   "News - Full"  17 11,13,15,17,19,20 * * * -> kind=full  (YouTube + Facebook + Instagram)
+  #   "News - Reel"  47 7,9,12,16 * * *        -> kind=reel
+  #   "News - Full"  17 11,13,15,17,19,20 * * * -> kind=full
+  # Since 2026-12-31 long videos are OFF (LONG_VIDEOS "0"): every run makes a Reel for Instagram,
+  # and the runs in SHORTS_HOURS also upload it to YouTube as a Short.
   # To switch GitHub's schedule on again, remove the # in front of the 3 lines below.
   # schedule:
   #   - cron: "17 10,12,14,16,18,19 * * *"
@@ -16,7 +18,7 @@ on:
         type: boolean
         default: true
       kind:
-        description: "full = YouTube + Facebook + Instagram, reel = Instagram Reel only"
+        description: "full = long YouTube video (only if LONG_VIDEOS is 1), reel = Reel (Instagram + YouTube Short)"
         type: choice
         options: [full, reel]
         default: full
@@ -75,7 +77,12 @@ jobs:
           REEL_STORIES: "2"             # stories in every Instagram Reel: 2, 3 or 4 (half Middle East, half world)
           BULLETIN_MODE: ${{ inputs.mode || 'auto' }}   # auto = by Damascus time
           MODE_SWITCH: "18:50"          # Damascus time: runs before = Middle East, runs after = great powers (3 + 3)
-          YOUTUBE_SHORTS: "0"           # no YouTube Shorts (keeps the daily upload quota for the 6 full videos)
+          LONG_VIDEOS: "0"              # 0 = no long YouTube videos (every run makes a Reel), 1 = long videos again
+          SHORTS: "1"                   # 1 = upload the Reel to YouTube as a Short, 0 = off
+          SHORTS_HOURS: "9,12,15,17,19,20"   # Berlin hours whose run uploads a Short (YouTube allows about 6 per day)
+          SHORTS_MAX: "6"               # never more Shorts than this per day
+          SUBTITLES_EN: "1"             # 1 = English subtitles under the Arabic ones, 0 = Arabic only
+          NAMES_IN_ENGLISH: "0"         # 0 = all names in Arabic letters (the Arabic voice reads them well)
           VIDEO_LANGUAGE: "ar"          # ar or en
           YOUTUBE_PRIVACY: "public"     # private | unlisted | public
           COVER_DESIGN: "1"             # 1 = cover/thumbnail (photo + centred headline, no frame), 0 = off
