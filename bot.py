@@ -81,7 +81,19 @@ if PRIVACY not in ("private", "unlisted", "public"):
     PRIVACY = "private"
 DRY_RUN = env("DRY_RUN", "0") == "1"
 MAKE_VERTICAL = env("MAKE_VERTICAL", "1") == "1"   # also build a 9:16 copy for TikTok
-YT_SHORTS = env("YOUTUBE_SHORTS", "0") == "1"      # YouTube Shorts are OFF by default (they use up the daily upload quota)
+# YouTube Shorts (since 2026-12-31): the Reel is also uploaded to YouTube as a Short.
+# The YouTube quota allows about 6 uploads per day, so only the runs in these Berlin hours upload a Short
+# (default 09:47, 12:47, 15:17, 17:17, 19:17, 20:17), and never more than SHORTS_MAX per YouTube quota day.
+SHORTS_ON = env("SHORTS", "1") == "1"
+SHORTS_HOURS = {int(x) for x in re.findall(r"\d+", env("SHORTS_HOURS", "9,12,15,17,19,20"))}
+try:
+    SHORTS_MAX = int(env("SHORTS_MAX", "6"))
+except ValueError:
+    SHORTS_MAX = 6
+# English subtitles under the Arabic ones in the Reel (cover stays Arabic). SUBTITLES_EN=0 switches them off.
+SUBS_EN = env("SUBTITLES_EN", "1") == "1"
+# Long YouTube bulletins are OFF since 2026-12-31: a "full" run becomes a Reel run. LONG_VIDEOS=1 brings them back.
+LONG_VIDEOS = env("LONG_VIDEOS", "0") == "1"
 BULLETIN_MODE = env("BULLETIN_MODE", "auto").lower()   # auto | me | world
 if BULLETIN_MODE not in ("auto", "me", "world"):
     BULLETIN_MODE = "auto"
@@ -91,6 +103,9 @@ FOCUS = (env("FOCUS") or "").strip()[:200]   # optional editorial focus, e.g. "I
 RUN_KIND = env("RUN_KIND", "full").lower()
 if RUN_KIND not in ("full", "reel"):
     RUN_KIND = "full"
+RUN_KIND_ASKED = RUN_KIND
+if RUN_KIND == "full" and not LONG_VIDEOS:
+    RUN_KIND = "reel"
 try:   # number of short stories in every Reel: 2 to 4, half Middle East, half rest of the world
     REEL_N = max(2, min(4, int(env("REEL_STORIES", "2"))))
 except ValueError:
@@ -99,6 +114,8 @@ PERSON_IMAGES = set()   # image paths that are portraits of a person named in th
 RAW_OF = {}             # prepared 16:9 image -> original downloaded picture (the cover uses the original, uncropped)
 RUN_IMAGES = []         # non-portrait images used in this run (saved in archive.json, not reused for ~1 day)
 BLOCKED_IMAGES = set()  # non-portrait images already used in the last ~26 hours
+RECENT_24 = []          # stories published in the last 24 hours (repeat check)
+ALLOW_REPEAT = False    # True only as a last resort, when the model finds no new story after 3 tries
 
 # Newest first. Gemini 2.5 models are being retired, so they are NOT listed.
 DEFAULT_MODELS = ["gemini-3.8-flash", "gemini-3.6-flash", "gemini-3.5-flash-lite"]
@@ -423,19 +440,31 @@ def pick_mode(archive=None):
     return "me" if (now.hour, now.minute) < (hh, mm) else "world"
 
 
+def last24_text():
+    if not RECENT_24:
+        return ""
+    lines = "\n".join(f"  - {r['title']}" for r in RECENT_24[-40:])
+    return ("- ALREADY PUBLISHED IN THE LAST 24 HOURS (FORBIDDEN): never choose a reel story about the SAME EVENT as one of "
+            "these, even with other words or another angle. Only a clearly NEW development is allowed (for example the "
+            "result of a meeting that was announced before), and then its headline must say what is new:\n" + lines + "\n")
+
+
 def reel_rules():
     n_me = math.ceil(REEL_N / 2)
     n_w = REEL_N - n_me
+    total = REEL_N + 2
     return (
-        f"- REEL (short vertical Instagram/TikTok video, about {25 * REEL_N + 15} seconds): choose exactly {REEL_N} DIFFERENT "
-        f"stories: {n_me} from the Middle East (Arab countries including Lebanon, Iran, Turkey, Israel/Palestine) and {n_w} from "
-        "the rest of the world (great powers first: United States, China, Russia, Europe, India, Japan). "
-        "They must NOT repeat any story of the recent list above, unless there are genuinely new developments. "
+        last24_text() +
+        f"- REEL (short vertical Instagram/TikTok/YouTube Shorts video, about {25 * REEL_N + 15} seconds): give exactly {total} "
+        f"DIFFERENT stories ({REEL_N} are used, 2 are reserves): {n_me + 1} from the Middle East (Arab countries including "
+        f"Lebanon, Iran, Turkey, Israel/Palestine) and {n_w + 1} from the rest of the world (great powers first: United States, "
+        "China, Russia, Europe, India, Japan). Every story must be a different event. "
+        "They must NOT repeat any story of the recent lists above, unless there are genuinely new developments. "
         "ORDER: put FIRST the story with the best-known PERSON (head of state, king, crown prince, famous leader), because a "
         "famous face makes people watch. Each reel story \"text\" is 45 to 60 words of spoken narration, standalone, starting "
         "with the country in a natural way (for example \"في السعودية، ...\" / \"وفي واشنطن، ...\"), naming the source "
-        "outlet once, plain facts only. \"reel.hook\" is ONE short sentence (max 12 words) about the first story that makes "
-        "people stop scrolling, true to the facts, no clickbait.\n"
+        "outlet once, plain facts only. Each story \"hook\" is ONE short sentence (max 12 words) about THIS story that makes "
+        "people stop scrolling, true to the facts, no clickbait; \"reel.hook\" = the hook of the first story.\n"
         "- IMAGES for every reel story: \"image_topics\" = 3 to 5 exact English Wikipedia titles of the places, institutions "
         "and PEOPLE of THIS story (a person only if this story names him or her; the famous person FIRST), and "
         "\"summary_en\" = 1-2 English sentences with the key facts and the full names of the people of this story. "
@@ -454,6 +483,7 @@ REEL_JSON = """  "reel": {{
         "headline_ar": "عنوان قصير",
         "summary_en": "1-2 English sentences: key facts + full names of the people",
         "people_en": ["full English names of the politicians / leaders named in this story, most important first"],
+        "hook": "ONE short catchy sentence about THIS story in {lang_name} (max 12 words)",
         "text": "45 to 60 words of narration in {lang_name}",
         "sources": ["outlet names"],
         "image_topics": ["3 to 5 exact English Wikipedia titles, the famous person first"],
@@ -681,6 +711,7 @@ def _clean_story(st, min_words):
     st["sources"] = srcs if isinstance(srcs, list) else ([str(srcs)] if srcs else [])
     st["region"] = str(st.get("region") or "World")
     st["summary_en"] = str(st.get("summary_en") or "")
+    st["hook"] = drop_follow_lines(clean_script(str(st.get("hook") or "")))
     for k in ("image_topics", "image_keywords"):
         v = st.get(k)
         v = v if isinstance(v, list) else ([v] if v else [])
@@ -701,15 +732,124 @@ def _clean_story(st, min_words):
     return st
 
 
+# ---- Repeat check: no story about the same event as in the last 24 hours ---------------------------------
+STOP_WORDS = set("""the and for with from that this over after into amid says said will has have its his her their new
+first time meets meet meeting talks president minister prime leader government state states news report reports about
+against more than also been was were are not but who what when where which while there they them would could should may
+might can one two three four five year years week day days amid during under after before between other some such only
+just very most many much again back still says say told tells call calls calls urged urges hold holds held set sets""".split())
+
+
+def _kw(text):
+    return {w for w in re.findall(r"[a-z][a-z'-]{2,}", str(text).lower()) if w not in STOP_WORDS}
+
+
+def _surnames(people):
+    out = set()
+    for p in people or []:
+        toks = [t for t in re.split(r"[\s-]+", re.sub(r"\(.*?\)", "", str(p)).lower()) if len(t) >= 3]
+        if toks:
+            out.add(toks[-1])
+    return out
+
+
+def _story_rec(headline, summary="", people=None):
+    return {"title": str(headline or "").strip(), "hwords": _kw(headline),
+            "words": _kw(f"{headline} {summary}"), "people": _surnames(people)}
+
+
+def _jac(a, b):
+    return len(a & b) / len(a | b) if a and b else 0.0
+
+
+def _same_event(a, b):
+    jh, jf = _jac(a["hwords"], b["hwords"]), _jac(a["words"], b["words"])
+    if jh >= 0.4 or jf >= 0.3:
+        return True
+    return bool(a["people"] & b["people"]) and (jh >= 0.25 or jf >= 0.2)
+
+
+def is_repeat(st, others=None):
+    """Title of an earlier story about the same event (last 24 h, or `others`), else None."""
+    me = _story_rec(st.get("headline_en"), st.get("summary_en"), st.get("people_en"))
+    for r in (others if others is not None else RECENT_24):
+        if _same_event(me, r):
+            return r["title"] or "?"
+    return None
+
+
+def _entry_time(a):
+    try:
+        t = datetime.fromisoformat(str(a.get("time", "")).replace("Z", "+00:00"))
+    except Exception:
+        return None
+    return t if t.tzinfo else t.replace(tzinfo=timezone.utc)
+
+
+def recent_stories(archive, hours=24):
+    from datetime import timedelta
+    limit = datetime.now(timezone.utc) - timedelta(hours=hours)
+    out, seen = [], set()
+    for a in archive:
+        if not isinstance(a, dict):
+            continue
+        t = _entry_time(a)
+        if not t or t < limit:
+            continue
+        det = a.get("reel_details")
+        recs = ([_story_rec(x.get("headline_en"), x.get("summary_en"), x.get("people_en")) for x in det if isinstance(x, dict)]
+                if isinstance(det, list) and det else [_story_rec(h) for h in (a.get("stories_en") or [])])
+        for r in recs:
+            if r["title"] and r["title"].lower() not in seen:
+                seen.add(r["title"].lower())
+                out.append(r)
+    return out
+
+
+def _famous_first(st):
+    return 0 if famous_in_story(st) else (1 if st.get("people_en") else 2)
+
+
+def pick_reel_stories(cands):
+    """Drop repeats (last 24 h and inside the reel), keep half Middle East / half world, famous face first."""
+    fresh, rejected = [], []
+    for st in cands:
+        hit = None if ALLOW_REPEAT else is_repeat(st)
+        if not hit:
+            hit = is_repeat(st, [_story_rec(x.get("headline_en"), x.get("summary_en"), x.get("people_en")) for x in fresh])
+        if hit:
+            rejected.append(st["headline_en"])
+            log(f"Repeat skipped: '{st['headline_en']}' = '{hit}'")
+        else:
+            fresh.append(st)
+    if len(fresh) < 2:
+        raise ValueError("repeat: only %d new stories; already published: %s" % (len(fresh), " | ".join(rejected)))
+    n_me = math.ceil(REEL_N / 2)
+    me = [s for s in fresh if str(s.get("area", "")).strip().lower().startswith("me")]
+    wo = [s for s in fresh if s not in me]
+    chosen = me[:n_me] + wo[:REEL_N - n_me]
+    for s in fresh:                              # not enough of one side: fill with the other
+        if len(chosen) >= REEL_N:
+            break
+        if s not in chosen:
+            chosen.append(s)
+    chosen = [s for s in fresh if s in chosen]   # keep the model's order ...
+    chosen.sort(key=_famous_first)               # ... but a famous face first (cover + first seconds)
+    return chosen
+
+
 def validate_reel(d):
     rl = d.get("reel") if isinstance(d.get("reel"), dict) else {}
-    stories = [x for x in (_clean_story(st, 25) for st in (rl.get("stories") or [])) if x]
-    if len(stories) < 2:
-        raise ValueError(f"reel: only {len(stories)} usable stories (need at least 2)")
+    cands = [x for x in (_clean_story(st, 25) for st in (rl.get("stories") or [])) if x]
+    if len(cands) < 2:
+        raise ValueError(f"reel: only {len(cands)} usable stories (need at least 2)")
+    stories = pick_reel_stories(cands)
     ar = VIDEO_LANGUAGE == "ar"
-    hook = drop_follow_lines(clean_script(str(rl.get("hook") or "")))
+    hook = stories[0].get("hook") or ""
+    if not hook and stories[0] is cands[0]:
+        hook = drop_follow_lines(clean_script(str(rl.get("hook") or "")))
     d["reel"] = {
-        "stories": stories[:REEL_N],
+        "stories": stories,
         "hook": hook or ("إليكم أهم الأخبار الآن." if ar else "Here is the news you need now."),
         "cta": (f"تابعوا {CHANNEL_NAME_AR} لمزيد من الأخبار." if ar else "Follow Antartica News for more news."),
     }
@@ -826,16 +966,34 @@ def get_news(recent_titles):
     hl = None if use_search else headlines
     prompt = build_reel_prompt(recent_titles, hl) if RUN_KIND == "reel" else build_prompt(recent_titles, hl)
     check = validate_reel_only if RUN_KIND == "reel" else validate_news
-    last = None
+    global ALLOW_REPEAT
+    import copy
+    last, extra = None, ""
     for attempt in range(1, 4):
-        model, text = llm_generate(prompt, use_search=use_search)
+        model, text = llm_generate(prompt + extra, use_search=use_search)
         try:
-            data = check(parse_json(text))
+            raw = parse_json(text)
+            data = check(copy.deepcopy(raw))
             data["_model"] = model
             return data
         except Exception as e:
             last = e
-            log(f"Bad model output (attempt {attempt}): {e}")
+            log(f"Bad model output (attempt {attempt}): {str(e)[:400]}")
+            if str(e).startswith("repeat"):
+                if attempt == 3:       # last resort: better a repeated story than no video at all
+                    log("No new stories after 3 tries - repeats allowed for this run")
+                    ALLOW_REPEAT = True
+                    try:
+                        data = check(raw)
+                        data["_model"] = model
+                        return data
+                    except Exception as e2:
+                        last = e2
+                    finally:
+                        ALLOW_REPEAT = False
+                extra = ("\n\nIMPORTANT: your previous answer contained stories that were ALREADY PUBLISHED in the last "
+                         "24 hours (" + str(e).split("already published:", 1)[-1].strip()[:600] +
+                         "). Choose OTHER events from the headlines.")
             time.sleep(5)
     raise RuntimeError(f"The model did not return usable JSON: {last}")
 
@@ -1045,7 +1203,37 @@ def title_card(dst, sources=None):
 
 
 # ---- Wikipedia / Wikimedia Commons: people, countries, maps, places ----------
-WIKI_UA = {"User-Agent": "AntarticaNewsBot/1.0 (automated news video project)"}
+WIKI_UA = {"User-Agent": "AntarticaNewsBot/1.1 (https://github.com/aliizahra369/ANTARTICA-NEWS-REEL; automated news video project)"}
+
+
+def _wiki_get(url, **kw):
+    """GET with a short wait and retry when Wikimedia says 'too many requests' (429) or is busy (5xx)."""
+    r = None
+    to = kw.pop("timeout", 20)
+    for i in range(3):
+        try:
+            r = requests.get(url, headers=WIKI_UA, timeout=to, **kw)
+        except requests.RequestException:
+            if i == 2:
+                raise
+            time.sleep(2 + 2 * i)
+            continue
+        if r.status_code in (429, 500, 502, 503, 504):
+            time.sleep(2 + 2 * i)
+            continue
+        return r
+    return r
+
+
+def wiki_resolve_title(title):
+    """Closest English Wikipedia article title (e.g. a different spelling of a name), or None."""
+    r = _wiki_get("https://en.wikipedia.org/w/api.php",
+                  params={"action": "opensearch", "search": title, "limit": 1, "namespace": 0, "format": "json"})
+    try:
+        hits = r.json()[1] if r is not None and r.status_code == 200 else []
+    except Exception:
+        hits = []
+    return hits[0] if hits else None
 GOOD_EXT = (".jpg", ".jpeg", ".png", ".svg", ".webp")
 
 
@@ -1060,12 +1248,20 @@ def _commons_filename(url):
     return unquote(name) if name else None
 
 
-def wiki_lead_image(title):
+def wiki_lead_image(title, _resolved=False):
     """Return (filename, width) of the Wikipedia article's lead image if it is on Commons."""
     from urllib.parse import quote
 
     url = "https://en.wikipedia.org/api/rest_v1/page/summary/" + quote(title.strip().replace(" ", "_"), safe="")
-    r = requests.get(url, headers=WIKI_UA, timeout=20)
+    r = _wiki_get(url)
+    if r is None:
+        return None
+    if r.status_code == 404 and not _resolved:     # unknown title: try the closest article (other spelling)
+        alt = wiki_resolve_title(title)
+        if alt and alt.lower() != title.strip().lower():
+            log(f"Wikipedia: '{title}' not found, using '{alt}'")
+            return wiki_lead_image(alt, _resolved=True)
+        return None
     if r.status_code != 200:
         return None
     j = r.json()
@@ -1086,11 +1282,10 @@ def wiki_lead_image(title):
 
 def commons_credit(fname):
     """Return (license, author, width, height) or None if the license is not safe to reuse."""
-    r = requests.get(
+    r = _wiki_get(
         "https://commons.wikimedia.org/w/api.php",
         params={"action": "query", "titles": "File:" + fname, "prop": "imageinfo",
                 "iiprop": "extmetadata|size", "format": "json", "formatversion": 2},
-        headers=WIKI_UA, timeout=20,
     )
     info = r.json()["query"]["pages"][0]["imageinfo"][0]
     md = info["extmetadata"]
@@ -1113,8 +1308,8 @@ def wiki_extra_names(title, limit=8):
     from urllib.parse import quote
 
     url = "https://en.wikipedia.org/api/rest_v1/page/media-list/" + quote(title.strip().replace(" ", "_"), safe="")
-    r = requests.get(url, headers=WIKI_UA, timeout=20)
-    if r.status_code != 200:
+    r = _wiki_get(url)
+    if r is None or r.status_code != 200:
         return []
     out = []
     for it in r.json().get("items", []):
@@ -1141,8 +1336,8 @@ def download_commons(fname, width, dst_raw):
 
     w = min(1280, width) if width else 1280
     url = f"https://commons.wikimedia.org/wiki/Special:FilePath/{quote(fname)}?width={w}"
-    r = requests.get(url, headers=WIKI_UA, timeout=40)
-    if r.status_code != 200 or len(r.content) < 3000:
+    r = _wiki_get(url, timeout=40)
+    if r is None or r.status_code != 200 or len(r.content) < 3000:
         return False
     dst_raw.write_bytes(r.content)
     return True
@@ -1197,6 +1392,7 @@ def wiki_images(topics, folder, want=24, per_topic=3, max_seconds=170, allowed="
     """allowed = lower-case text of the story (headline, summary, narration): used to check people."""
     paths, credits = [], []
     used = used if used is not None else set()
+    here = set()      # files already taken for THIS story
     t0 = time.time()
     for topic in topics:
         if len(paths) >= want or time.time() - t0 > max_seconds:
@@ -1233,8 +1429,10 @@ def wiki_images(topics, folder, want=24, per_topic=3, max_seconds=170, allowed="
             if got >= per_topic or len(paths) >= want:
                 break
             portrait = is_lead and is_person
-            if fname in used or (fname in BLOCKED_IMAGES and not portrait):
-                continue   # already used in this run, or (not a portrait) already used in the last day
+            # the portrait of a person of the story may repeat (same face in other runs is fine);
+            # other pictures: not twice in this run and not again within a day
+            if fname in here or (not portrait and (fname in used or fname in BLOCKED_IMAGES)):
+                continue
             try:
                 cred = commons_credit(fname)
                 if not cred:
@@ -1251,6 +1449,7 @@ def wiki_images(topics, folder, want=24, per_topic=3, max_seconds=170, allowed="
                 RAW_OF[str(dst)] = str(raw)
                 paths.append(dst)
                 used.add(fname)
+                here.add(fname)
                 if portrait:
                     PERSON_IMAGES.add(str(dst))
                 else:
@@ -1775,7 +1974,29 @@ def _ass_text(t):
     return re.sub(r"[{}\\]", "", str(t)).replace("\n", " ").strip()
 
 
-def write_ass(path, cues, title, title_until):
+def translate_lines(lines):
+    """English subtitle line for every Arabic line (same order). None if it fails (the Reel then stays Arabic only)."""
+    if not lines:
+        return None
+    prompt = ("Translate each of these Arabic news narration lines into short, natural English for video subtitles. "
+              "Keep the facts exactly, keep names as they are usually written in English, no additions.\n"
+              f"Return ONLY a JSON array of exactly {len(lines)} strings, in the same order, no markdown.\n\n"
+              + json.dumps(lines, ensure_ascii=False))
+    for attempt in (1, 2):
+        try:
+            _, text = llm_generate(prompt)
+            t = re.sub(r"^```(?:json)?\s*|\s*```$", "", text.strip())
+            m = re.search(r"\[.*\]", t, re.S)
+            arr = json.loads(m.group(0) if m else t)
+            if isinstance(arr, list) and len(arr) == len(lines) and all(isinstance(x, str) and x.strip() for x in arr):
+                return [re.sub(r"\s+", " ", x).strip() for x in arr]
+            log(f"English subtitles: wrong answer (attempt {attempt})")
+        except Exception as e:
+            log(f"English subtitles error (attempt {attempt}): {str(e)[:200]}")
+    return None
+
+
+def write_ass(path, cues, title, title_until, en_cues=None):
     head = (
         "[Script Info]\nScriptType: v4.00+\nPlayResX: 1080\nPlayResY: 1920\nWrapStyle: 0\nScaledBorderAndShadow: yes\n\n"
         "[V4+ Styles]\n"
@@ -1784,6 +2005,8 @@ def write_ass(path, cues, title, title_until):
         "MarginR, MarginV, Encoding\n"
         f"Style: Sub,{SUB_FONT},68,&H00FFFFFF,&H00FFFFFF,&H00000000,&H80000000,-1,0,0,0,100,100,0,0,1,5,2,2,70,70,330,1\n"
         f"Style: Title,{SUB_FONT},84,&H00FFFFFF,&H00FFFFFF,&H00241AB0,&H00000000,-1,0,0,0,100,100,0,0,3,26,0,8,70,70,210,1\n"
+        # English line: smaller, light yellow, below the Arabic subtitle
+        f"Style: SubEn,{SUB_FONT},44,&H0080E6FF,&H0080E6FF,&H00000000,&H80000000,-1,0,0,0,100,100,0,0,1,3,1,2,80,80,120,1\n"
         "\n[Events]\nFormat: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\n"
     )
     ev = []
@@ -1791,6 +2014,8 @@ def write_ass(path, cues, title, title_until):
         ev.append(f"Dialogue: 1,{_ass_time(0)},{_ass_time(title_until)},Title,,0,0,0,,{_ass_text(title)}")
     for a, b, txt in cues:
         ev.append(f"Dialogue: 0,{_ass_time(a)},{_ass_time(b)},Sub,,0,0,0,,{_ass_text(txt)}")
+    for a, b, txt in en_cues or []:
+        ev.append(f"Dialogue: 0,{_ass_time(a)},{_ass_time(b)},SubEn,,0,0,0,,{_ass_text(txt)}")
     Path(path).write_text(head + "\n".join(ev) + "\n", encoding="utf-8")
 
 
@@ -1805,8 +2030,15 @@ def make_reel_clip(news, groups, end_card, out, cover_seconds=COVER_SECONDS):
     for i, st in enumerate(stories):
         segs += [("body", x, i) for x in split_sentences(st["text"])]
     segs.append(("cta", reel["cta"], None))
+    en = None
+    if SUBS_EN and L == "ar":
+        en = translate_lines([text for kind, text, _ in segs if kind != "cta"])
+        if en:
+            en.append("Follow Antartica News for more news.")
+            log(f"English subtitles: {len(en)} lines")
     gap = 0.15
     wavs, cues, spans, t = [], [], [], 0.0
+    en_cues = []
     cta_start = 0.0
     for i, (kind, text, sidx) in enumerate(segs):
         mp3, wav = WORK / f"tk{i}.mp3", WORK / f"tk{i}.wav"
@@ -1829,6 +2061,14 @@ def make_reel_clip(news, groups, end_card, out, cover_seconds=COVER_SECONDS):
             acc += w
             b = t + dur * acc / sum(weights)
             cues.append((a, b, c))
+        if en:   # English: the same sentence, in pieces of about 10 words, over the same time
+            ech = chunk_words(en[i], size=10)
+            ew = [max(1, len(c)) for c in ech]
+            acc = 0.0
+            for c, w in zip(ech, ew):
+                a = t + dur * acc / sum(ew)
+                acc += w
+                en_cues.append((a, t + dur * acc / sum(ew), c))
         t += dur + gap
     total = t - gap + 0.4
     voice = WORK / "tk_voice.wav"
@@ -1865,7 +2105,7 @@ def make_reel_clip(news, groups, end_card, out, cover_seconds=COVER_SECONDS):
             log(f"Vertical cover skipped: {str(e)[:300]}")
 
     ass = WORK / "tk.ass"
-    write_ass(ass, cues, None if cover else first["headline_" + L], cover_seconds)
+    write_ass(ass, cues, None if cover else first["headline_" + L], cover_seconds, en_cues)
     base_fc = (
         "[0:v]fps=30,format=yuv420p,split=2[a][b];"     # constant 30 fps so subtitles and cover switch on time
         "[a]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,boxblur=30:5,eq=brightness=-0.12[bg];"
@@ -2088,20 +2328,51 @@ def set_youtube_thumbnail(video_id, image):
     yt.thumbnails().set(videoId=video_id, media_body=MediaFileUpload(str(image), mimetype="image/jpeg")).execute()
 
 
-def upload_youtube_short(vertical, news, title, full_url):
-    """Upload the 9:16 clip as a YouTube Short that points to the full bulletin."""
+def shorts_allowed(archive):
+    """Upload a Short in this run? Only in SHORTS_HOURS (Berlin) and at most SHORTS_MAX per YouTube quota day."""
+    if not SHORTS_ON:
+        return False, "off (SHORTS=0)"
+    if not (YT_CLIENT_ID and YT_CLIENT_SECRET and YT_REFRESH_TOKEN):
+        return False, "YouTube secrets missing"
+    from zoneinfo import ZoneInfo
+    now = datetime.now(timezone.utc)
+    hour = now.astimezone(ZoneInfo("Europe/Berlin")).hour
+    if hour not in SHORTS_HOURS:
+        return False, f"not a Shorts hour ({hour}:xx Berlin; Shorts hours: {sorted(SHORTS_HOURS)})"
+    la = ZoneInfo("America/Los_Angeles")          # the YouTube quota day starts at midnight Pacific time
+    today = now.astimezone(la).date()
+    done = sum(1 for a in archive if isinstance(a, dict) and a.get("short_id")
+               and _entry_time(a) and _entry_time(a).astimezone(la).date() == today)
+    if done >= SHORTS_MAX:
+        return False, f"already {done} Shorts today (max {SHORTS_MAX})"
+    return True, f"{done + 1}. Short today"
+
+
+def upload_reel_short(vertical, news):
+    """Upload the Reel (9:16, under 3 minutes) as a YouTube Short."""
     ar = VIDEO_LANGUAGE == "ar"
-    st = safe_title(title)
-    short_title = (st[:88] + " #Shorts") if len(st) > 88 else (st + " #Shorts")
-    desc = "\n".join([
-        news["headline_" + VIDEO_LANGUAGE], "",
-        ("▶ النشرة الكاملة: " if ar else "▶ Full bulletin: ") + full_url, "",
-        "🔔 اشترك في القناة لتصلك النشرات القادمة" if ar else "🔔 Subscribe for the next bulletins", "",
-        "ملخص إخباري مُعدّ بالذكاء الاصطناعي وبصوت اصطناعي." if ar
-        else "AI-generated news summary with a synthetic voice.", "",
-        "#Shorts #أخبار #أخبار_العالم #AntarticaNews" if ar else "#Shorts #WorldNews #AntarticaNews",
-    ])
-    return upload_youtube(vertical, short_title, desc, build_tags(news))
+    reel = news["reel"]
+    stories = reel["stories"]
+    head = safe_title(stories[0]["headline_" + VIDEO_LANGUAGE])
+    title = (head[:88] + " #Shorts") if len(head) > 88 else (head + " #Shorts")
+    srcs = []
+    for st in stories:
+        for x in clean_sources(st.get("sources"), 3):
+            if x not in srcs:
+                srcs.append(x)
+    lines = [reel.get("hook", ""), ""]
+    lines += [f"🔴 {st['headline_' + VIDEO_LANGUAGE]}" for st in stories]
+    if ar:
+        lines += [""] + [f"• {st['headline_en']}" for st in stories]
+    lines += [""]
+    if srcs:
+        lines += [("📡 المصادر / Sources: " if ar else "📡 Sources: ") + ", ".join(srcs[:5]), ""]
+    lines += [
+        "🔔 اشترك في القناة لتصلك آخر الأخبار" if ar else "🔔 Subscribe for the latest news", "",
+        "ملخص إخباري مُعدّ بالذكاء الاصطناعي وبصوت اصطناعي. / AI-generated news summary with a synthetic voice.", "",
+        "#Shorts #أخبار #أخبار_العالم #الشرق_الأوسط #AntarticaNews #news" if ar else "#Shorts #WorldNews #AntarticaNews",
+    ]
+    return upload_youtube(vertical, title, "\n".join(lines)[:4900], build_tags(news)), title
 
 
 def upload_facebook(video, title, description, youtube_url=None):
@@ -2157,7 +2428,7 @@ def build_instagram_caption(d, title=None):
     if srcs:
         parts.append(("📡 المصادر: " if ar else "📡 Sources: ") + ", ".join(srcs[:5]))
     parts += [
-        "▶ النشرات الكاملة على يوتيوب - الرابط في البايو 🔗" if ar else "▶ Full bulletins on YouTube - link in bio 🔗",
+        "▶ تابعونا أيضاً على يوتيوب - الرابط في البايو 🔗" if ar else "▶ Also on YouTube - link in bio 🔗",
         "",
         "ملخص إخباري مُعدّ بالذكاء الاصطناعي وبصوت اصطناعي. الصور: Wikimedia Commons / Pixabay" if ar
         else "AI-generated news summary with a synthetic voice. Images: Wikimedia Commons / Pixabay",
@@ -2423,11 +2694,15 @@ def main():
     wd.daemon = True
     wd.start()
     check_env()
+    if RUN_KIND_ASKED != RUN_KIND:
+        log("Long YouTube bulletins are off (LONG_VIDEOS=0): this 'full' run makes a Reel + YouTube Short instead")
     log(f"Start | kind={RUN_KIND} reel_stories={REEL_N} language={VIDEO_LANGUAGE} privacy={PRIVACY} "
         f"dry_run={DRY_RUN} focus={FOCUS or '-'} facebook={FB_ENABLED} instagram={IG_ENABLED} mode_setting={BULLETIN_MODE}")
     archive = load_archive()
     load_blocked_images(archive)
-    global MODE
+    global MODE, RECENT_24
+    RECENT_24 = recent_stories(archive, hours=24)
+    log(f"Repeat check: {len(RECENT_24)} stories published in the last 24 hours")
     MODE = pick_mode(archive) if RUN_KIND == "full" else "mix"
     log(f"Bulletin type: {MODE} | blocked images from the last day: {len(BLOCKED_IMAGES)}")
     recent = []
@@ -2526,13 +2801,6 @@ def main():
                 log(f"Facebook: published video id {fb_id}")
             except Exception as e:
                 log(f"Facebook upload skipped (YouTube already done): {str(e)[:400]}")
-        if YT_SHORTS and vertical and Path(vertical).exists():
-            try:
-                short_id = upload_youtube_short(vertical, news, title,
-                                                f"https://www.youtube.com/watch?v={video_id}")
-                log(f"YouTube Short: https://www.youtube.com/shorts/{short_id}")
-            except Exception as e:
-                log(f"YouTube Short skipped (main video already done): {str(e)[:300]}")
         if REELS_TOKEN and video_id:
             try:
                 update_latest_redirect(video_id, title)
@@ -2551,6 +2819,25 @@ def main():
     else:
         log("Instagram: off (INSTAGRAM_USER_ID / INSTAGRAM_PAGE_TOKEN not set)")
 
+    # ---- YouTube Short = the same Reel (after Instagram, so Instagram never waits for YouTube)
+    short_id = None
+    ok, why = shorts_allowed(archive)
+    if not ok:
+        log(f"YouTube Short: skipped - {why}")
+    elif not (vertical and Path(vertical).exists()):
+        log("YouTube Short: skipped - no vertical video was created")
+    else:
+        try:
+            short_id, stitle = upload_reel_short(vertical, news)
+            log(f"YouTube Short ({why}): https://www.youtube.com/shorts/{short_id}")
+            if REELS_TOKEN:
+                try:
+                    update_latest_redirect(short_id, stitle)
+                except Exception as e:
+                    log(f"Latest-video link skipped: {str(e)[:200]}")
+        except Exception as e:
+            log(f"YouTube Short failed (Instagram already done): {str(e)[:400]}")
+
     reel_titles = [st["headline_en"] for st in news["reel"]["stories"]]
     archive.append({
         "time": datetime.now(timezone.utc).isoformat(timespec="seconds"),
@@ -2559,6 +2846,9 @@ def main():
         "title_en": news.get("headline_en") or reel_titles[0],
         "stories_en": [st["headline_en"] for st in news.get("stories", [])] + reel_titles,
         "youtube_id": video_id,
+        "short_id": short_id,
+        "reel_details": [{"headline_en": st["headline_en"], "summary_en": st.get("summary_en", ""),
+                          "people_en": st.get("people_en", [])} for st in news["reel"]["stories"]],
         "language": VIDEO_LANGUAGE,
         "mode": MODE,
         "model": news.get("_model"),
