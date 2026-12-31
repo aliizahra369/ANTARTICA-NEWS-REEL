@@ -129,7 +129,8 @@ VOICES = {"ar": "ar-SA-HamedNeural", "en": "en-US-GuyNeural"}
 CHANNEL_NAME = env("CHANNEL_NAME", "Antartica News")
 # NAMES_IN_ENGLISH=1: the voice says foreign names (people, outlets, the channel) in English letters,
 # so they are pronounced the English way. Arab names stay Arabic. Set "0" in bot.yml for the old way.
-NAMES_EN = env("NAMES_IN_ENGLISH", "1") == "1"
+# 2026-12-31: OFF by default - the Arabic voice reads Latin letters badly, so ALL names are written in Arabic letters.
+NAMES_EN = env("NAMES_IN_ENGLISH", "0") == "1"
 CHANNEL_NAME_AR = env("CHANNEL_NAME_AR", "Antartica News" if NAMES_EN else "أنتارتيكا نيوز")
 WATERMARK_TEXT = env("WATERMARK_TEXT", CHANNEL_NAME.upper())
 
@@ -534,10 +535,18 @@ def names_rule_text():
             "- In ALL HEADLINES, the YouTube titles and the thumbnail title use Arabic letters only, with the most common "
             "spelling used by Al Jazeera and BBC Arabic (e.g. زيلينسكي، ترامب، ميرتس، ستارمر), always the same spelling."
         )
+    if VIDEO_LANGUAGE == "ar":
+        return (
+            "- ARABIC LETTERS ONLY in every \"text\", \"hook\", \"reel.hook\" and every Arabic headline (headline_ar, titles): never write a single Latin letter there (the English fields stay English). "
+            "Write ALL names in Arabic letters with the most common spelling used by Al Jazeera and BBC Arabic, always the same: "
+            "people (ترامب، بوتين، زيلينسكي، ميرتس، ماكرون، ستارمر، شي جين بينغ، نتنياهو، آيزنكوت), countries and cities "
+            "(الولايات المتحدة، واشنطن، فلوريدا، موسكو، بكين، برلين، لندن، باريس، كييف), organisations (الناتو، الأمم المتحدة، "
+            "الاتحاد الأوروبي) and news outlets (رويترز، بي بي سي، دويتشه فيله، الغارديان، الجزيرة، فرانس ٢٤، يورونيوز، "
+            "أسوشيتد برس). Write numbers as words or Arabic digits."
+        )
     return (
-        "- Write every outlet and organisation name the way it is pronounced in the narration language. In Arabic use "
-        "Arabic letters only (DW = دويتشه فيله, BBC = بي بي سي, Guardian = الغارديان, Al Jazeera = الجزيرة, "
-        "France 24 = فرانس ٢٤, Euronews = يورونيوز), with the most common spelling, always the same."
+        "- Write every outlet and organisation name the way it is pronounced in the narration language, "
+        "with the most common spelling, always the same."
     )
 
 
