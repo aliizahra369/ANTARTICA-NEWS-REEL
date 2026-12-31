@@ -1,30 +1,5 @@
 [
   {
-    "time": "2026-12-04T19:29:46+00:00",
-    "title": "انفجار بموقع نووي روسي وجلسة إنفيديا بالكونغرس واتهامات لروسيا بالفبركة",
-    "title_en": "Sarov Nuclear Explosion, Nvidia Senate Hearing, and NATO Airspace Debate",
-    "stories_en": [
-      "Five Killed in Blast at Russian Nuclear Weapons Research Center",
-      "Senate Grills Nvidia CEO Over AI Chip Smuggling to China as Trump Defends Him",
-      "UK and France Accuse Russia of Stalling Tactics Over Fake Transcript",
-      "Poland Defends Plan to Intercept Russian Missiles Over Ukrainian Airspace",
-      "North Korea and China Pledge Closer Ties During Kim's State Visit"
-    ],
-    "youtube_id": "9mxBZkChtIw",
-    "language": "ar",
-    "mode": "world",
-    "model": "gemini-3.6-flash",
-    "sources": [
-      "BBC News",
-      "Al Jazeera",
-      "The Japan Times",
-      "NPR",
-      "France 24"
-    ],
-    "script_en": "",
-    "script_ar": "تشهد الساحة الدولية تطورات أمنية وسياسية متسارعة تضع ملفات التسليح والتكنولوجيا في صدارة الاهتمام العالمي. نبدأ من روسيا، حيث أعلنت سلطات الطوارئ مقتل خمسة أشخاص في حادث انفجار وقع داخل مركز أبحاث وتطوير الأسلحة النووية بمدينة ساروف المغلقة بوسط البلاد. ووفق ما أوردته هيئة الإذاعة البريطانية بي بي سي وشبكة الجزيرة وصحيفة جابان تايمز، أكد المسؤولون الروس أن الحادث لا يشكل أي تهديد للسلامة العامة وأن مستويات الإشعاع بقيت طبيعية. وتتميز مدينة ساروف بأهمية استراتيجية بالغة كمركز سري لبحوث الترسانة النووية الروسية. وتكمن أهمية هذا التطور في تسليط الضوء على المخاطر التشغيلية والأمنية المحيطة بالبنية التحتية لمنشآت الأسلحة النووية وتأثير الحوادث التقنية على سلامة المنشآت الاستراتيجية لدى القوى الكبرى، بينما تتابع الأوساط الدولية أي خلل في هذه المنشآت الحساسة.\n\nننتقل إلى الولايات المتحدة، حيث تتصاعد المواجهة السياسية والتكنولوجية حول تهريب شرائح الذكاء الاصطناعي إلى الصين. ووفق شبكة إن بي آر وهيئة الإذاعة البريطانية بي بي سي، خضع الرئيس التنفيذي لشركة إنفيديا جينسن هوانغ لجلسة استماع قاسية في مجلس الشيوخ الأمريكي ركزت على تقارير تهريب الشرائح وعلاقته بمصادر صينية ومخاطر الأمن القومي. وفي المقابل، دافع الرئيس الأمريكي دونالد ترامب عن هوانغ، مشدداً على أن الشرائح الإلكترونية هي السلاح الأكثر قوة في العالم وأنه يجب حمايته. وفي التطورات ذاتها، اتهم السيناتور كريس فان هولين وزير التجارة هوارد لوتنيك بالتغاضي عن التحذيرات، بينما طالب أعضاء في المجلس باستدعاء أعضاء مجلس إدارة إنفيديا. وتكمن أهمية هذه القضية في انعكاس سباق التكنولوجيا بين واشنطن وبكين على التشريعات والأمن القومي وأسواق المال.\n\nوفي القارة الأوروبية، اتهمت فرنسا والمملكة المتحدة روسيا باستخدام تكتيكات المماطلة وممارسة التضليل الإعلامي لإعاقة مساعي السلام. وحسب ما أفادت به قناة فرانس ٢٤ وهيئة الإذاعة البريطانية بي بي سي، نددت باريس ولندن بشدة بادعاءات موسكو المتعلقة بتسريب نص مكالمة هاتفية بين رئيس الوزراء البريطاني أندي بورنهام والرئيس الفرنسي إيمانويل ماكرون، ووصفتا المكالمة بالمفبركة بالكامل. وكانت الخارجية الروسية قد استدعت سفيري فرنسا وبريطانيا للتعبير عن احتجاج الكرملين الغاضب، بينما اعتبرت الدولتان الغربيتان الخطوة محاولة للتشويش الممنهج على الجهود الدولية الحالية. وتكمن أهمية هذه الأزمة الدبلوماسية في كشف حدة حرب المعلومات المستعرة بين موسكو والعواصم الغربية، وتأثير هذا التوتر السيادي المباشر على فرص الحوار الدبلوماسي والتفاهمات الأمنية المستقبلية في القارة الأوروبية في هذه المرحلة الحساسة من الأزمة.\n\nوبالتحول إلى الجبهة الشرقية لحلف الناتو، دافعت بولندا عن مقترح عسكري مثير للجدل يسمح بإسقاط الصواريخ والمسيرات الروسية في الأجواء الأوكرانية. ونقلت قناة فرانس ٢٤ أن وارسو شددت خلال قمة للحلف على استكمال خطتها لمواجهة أي مسيرات أو صواريخ تبدو مساراتها متجهة نحو أراضي دول التحالف الغربي. في المقابل، حذرت السلطات الروسية من أن تنفيذ هذه الخطوة يمثل مساراً شديد المواجهة ومستفزاً للغاية. وتأتي هذه التطورات بالتزامن مع مخاوف أعضاء الحلف من تصاعد المخاطر الأمنية على الحدود الشرقية. وتكمن أهمية هذا المقترح البولندي في مخاطر توسيع الانخراط العسكري المباشر لحلف الناتو، ونقل عمليات الاعتراض الجوي إلى داخل المجال الجوي الأوكراني، مما يزيد من احتمالات وقوع صدام عسكري مباشر بين روسيا ودول الحلف الأطلسي.\n\nونختم من شرق آسيا، حيث تعهدت كوريا الشمالية والصين بتعزيز العلاقات الثنائية والروابط الاستراتيجية خلال أول زيارة دولة يقوم بها الزعيم الكوري الشمالي كيم جونغ أون إلى بكين. وحسب ما أوردته هيئة الإذاعة البريطانية بي بي سي، جاء هذا التعهد والتنسيق المشترك في وقت يطمح فيه الرئيس الأمريكي دونالد ترامب لعقد اجتماع مع كيم، وهو العرض الذي قوبل بالرفض والتجاهل من بيونغ يانغ حتى الآن. وتبرز هذه الخطوة حرص العاصمتين على تعزيز التضامن السياسي والاقتصادي. وتكمن أهمية هذا اللقاء في إعادة تشكيل التحالفات بشرق آسيا وتأكيد بكين دورها المحوري الداعم لكوريا الشمالية، مما يعقد المساعي الدبلوماسية الأمريكية للتعامل مع الملف النووي الكوري واستراتيجيات النفوذ الدولي في المنطقة."
-  },
-  {
     "time": "2026-12-05T07:30:45+00:00",
     "title": "نشرة الشرق الأوسط: إنقاذ طيار إف-16 بمضيق هرمز واعتراض صاروخ بالسعودية",
     "title_en": "Middle East Bulletin: Tensions in Hormuz, Saudi Interception & Regional Diplomacy",
@@ -9202,6 +9177,56 @@
       "Ruhollah Khomeini by Jamaran 1.jpg",
       "Dec 10 2006 anti-government rally Beirut.jpg",
       "Flag_of_Lebanon.svg"
+    ],
+    "script_en": "",
+    "script_ar": ""
+  },
+  {
+    "time": "2026-12-31T19:24:01+00:00",
+    "kind": "reel",
+    "title": "خطط ترامب لتعديل واشنطن تواجه تصويتا ليلة رأس السنة",
+    "title_en": "Trump's plans to reshape Washington face New Year's Eve vote",
+    "stories_en": [
+      "Trump's plans to reshape Washington face New Year's Eve vote",
+      "Lieberman sets mid-April deadline to disarm Hamas in Gaza"
+    ],
+    "youtube_id": null,
+    "short_id": "0kAOgGXFhEA",
+    "reel_details": [
+      {
+        "headline_en": "Trump's plans to reshape Washington face New Year's Eve vote",
+        "summary_en": "US President Donald Trump's plans to reshape Washington face a vote on New Year's Eve amid opposition from residents over overhauling a golf course.",
+        "people_en": [
+          "Donald Trump"
+        ]
+      },
+      {
+        "headline_en": "Lieberman sets mid-April deadline to disarm Hamas in Gaza",
+        "summary_en": "Israeli Defence Minister Avigdor Lieberman set mid-April as a deadline for the Peace Council to disarm Hamas under Donald Trump's Gaza plan.",
+        "people_en": [
+          "Avigdor Lieberman",
+          "Donald Trump"
+        ]
+      }
+    ],
+    "language": "ar",
+    "mode": "mix",
+    "model": "gemini-3.6-flash",
+    "sources": [
+      "BBC News",
+      "Sky News Arabia"
+    ],
+    "images": [
+      "12-07-13-washington-by-RalfR-08.jpg",
+      "National Mall, Lincoln Memorial 04448v.jpg",
+      "Flag_of_the_United_States_(DDD-F-416E_specifications).svg",
+      "Extreme Makeover, Mesa Verde Edition - panoramio.jpg",
+      "https://pixabay.com/get/gdc378e507b4fe7c6654b08223fd4e0b9c34a58102dd01ccaa8d3b13f2c9a8ded164ca3af4579f0a6809d2d92197eda59d327eb81bea0f56781ebc6ae56a774b2_1280.jpg",
+      "Avigdor Lieberman in Latvia (cropped).jpg",
+      "James Mattis, Reuven Rivlin & Avigdor Lieberman in Israel, April 2017 (33365819043).jpg",
+      "Gaza_Strip_in_Palestine.svg",
+      "Palestine refugees initially displaced to Beach camp in Gaza board boats to Lebanon or Egypt during the 1948 war..jpg",
+      "https://pixabay.com/get/g8da547910eef858ebf4790643d73fe54c7595bb3d0940e6a1e99510da7c202a8fd4b299a6b1c285350aa34020c36e778e6ecfb80909035d557403dcf59af5d8d_1280.jpg"
     ],
     "script_en": "",
     "script_ar": ""
