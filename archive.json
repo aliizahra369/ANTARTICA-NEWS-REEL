@@ -1,32 +1,5 @@
 [
   {
-    "time": "2026-12-05T10:13:09+00:00",
-    "title": "ضربة حوثية تستهدف برجاً بالرياض وحشد حاشد ببغداد وكارثة الفيضانات في غزة",
-    "title_en": "Houthi Strike Hits Central Riyadh Tower, Sadr Supporters Rally in Baghdad, and Severe Flooding Hits Gaza",
-    "stories_en": [
-      "Syrian Naval Chief Killed in Houthi Strike During Exercise in Saudi Arabia",
-      "Houthi Missile Debris Hits Central Riyadh Office Tower, Injuring Four",
-      "Tens of Thousands of Sadr Supporters Mass in Baghdad Supporting Anti-Corruption and Arms Restrictions",
-      "Child Drowns and Camps Submerged in Gaza Amid Torrential Rains and WHO Meningitis Warning",
-      "War and Siege in Taiz Force Over 500,000 Students to Learn from Home",
-      "US F-16 Pilot Rescued Near Strait of Hormuz Following Crash Off Oman Coast"
-    ],
-    "youtube_id": "VWvgpvFX-3Y",
-    "language": "ar",
-    "mode": "me",
-    "model": "gemini-3.6-flash",
-    "sources": [
-      "BBC News",
-      "France 24",
-      "France 24 Arabic",
-      "Sky News Arabia",
-      "Al Jazeera",
-      "BBC Arabic"
-    ],
-    "script_en": "",
-    "script_ar": "تشهد منطقة الشرق الأوسط تطورات سياسية وأمنية متسارعة تؤثر على توازنات المنطقة واستقرارها. نبدأ من سوريا، حيث نقلت شبكة بي بي سي عن مسؤولين سوريين تصريحهم لوكالة رويترز بأن قائد القوات البحرية السورية قُتل خلال تدريبات عسكرية في السعودية، وذلك إثر ضربة نفذها الحوثيون في اليمن. وأفاد الحوثيون من جانبهم بأنهم شنوا هجوماً استهدف قاعدتين عسكريتين سعوديتين خلال هذه المناورات. وتأتي هذه الحادثة لتسلط الضوء على تداعيات الصراع اليمني العابر للحدود وامتداده المتزايد ليصل إلى قيادات عسكرية إقليمية رفيعة المستوى في المنطقة. ويعكس هذا التطور النوعي خطورة الهجمات الصاروخية التي ينفذها الحوثيون، وتأثيرها المباشر على الأمن الإقليمي والتنسيق العسكري بين الدول العربية. وتكمن أهمية هذا الحدث في أنه يمثل تصعيداً ينطوي على مخاطر كبيرة تهدد الاستقرار العسكري في منطقة الخليج العربي.\n\nننتقل إلى المملكة العربية السعودية، حيث أفادت قناة فرانس ٢٤ بأن السلطات السعودية أعلنت يوم الخميس عن استهداف المتمردين الحوثيين للعاصمة الرياض بصاروخ باليستي. وأوضحت المصادر أن حطام الصاروخ الذي تم اعتراضه سقط على برج مكتبي في وسط المدينة، مما أسفر عن إحباط الهجوم ولكن مع إصابة أربعة أشخاص بجروح وإلحاق أضرار مادية بالبناء. وتعد هذه الحادثة أول ضربة مسجلة تطال قلب العاصمة الرياض منذ فترة طويلة في إطار النزاع المستمر منذ سنوات. وتكمن أهمية هذا التطور في أنه يشكل تحولاً أمنياً بارزاً يعيد تهديدات الحوثيين إلى العمق السعودي، مما يزيد من الضغوط على الدبلوماسية الإقليمية وجهود التهدئة المتواصلة في المنطقة.\n\nوفي العراق، ذكرت قناة فرانس ٢٤ عربي أن عشرات الآلاف من أنصار الزعيم الشيعي مقتدى الصدر احتشدوا يوم الجمعة للمشاركة في صلاة جماعية بساحة التحرير وسط العاصمة بغداد. وجاء هذا الاحتشاد استجابة لدعوته لدعم مشروع الإصلاح ومكافحة الفساد، في خطوة تُعد مساندة شعبية قوية لمساعي رئيس الوزراء علي الزيدي الرامية إلى حصر السلاح بيد الدولة. وتأتي هذه التظاهرة الحاشدة في وقت يسعى فيه العراق إلى تعزيز المؤسسات الحكومية وضبط السلاح المنفلت داخل البلاد. وتكمن أهمية هذا الحدث في إبراز قدرة التيار الصدري على تحريك الشارع الداعم للإصلاحات الحكومية، مما قد يعزز موقف رئيس الوزراء في فرض سيادة القانون وتحقيق الاستقرار السياسي والحياد العسكري.\n\nننتقل إلى الأراضي الفلسطينية، حيث أفادت شبكة بي بي سي وسكاي نيوز عربية بغرق طفل في بركة زراعية ونزوح الألف في قطاع غزة جراء أمطار غزيرة ورياح قوية تضرب المنطقة للمرة الثانية خلال شهر. وقد تسببت العواصف في إغراق اثني عشر مخيماً للنازحين خلال الليلة الماضية، في وقت حذرت فيه منظمة الصحة العالمية من أن هذه الفيضانات تفاقم انتشار مرض التهاب السحايا. وتتجه التوقعات الجوية إلى تأثر القطاع المنكوب بمنخفضين جويين جديدين يومي الأحد والثلاثاء، مما يهدد بتعميق الكارثة الإنسانية. وتكمن أهمية هذه التطورات في تسليط الضوء على تفاقم المعاناة المعيشية والصحية للنازحين في غزة، وسط تحذيرات دولية من تدهور أوسع للوضع الصحي والإنساني نتيجة الظروف الجوية القاسية.\n\nوفي اليمن، أفادت شبكة الجزيرة بأن الحرب المحتدمة والحصار المفرض على مدينة تعز أجبرا مئات الآلاف من الأطفال على التعلم من المنازل. وأوضحت التقارير أن أكثر من نصف مليون طالب وطالبة يواجهون اضطراباً كبيراً في مسيرتهم التعليمية بعد إغلاق المدارس في المدينة جراء القصف والاشتباكات المستمرة. وتشهد تعز ظروفاً مأساوية تسببت في تدمير البنية التحتية التعليمية وتوقف الخدمات الأساسية، مما يضاعف من الأعباء الاجتماعية والاقتصادية على العائلات اليمنية. وتكمن أهمية هذا التقرير في كشف الكلفة الإنسانية والتنموية الباهظة للنزاع المسلح في اليمن، حيث يهدد حرمان مئات الآلاف من الطلاب من التعليم الحصوري بحرمان جيل كامل من حقوقه الأساسية وتدمير مستقبله التعليمي.\n\nونختم من منطقة الخليج وإيران، حيث أفادت بي بي سي عربي وفرانس ٢٤ عربي بأن القيادة المركزية للجيش الأمريكي أعلنت إنقاذ طيار مقاتلة من طراز إف-ستة عشر بنجاح بالقرب من ساحل عمان ومضيق هرمز. وصرح الرئيس الأمريكي دونالد ترامب يوم الجمعة بأن الطيار في حالة ممتازة، بينما أكدت القيادة العسكرية أن التحقيقات جارية لمعرفة السبب الدقيق لتحطم الطائرة. ويأتي الحادث في ظل توترات أمنية واستراتيجية متصاعدة في المضيق الحيوي لإمدادات النفط العالمية. وتكمن أهمية هذه التطورات الميدانية في إبراز المخاطر العسكرية العالية والمستمرة في أروقة الملاحة الدولية، وتأثير أي حادث عسكري قرب مضيق هرمز على التوازنات الأمنية والأسواق العالمية في هذه المنطقة الحساسة."
-  },
-  {
     "time": "2026-12-05T11:09:48+00:00",
     "title": "نشر قوة دولية في غزة، عودة نازحي العوجة بالعراق، واستطلاع أميركي يربك إسرائيل",
     "title_en": "International Force Deploys in Gaza, Iraq Returns IDPs to Al-Awja, and US Poll Reveals Shift on Israel",
@@ -9268,6 +9241,54 @@
       "Methanier aspher LNGRIVERS.jpg",
       "Metanowiec LNG - dostawa z USA.jpg",
       "Yamnaya Steppe Pastoralists.jpg"
+    ],
+    "script_en": "",
+    "script_ar": ""
+  },
+  {
+    "time": "2027-01-01T10:26:38+00:00",
+    "kind": "reel",
+    "title": "روسيا وأوكرانيا تتبادلان الأسرى وسط صمود هدنة رأس السنة",
+    "title_en": "Russia and Ukraine exchange more prisoners as new year ceasefire holds",
+    "stories_en": [
+      "Russia and Ukraine exchange more prisoners as new year ceasefire holds",
+      "Dozens killed as Baloch rebels target army post in Pakistan"
+    ],
+    "youtube_id": null,
+    "short_id": null,
+    "reel_details": [
+      {
+        "headline_en": "Russia and Ukraine exchange more prisoners as new year ceasefire holds",
+        "summary_en": "Russia and Ukraine swapped 350 prisoners of war each on the first day of a 48-hour new year ceasefire, which largely held despite reported violations.",
+        "people_en": [
+          "Vladimir Putin"
+        ]
+      },
+      {
+        "headline_en": "Dozens killed as Baloch rebels target army post in Pakistan",
+        "summary_en": "Pakistan's military reported that 45 militants and 23 soldiers were killed in two separate clashes involving Baloch rebels in Balochistan and another border province.",
+        "people_en": []
+      }
+    ],
+    "language": "ar",
+    "mode": "mix",
+    "model": "gemini-3.5-flash-lite",
+    "sources": [
+      "France 24",
+      "BBC News",
+      "DW"
+    ],
+    "images": [
+      "Vladimir Putin as a child (cropped).jpg",
+      "Vladimir Putin in KGB uniform (cropped 2).jpg",
+      "Lissner TroiceSergievaLavr.jpg",
+      "Fedor chertezh.jpeg",
+      "Indo-European migrations.jpg",
+      "Balochistan_(orthographic_projection).svg",
+      "Street football in Iran فوتبال خیابانی (یا زمین خاکی) - یا (گل کوچیک) در ایران- منطقه جنوب کرمان 05.jpg",
+      "Flag_of_Pakistan.svg",
+      "Gandhara Buddha (tnm).jpeg",
+      "Captured Indian AMX-13 Squadron (Chamb 1965).jpg"
     ],
     "script_en": "",
     "script_ar": ""
