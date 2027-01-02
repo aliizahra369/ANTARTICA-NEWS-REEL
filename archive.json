@@ -1,31 +1,5 @@
 [
   {
-    "time": "2026-12-06T17:16:33+00:00",
-    "title": "زيلينسكي في بريطانيا وشومر يعتزل والتصعيد الصاروخي الصيني",
-    "title_en": "Global Powers Bulletin: Zelensky in UK, Schumer Retirement, China Missile Capabilities",
-    "stories_en": [
-      "Zelensky Makes Surprise Visit to UK to Strengthen Defense Cooperation",
-      "Senate Majority Leader Chuck Schumer Announces Retirement in 2028",
-      "Report Warns Upgraded Chinese Hypersonic Missile Threatens US Bases",
-      "Le Pen Meets Meloni in Rome Seeking Alliances for EU Reform",
-      "PM Takaichi Defends Styling Expenses in Political Funds Report"
-    ],
-    "youtube_id": "mDb_X6Rs6Us",
-    "language": "ar",
-    "mode": "world",
-    "model": "gemini-3.6-flash",
-    "sources": [
-      "South China Morning Post",
-      "BBC News",
-      "NPR",
-      "Al Jazeera",
-      "The Japan Times",
-      "France 24"
-    ],
-    "script_en": "",
-    "script_ar": "تسلط نشرتنا اليوم الضوء على تطورات سياسية وعسكرية متسارعة تعيد تشكيل توازنات القوى العظمى عالمياً. نبدأ من المملكة المتحدة، حيث وصل الرئيس الأوكراني فولوديمير زيلينسكي في زيارة مفاجئة تهدف إلى تعزيز التعاون العسكري والدبلوماسي مع لندن. ونقلت صحيفة ساوث تشاينا مورنينغ بوست أن مقطع فيديو نشر على حساب زيلينسكي أظهر لحظة وصوله واستقباله من قبل وزير الدفاع البريطاني ويس ستريتينغ. وتأتي هذه الزيارة غير المعلنة في إطار مساعي كييف لتأمين مزيد من الدعم والتعاون المستمر مع الشركاء الغربيين في المجالات الدفاعية. وتؤكد الحكومة البريطانية عبر هذه الخطوة عمق الشراكة الاستراتيجية التي تجمعها بأوكرانيا وسط تغيرات التوازنات الدولية. وتكتسب هذه الزيارة أهمية بالغة لأنها تعزز التحالف الأمني بين لندن وكييف وتضمن استمرار الدعم العسكري البريطاني في مرحلة حاسمة.\n\nننتقل إلى الولايات المتحدة، حيث أعلن زعيم الأغلبية الديمقراطية في مجلس الشيوخ الأمريكي تشاك شومر أنه لن يسعى لإعادة انتخابه في عام ألفين وثمانية وعشرين، معلناً نهاية مسيرته التشريعية الطويلة. وأفادت شبكة إن بي آر وهيئة الإذاعة البريطانية بي بي سي بأن شومر، الذي فاز بأول منصب عام له عام ألفين وتسعمئة وأربعة وسبعين، سيواصل عمله زعيماً للأغلبية خلال عاميه الأخيرين في الكونغرس. وجاء هذا الإعلان بعد تقارير نشرتها صحيفة نيويورك تايمز وتداولات حول قدرته على خوض انتخابات جديدة وسط مطالب داخل الحزب الديمقراطي بتجديد القيادة. ورغم التحديات من الجناح التقدمي، ينهي شومر عقوداً من النفوذ السياسي في واشنطن. وتكمن أهمية هذا القرار في أنه يمهد الطريق لسباق محدم حول قيادة الحزب الديمقراطي ويحدث تحولاً كبيراً في هيكل السلطة داخل الكونغرس الأمريكي.\n\nوفي الصين، أظهر تقرير تحليلي عسكري جديد التطور الكبيرة في قدرات الصواريخ الصينية فرط الصوتية وتأثيرها المباشر على التوازنات الإقليمية. وأوردت صحيفة ساوث تشاينا مورنينغ بوست أن النسخة المحسنة من صاروخ دونغفنغ سبعة عشر قادرة على تدمير شبكات الدفاع الصاروخي التابعة للولايات المتحدة واليابان المنتشرة عبر سلسلة الجزيرة الأولى بشكل كامل. وأوضح التقرير التحليلي أن التقنيات المتطورة المزود بها هذا الصاروخ تجعله قادراً على اختراق أحدث المنظومات الدفاعية بسهولة، إلا أن التكاليف المادية الباهظة لتصنيعه قد تحد من قدرة بكين على نشره بأعداد موسعة. وتبرز أهمية هذه المعطيات في تسليط الضوء على المتغيرات الحادة في توازن الردع العسكري والتحديات الأمنية المباشرة التي تفرضها التكنولوجيا الصينية على القواعد الأمريكية في منطقة المحيطين الهندي والهادئ.\n\nونتجه إلى أوروبا وتحديداً فرنسا، حيث أجرت زعيمة اليمين الفرنسي مارين لوبان مباحثات رفيعة المستوى في العاصمة الإيطالية روما لبناء تحالفات سياسية جديدة قبل الانتخابات المقبلة. وذكرت قناة فرانس ٢٤ وصحيفة جابان تايمز أن لوبان التقت برئيسة الوزراء الإيطالية جورجيا ميلوني وشاركت في الفعالية السنوية لحزب إخوة إيطاليا الحاكم. ودعت لوبان إلى إصلاح جذري لما وصفته بالاتحاد الأوروبي التكنوقراطي، مقترحة تعاوناً وثيقاً بين فرنسا وإيطاليا وإسبانيا لإعادة هيكلة مؤسسات التكتل وتغيير النهج السياسي في بروكسل. ويسعى الجانبان من خلال هذه اللقاءات إلى تجاوز الخلافات السابقة وتأطير تقارب سياسي يضمن تأثيراً أكبر لليمين في صياغة قرارات القارة الأوروبية. وتكمن أهمية هذا التحرك في أنه يعكس مساعي القوى اليمينية لفرض توازنات جديدة قد تعيد تشكيل السياسات الاقتصادية والسياسية للاتحاد الأوروبي.\n\nونختم من اليابان، حيث دافعت رئيسة الوزراء سناء تاكايتشي عن نفقات مظهرها الشخصي الواردة في تقارير التمويل السياسي الأخيرة. وأفادت صحيفة جابان تايمز بأن تاكايتشي استعانت بمتخصصين في التجميل وتنسيق المظهر، مشيرة إلى أن الهدف من هذه الخطوة كان تخفيف انطباع المظهر الصارم المنقول عنها وزيادة جاذبيتها لدى الناخبات اليابانيات. وجاءت تصريحات تاكايتشي رداً على تساؤلات أثيرت حول طبيعة المبالغ المنفقة من أموال التبرعات السياسية، في وقت تواجه فيه القيادة السياسية في طوكيو رقابة شعبية وإعلامية تدقق في مجالات الإنفاق الحكومي والحزبي. وتسعى رئيسة الوزراء من خلال هذه التوضيحات إلى حماية شعبيتها وتفادي أي تداعيات تؤثر على موقعها السياسي. وتتجلى أهمية هذه المسألة في إبراز حساسيات الشفافية المالية في السياسة اليابانية وكيفية استخدام استراتيجيات الصورة العامة للتأثير على توجهات الناخبين."
-  },
-  {
     "time": "2026-12-07T08:06:02+00:00",
     "title": "آيزنكوت يعلن تشكيل حكومة لإزاحة نتنياهو | ضربات حوثية في الرياض | سوريا بعد الأسد",
     "title_en": "Eisenkot Forms Israeli Coalition, Houthis Strike Saudi Tower, and Syria Marks Two Years Post-Assad",
@@ -9443,6 +9417,60 @@
       "Dune_Frank_Herbert_logo_(cropped).svg",
       "LoveandDuty.jpg",
       "Qufu Cinema - P1060026.JPG"
+    ],
+    "script_en": "",
+    "script_ar": ""
+  },
+  {
+    "time": "2027-01-02T06:53:25+00:00",
+    "kind": "reel",
+    "title": "ضربات أمريكية وإسرائيلية على إيران وطهران ترد بالصواريخ",
+    "title_en": "US and Israel launch major strikes on Iran as Tehran responds",
+    "stories_en": [
+      "US and Israel launch major strikes on Iran as Tehran responds",
+      "US raises tariffs on Canadian vehicles and auto parts"
+    ],
+    "youtube_id": null,
+    "short_id": null,
+    "reel_details": [
+      {
+        "headline_en": "US and Israel launch major strikes on Iran as Tehran responds",
+        "summary_en": "The United States and Israel launched major joint strikes on Iran, with US President Donald Trump confirming the use of a high-destruction bomb and targeting Iranian leaders, while Tehran launched retaliatory missile attacks across the region.",
+        "people_en": [
+          "Donald Trump",
+          "Mojtaba Khamenei",
+          "Ali Khamenei"
+        ]
+      },
+      {
+        "headline_en": "US raises tariffs on Canadian vehicles and auto parts",
+        "summary_en": "US President Donald Trump raised tariffs on Canadian vehicles and automotive parts, prompting Canadian Prime Minister Mark Carney to condemn the move as a breach of trade agreements.",
+        "people_en": [
+          "Donald Trump",
+          "Mark Carney"
+        ]
+      }
+    ],
+    "language": "ar",
+    "mode": "mix",
+    "model": "gemini-3.6-flash",
+    "sources": [
+      "France 24",
+      "Sky News Arabia",
+      "BBC Arabic",
+      "DW"
+    ],
+    "images": [
+      "Trump Taj Mahal, 2007.jpg",
+      "Donald Trump star Hollywood Walk of Fame.JPG",
+      "The four sons of Ali Khamenei.jpg",
+      "Mojtaba Khamenei by Yousef Qasemi 5.jpg",
+      "Ayatolla Ali Khamenei in Hospital after Assassination Attempt by khamenei.ir03 (cropped to remove waternark).jpg",
+      "Mark Carney Argentina v Spain 19 July 2026-303 (3x4 close up cropped).jpg",
+      "Mark Carney World Economic Forum 2013 (3).jpg",
+      "Canada_USA_Locator.svg",
+      "Proclamation Province of Upper Canada by Isaac Brock.jpg",
+      "Workers in Fiat factories, Turin.jpg"
     ],
     "script_en": "",
     "script_ar": ""
